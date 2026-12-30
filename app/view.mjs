@@ -715,12 +715,14 @@ ${sig.before ? `<p class="fine">지난주(${short(sig.before.week)})에는 답 $
 const PIP = 25, block = (n) => { const f = Math.floor(n / PIP), r = n % PIP; return `${f ? `M0 0H${PIP * 12}V${f * 12}H0z` : ""}${r ? `M0 ${f * 12}h${r * 12}v12H0z` : ""}`; };
 const pips = (named, told) => `<svg class="pips" viewBox="0 0 ${PIP * 12} ${Math.ceil(named / PIP) * 12}" aria-hidden="true"><path d="${block(named)}" fill="url(#pip0)"/>${told ? `<path d="${block(told)}" fill="url(#pip1)"/>` : ""}</svg>`;
 const pipDefs = '<svg class="defs" aria-hidden="true"><pattern id="pip0" width="12" height="12" patternUnits="userSpaceOnUse"><rect x="1.7" y="2.7" width="8.6" height="7.6" rx="2.2" fill="none" stroke="#12166e" stroke-width="1"/></pattern><pattern id="pip1" width="12" height="12" patternUnits="userSpaceOnUse"><rect x="1.2" y="2.2" width="9.6" height="8.6" rx="2.6" fill="#12166e" stroke="none"/></pattern></svg>';
-function why(sig, t, hereHtml, more, q, checked) {
+// 달랐던 가게. 가게가 틀린 것이 아니라 AI 답과 지도가 다른 것이라고 먼저 말한다.
+const differed = (v) => (v?.shops.length ? `<details class="diff"><summary>달랐던 ${v.shops.length}곳 보기</summary><p>가게가 아니라 AI가 적은 시간이 지도와 달랐어요. 지도는 ${short(v.seen)}에 사람이 봤고, 그 사이 가게가 시간을 바꿨을 수도 있어요.</p><ul>${v.shops.map((x) => `<li><a href="${esc(x.url)}">${esc(x.name)}</a><span>AI 답 ${esc(x.ai)}</span><span>지도 <b>${esc(x.map)}</b></span></li>`).join("")}</ul></details>` : "");
+function why(sig, t, hereHtml, more, q, checked, diff) {
   if (!q?.shops) return `<h2>AI 답 ${t.answers}개 중 ${t.ask}개가 가기 전에 확인하라고 했어요</h2><p id="here">${hereHtml}</p><p>${more}</p>`;
   return `<div class="ev"><div class="ev1"><h2><span>AI 둘 이상이 추천한 카페 ${q.many}곳, 시간을 서로 맞춰 볼 수 있는 곳은</span> <strong>${q.two}곳</strong></h2>
 <p class="two">여닫는 시간이 적힌 곳은 ${q.many}곳 가운데 <b>${q.manyTold}곳</b>이고, ${q.two ? `그중 ${q.solo}곳은` : "모두"} AI 한 곳만 시간을 적었어요.</p></div>
 <div class="ev2">${pipDefs}<h3>AI마다 추천한 카페와 시간을 적은 카페</h3><p class="key2"><span><i class="on"></i>시간을 적음</span><span><i></i>추천만 함</span></p>
-<ul class="who">${[...q.by].sort((a, b) => b.told / (b.named || 1) - a.told / (a.named || 1) || b.named - a.named).map((x) => `<li><b>${esc(x.name)}</b><span>${x.named}곳 중 <b>${x.told}곳</b></span>${pips(x.named, x.told)}</li>`).join("")}</ul>${checked ? `<h3 class="seen">사람이 지도와 맞춰 본 결과</h3><p class="two">${esc(checked)}</p>` : ""}</div></div>
+<ul class="who">${[...q.by].sort((a, b) => b.told / (b.named || 1) - a.told / (a.named || 1) || b.named - a.named).map((x) => `<li><b>${esc(x.name)}</b><span>${x.named}곳 중 <b>${x.told}곳</b></span>${pips(x.named, x.told)}</li>`).join("")}</ul>${checked ? `<h3 class="seen">사람이 지도와 맞춰 본 결과</h3><p class="two">${esc(checked)}</p>${differed(diff)}` : ""}</div></div>
 <details class="how2"><summary>어떻게 셌는지 자세히 보기</summary><div>
 <p>나머지 ${q.many - q.manyTold}곳은 여러 AI가 추천했는데도 시간이 없어요. AI 한 곳만 추천한 가게까지 더하면 카페 ${q.shops}곳 가운데 ${q.told}곳에만 여는 시간과 닫는 시간이 다 적혀 있어요.${q.from ? ` 여는 시간만 적힌 곳이 ${q.from}곳` : ""}${q.day ? `${q.from ? "," : ""} 특정한 날의 시간만 적힌 곳이 ${q.day}곳` : ""}${q.from || q.day ? " 더 있어요." : ""}</p>
 <p>AI 답 ${t.answers}개 중 ${t.ask}개는 가기 전에 확인하라고 했어요. 여기서는 그 확인을 하고, 본 그대로 단톡방에 답장해요.</p>

@@ -21,7 +21,13 @@ for (const s of d.all.flatMap((r) => r.shops)) { if (!no.has(s.id)) throw new Er
 // 사람이 확인표로 맞춰 본 결과. 있고, 지금 자료의 것일 때만 첫 화면에 적는다. 없으면 자리도 안 보인다.
 const matched = existsSync(at("data/verdict.json")) ? JSON.parse(readFileSync(at("data/verdict.json"), "utf8")) : null;
 if (matched?.week === d.meta.week) d.meta.verdict = { same: matched.same, diff: matched.diff }; else if (matched) console.warn(`확인표 결과가 ${matched.week} 자료의 것이라 화면에 안 넣었어요.`);
-const fillIn = { src: `출처: <a href="${GR}">GenRank.com</a> ${short(d.meta.week)} 측정`, why: why(d.signal, total, "", `<a href="${base}#data">동네별 자료와 답장이 만들어지는 순서 보기</a>`, heard, d.meta.verdict && sentence(matched)), sign: sign(), steps: steps(permit), grid: grid(d.signal, total), foot: foot(d.meta, permit) };
+// 달랐던 가게의 이름과 시간. 수가 결과와 다르거나 자료에 없는 가게면 멈춘다.
+const diffs = d.meta.verdict && existsSync(at("data/differed.json")) ? JSON.parse(readFileSync(at("data/differed.json"), "utf8")) : null;
+if (diffs) {
+  if (diffs.week !== d.meta.week || diffs.shops.length !== matched.diff) throw new Error("data/differed.json이 확인표 결과와 달라요");
+  diffs.shops = diffs.shops.map((x) => { const s = d.all.flatMap((r) => r.shops).find((y) => y.id === x.id); if (!s) throw new Error(`자료에 없는 가게예요: ${x.id}`); return { ...x, name: s.name, url: `${base}s/${encodeURIComponent(s.id)}/` }; });
+}
+const fillIn = { src: `출처: <a href="${GR}">GenRank.com</a> ${short(d.meta.week)} 측정`, why: why(d.signal, total, "", `<a href="${base}#data">동네별 자료와 답장이 만들어지는 순서 보기</a>`, heard, d.meta.verdict && sentence(matched), diffs), sign: sign(), steps: steps(permit), grid: grid(d.signal, total), foot: foot(d.meta, permit) };
 const body = frame.replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in fillIn)) throw new Error(`틀에 모르는 칸 ${k}`); return fillIn[k]; });
 // 공유 그림은 scripts/og.mjs가 그린다. 그림에 적힌 숫자가 지금 자료와 다르면 동네 숫자 대신 측정 주가 적힌 첫 그림을 단다.
 // 처음 여는 동네. 막대를 밀 때 팻말이 많이 바뀌는 제주로 둔다. 자료에 없으면 첫 동네를 쓴다.

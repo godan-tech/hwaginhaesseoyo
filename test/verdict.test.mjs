@@ -21,3 +21,13 @@ test("이상한 글이면 넣지 않는다", () => {
 });
 test("표시 사이만 바꾼다", () => { const a = `앞${START}옛 문장${END}뒤`; assert.equal(put(a, "새"), `앞${START}새${END}뒤`); assert.equal(put(put(a, "새"), "새"), put(a, "새")); assert.throws(() => put("없음", "x")); assert.ok(read("README.md").includes(`${START}`)); });
 test("결과가 없으면 첫 화면에도 README에도 문장이 없다", { skip: existsSync(fileURLToPath(new URL("../data/verdict.json", import.meta.url))) && "결과가 들어와 있다" }, () => { assert.ok(read("README.md").includes(START + END)); if (existsSync(fileURLToPath(new URL("../site/index.html", import.meta.url)))) assert.ok(!/맞춰 (봤|보니)|class="verdict"/.test(read("site/index.html"))); });
+
+test("달랐던 가게 목록이 센 수와 같고, AI가 적은 시간이 자료와 같다", () => {
+  const v = JSON.parse(read("data/verdict.json")), x = JSON.parse(read("data/differed.json")), g = JSON.parse(read("data/genrank.json"));
+  assert.equal(x.week, v.week); assert.equal(x.shops.length, v.diff);
+  const all = Object.values(g).flatMap((r) => (Array.isArray(r) ? r : [])).flatMap((r) => r.shops ?? []);
+  for (const y of x.shops) {
+    const s = all.find((z) => z.id === y.id), [open, close] = y.ai.match(/\d\d:\d\d/g).map((w) => +w.slice(0, 2) * 60 + +w.slice(3));
+    assert.ok(s?.said.some((h) => h.rules.some((r) => r.open === open && r.close === close)), y.id);
+  }
+});
