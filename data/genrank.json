@@ -1,0 +1,11064 @@
+{
+ "meta": {
+  "mode": "live",
+  "week": "2026-12-20",
+  "fetched": "2026-12-23",
+  "permitAsOf": "2026-12-23",
+  "permitPartial": true,
+  "permitLooked": true,
+  "one": {
+   "told": 65,
+   "two": 0
+  }
+ },
+ "signal": {
+  "week": "2026-12-20",
+  "leaf": "places-cafes",
+  "ais": [
+   "Claude",
+   "GPT",
+   "구글 AI 개요",
+   "네이버 AI 브리핑",
+   "네이버 AI 탭",
+   "Gemini"
+  ],
+  "regions": [
+   {
+    "slug": "seoul-gangnam",
+    "name": "강남",
+    "cells": "110000"
+   },
+   {
+    "slug": "seoul-mapo",
+    "name": "마포",
+    "cells": "110000"
+   },
+   {
+    "slug": "seoul-seongdong",
+    "name": "성수",
+    "cells": "111000"
+   },
+   {
+    "slug": "seoul-jongno",
+    "name": "종로",
+    "cells": "110000"
+   },
+   {
+    "slug": "busan-haeundae",
+    "name": "해운대",
+    "cells": "113000"
+   },
+   {
+    "slug": "busan-seomyeon",
+    "name": "서면",
+    "cells": "111100"
+   },
+   {
+    "slug": "jeonju",
+    "name": "전주",
+    "cells": "111000"
+   },
+   {
+    "slug": "gangneung",
+    "name": "강릉",
+    "cells": "110000"
+   },
+   {
+    "slug": "yeosu",
+    "name": "여수",
+    "cells": "111000"
+   },
+   {
+    "slug": "jeju",
+    "name": "제주",
+    "cells": "110000"
+   }
+  ],
+  "again": {
+   "names": 1147,
+   "once": 734,
+   "every": 93,
+   "from": "2026-11-29",
+   "to": "2026-12-20"
+  }
+ },
+ "regions": [
+  {
+   "slug": "seoul-gangnam",
+   "name": "서울 강남",
+   "meal": false
+  },
+  {
+   "slug": "seoul-mapo",
+   "name": "서울 마포",
+   "meal": false
+  },
+  {
+   "slug": "seoul-seongdong",
+   "name": "서울 성수",
+   "meal": false
+  },
+  {
+   "slug": "seoul-jongno",
+   "name": "서울 종로",
+   "meal": false
+  },
+  {
+   "slug": "busan-haeundae",
+   "name": "부산 해운대",
+   "meal": false
+  },
+  {
+   "slug": "busan-seomyeon",
+   "name": "부산 서면",
+   "meal": false
+  },
+  {
+   "slug": "jeonju",
+   "name": "전주",
+   "meal": false
+  },
+  {
+   "slug": "gangneung",
+   "name": "강릉",
+   "meal": false
+  },
+  {
+   "slug": "yeosu",
+   "name": "여수",
+   "meal": false
+  },
+  {
+   "slug": "jeju",
+   "name": "제주",
+   "meal": false
+  }
+ ],
+ "all": [
+  {
+   "slug": "seoul-gangnam",
+   "name": "서울 강남",
+   "shops": [
+    {
+     "id": "포스톤즈-커피로스터스-삼성본점-seoul-gangnam",
+     "entity": "포스톤즈-커피로스터스-삼성본점-seoul-gangnam",
+     "name": "포스톤즈 커피로스터스 삼성본점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.509853,
+     "lng": 127.064003,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "도레도레-코엑스점-seoul-gangnam",
+     "entity": "도레도레-코엑스점-seoul-gangnam",
+     "name": "도레도레 코엑스점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "셀렉티드닉스-seoul-gangnam",
+     "entity": "셀렉티드닉스-seoul-gangnam",
+     "name": "셀렉티드닉스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 14,
+     "trials": 26,
+     "ais": [
+      0,
+      2,
+      3,
+      5
+     ],
+     "every": [
+      0,
+      2
+     ],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+         ],
+         "open": 480,
+         "close": 1440
+        },
+        {
+         "days": [
+          0,
+          6
+         ],
+         "open": 660,
+         "close": 1410
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.496188,
+     "lng": 127.030879,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페포모-seoul-gangnam",
+     "entity": "카페포모-seoul-gangnam",
+     "name": "카페포모",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.513102,
+     "lng": 127.039058,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "프론트서울-seoul-gangnam",
+     "entity": "프론트서울-seoul-gangnam",
+     "name": "프론트서울",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 37.519344,
+     "lng": 127.022224,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "아임뮤트-로스터리-seoul-gangnam",
+     "entity": "아임뮤트-로스터리-seoul-gangnam",
+     "name": "아임뮤트 로스터리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+         ],
+         "open": 480,
+         "close": 960
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.516417,
+     "lng": 127.022286,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-정월-seoul-gangnam",
+     "entity": "카페-정월-seoul-gangnam",
+     "name": "카페 정월",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.503671,
+     "lng": 127.028595,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "파치노-에스프레소-바-seoul-gangnam",
+     "entity": "파치노-에스프레소-바-seoul-gangnam",
+     "name": "파치노 에스프레소 바",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.520867,
+     "lng": 127.021369,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "소나-seoul-gangnam",
+     "entity": "소나-seoul-gangnam",
+     "name": "소나",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.520707,
+     "lng": 127.021595,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "베이커스트-브라운-seoul-gangnam",
+     "entity": "베이커스트-브라운-seoul-gangnam",
+     "name": "베이커스트 브라운",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 7,
+     "trials": 26,
+     "ais": [
+      0,
+      2
+     ],
+     "every": [
+      0
+     ],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 660,
+         "close": 1380
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.502508,
+     "lng": 127.027225,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "까치화방-카페-강남점-seoul-gangnam",
+     "entity": "까치화방-카페-강남점-seoul-gangnam",
+     "name": "까치화방 카페 강남점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 660,
+         "close": 1320
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.503282,
+     "lng": 127.026717,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "퍼스트커피랩-seoul-gangnam",
+     "entity": "퍼스트커피랩-seoul-gangnam",
+     "name": "퍼스트커피랩",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 10,
+     "trials": 26,
+     "ais": [
+      2,
+      3
+     ],
+     "every": [
+      3
+     ],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 660,
+         "close": 1500
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "기욤-청담점-seoul-gangnam",
+     "entity": "기욤-청담점-seoul-gangnam",
+     "name": "기욤 청담점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.524441,
+     "lng": 127.041059,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카테고릭-seoul-gangnam",
+     "entity": "카테고릭-seoul-gangnam",
+     "name": "카테고릭",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "파티클리에-seoul-gangnam",
+     "entity": "파티클리에-seoul-gangnam",
+     "name": "파티클리에",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "라브리크-서울-seoul-gangnam",
+     "entity": "라브리크-서울-seoul-gangnam",
+     "name": "라브리크 서울",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.502384,
+     "lng": 127.027916,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "스탠다드-시스템-커피-seoul-gangnam",
+     "entity": "스탠다드-시스템-커피-seoul-gangnam",
+     "name": "스탠다드 시스템 커피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 600,
+         "close": 1080
+        }
+       ],
+       "off": [],
+       "place": "선릉 쪽 매장"
+      }
+     ],
+     "fresh": false,
+     "lat": 37.522579,
+     "lng": 127.043571,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "에이비카페-at-bali-강남역-seoul-gangnam",
+     "entity": "에이비카페-at-bali-강남역-seoul-gangnam",
+     "name": "에이비카페 At Bali 강남역",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 3,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 0,
+         "close": 1440
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "테라로사-포스코센터점-seoul-gangnam",
+     "entity": "테라로사-포스코센터점-seoul-gangnam",
+     "name": "테라로사 포스코센터점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "플디-도산점-seoul-gangnam",
+     "entity": "플디-도산점-seoul-gangnam",
+     "name": "플디 도산점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unsure",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "노크-커피바-선릉-seoul-gangnam",
+     "entity": "노크-커피바-선릉-seoul-gangnam",
+     "name": "노크 커피바 선릉",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.502365,
+     "lng": 127.05282,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "알베르-seoul-gangnam",
+     "entity": "알베르-seoul-gangnam",
+     "name": "알베르",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 7,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [
+      5
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 37.503068,
+     "lng": 127.028079,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "어퍼앤언더-seoul-gangnam",
+     "entity": "어퍼앤언더-seoul-gangnam",
+     "name": "어퍼앤언더",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 16,
+     "trials": 26,
+     "ais": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "every": [
+      2,
+      3,
+      5
+     ],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 660,
+         "close": 1320
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.502731,
+     "lng": 127.027725,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "아란로빈-강남역-seoul-gangnam",
+     "entity": "아란로빈-강남역-seoul-gangnam",
+     "name": "아란로빈 강남역",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 37.5029,
+     "lng": 127.027053,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "썸띵어바웃커피-seoul-gangnam",
+     "entity": "썸띵어바웃커피-seoul-gangnam",
+     "name": "썸띵어바웃커피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 12,
+     "trials": 26,
+     "ais": [
+      0,
+      2,
+      5
+     ],
+     "every": [
+      0
+     ],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+         ],
+         "open": 660,
+         "close": 1350
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.502823,
+     "lng": 127.027807,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "그랜드-머큐어-임피리얼-팰리스-서울-강남-카페-델마르-seoul-gangnam",
+     "entity": "그랜드-머큐어-임피리얼-팰리스-서울-강남-카페-델마르-seoul-gangnam",
+     "name": "그랜드 머큐어 임피리얼 팰리스 서울 강남 카페 델마르",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "힉스커피-higgs-coffee-seoul-gangnam",
+     "entity": "힉스커피-higgs-coffee-seoul-gangnam",
+     "name": "힉스커피(HIGGS COFFEE)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      2,
+      4
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 660,
+         "close": 1320
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": true,
+     "lat": 37.503809,
+     "lng": 127.029083,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    }
+   ]
+  },
+  {
+   "slug": "seoul-mapo",
+   "name": "서울 마포",
+   "shops": [
+    {
+     "id": "샌드스톤-커피랩-seoul-mapo",
+     "entity": "샌드스톤-커피랩-seoul-mapo",
+     "name": "샌드스톤 커피랩",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "차곡파티세리-연남점-seoul-mapo",
+     "entity": "차곡파티세리-연남점-seoul-mapo",
+     "name": "차곡파티세리 연남점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "퍼셉션-합정-seoul-mapo",
+     "entity": "퍼셉션-합정-seoul-mapo",
+     "name": "퍼셉션 합정",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.546706,
+     "lng": 126.918415,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "루즈도어-seoul-mapo",
+     "entity": "루즈도어-seoul-mapo",
+     "name": "루즈도어",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "더-베이커스트-망원-seoul-mapo",
+     "entity": "더-베이커스트-망원-seoul-mapo",
+     "name": "더 베이커스트 망원",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "문화비축기지-tank6-seoul-mapo",
+     "entity": "문화비축기지-tank6-seoul-mapo",
+     "name": "문화비축기지 TANK6",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "히포-브런치하우스-seoul-mapo",
+     "entity": "히포-브런치하우스-seoul-mapo",
+     "name": "히포 브런치하우스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.565205,
+     "lng": 126.917203,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "더블유오앤-seoul-mapo",
+     "entity": "더블유오앤-seoul-mapo",
+     "name": "더블유오앤",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unsure",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "탁트커피로스터스-seoul-mapo",
+     "entity": "탁트커피로스터스-seoul-mapo",
+     "name": "탁트커피로스터스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "홍대카페-소각커피-seoul-mapo",
+     "entity": "홍대카페-소각커피-seoul-mapo",
+     "name": "홍대카페 소각커피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "일렉트릭쉽-seoul-mapo",
+     "entity": "일렉트릭쉽-seoul-mapo",
+     "name": "일렉트릭쉽",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unsure",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "공명-망원책빵-seoul-mapo",
+     "entity": "공명-망원책빵-seoul-mapo",
+     "name": "공명 망원책빵",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "러프러프-베이크샵-seoul-mapo",
+     "entity": "러프러프-베이크샵-seoul-mapo",
+     "name": "러프러프 베이크샵",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "퀜치-커피-seoul-mapo",
+     "entity": "퀜치-커피-seoul-mapo",
+     "name": "퀜치 커피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.554012,
+     "lng": 126.912847,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "매일-카페-seoul-mapo",
+     "entity": "매일-카페-seoul-mapo",
+     "name": "매일 카페",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 720,
+         "close": 1260
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unsure",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "만월다방-한강점-seoul-mapo",
+     "entity": "만월다방-한강점-seoul-mapo",
+     "name": "만월다방 한강점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 37.545062,
+     "lng": 126.92552,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "콘피-합정점-seoul-mapo",
+     "entity": "콘피-합정점-seoul-mapo",
+     "name": "콘피 합정점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.550609,
+     "lng": 126.916075,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "오에세-ose-seoul-mapo",
+     "entity": "오에세-ose-seoul-mapo",
+     "name": "오에세 ose",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "도화아파트먼트-마포-seoul-mapo",
+     "entity": "도화아파트먼트-마포-seoul-mapo",
+     "name": "도화아파트먼트 마포",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 420,
+         "close": 1200
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": true,
+     "lat": 37.53955,
+     "lng": 126.949472,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "피아노-카페-seoul-mapo",
+     "entity": "피아노-카페-seoul-mapo",
+     "name": "피아노 카페",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 660,
+         "close": 1260,
+         "any": true
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unsure",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페꼼마-합정점-seoul-mapo",
+     "entity": "카페꼼마-합정점-seoul-mapo",
+     "name": "카페꼼마 합정점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 600,
+         "close": 1320
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "5tone-seoul-mapo",
+     "entity": "5tone-seoul-mapo",
+     "name": "5TONE",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "채그로-seoul-mapo",
+     "entity": "채그로-seoul-mapo",
+     "name": "채그로",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 8,
+     "trials": 26,
+     "ais": [
+      2,
+      5
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 570,
+         "close": 1290
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.53569,
+     "lng": 126.944353,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "잼잼-seoul-mapo",
+     "entity": "잼잼-seoul-mapo",
+     "name": "잼잼",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 600,
+         "close": 1320
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.56506,
+     "lng": 126.922392,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "프릳츠-도화점-seoul-mapo",
+     "entity": "프릳츠-도화점-seoul-mapo",
+     "name": "프릳츠 도화점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 20,
+     "trials": 26,
+     "ais": [
+      0,
+      2,
+      3,
+      5
+     ],
+     "every": [
+      0,
+      2,
+      3,
+      5
+     ],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+         ],
+         "open": 480,
+         "close": 1320
+        },
+        {
+         "days": [
+          0,
+          6
+         ],
+         "open": 600,
+         "close": 1320
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-드-래빗-seoul-mapo",
+     "entity": "카페-드-래빗-seoul-mapo",
+     "name": "카페 드 래빗",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.561101,
+     "lng": 126.923902,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "커피냅로스터스-연남점-seoul-mapo",
+     "entity": "커피냅로스터스-연남점-seoul-mapo",
+     "name": "커피냅로스터스 연남점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "문식빵-seoul-mapo",
+     "entity": "문식빵-seoul-mapo",
+     "name": "문식빵",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.562524,
+     "lng": 126.923883,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "위트윈스-망원-seoul-mapo",
+     "entity": "위트윈스-망원-seoul-mapo",
+     "name": "위트윈스 망원",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.554247,
+     "lng": 126.906504,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "올디스-seoul-mapo",
+     "entity": "올디스-seoul-mapo",
+     "name": "올디스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.538463,
+     "lng": 126.946583,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "버터앤쉘터-연남점-seoul-mapo",
+     "entity": "버터앤쉘터-연남점-seoul-mapo",
+     "name": "버터앤쉘터 연남점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 37.564145,
+     "lng": 126.924619,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "베이커리-나무-bakery-namu-seoul-mapo",
+     "entity": "베이커리-나무-bakery-namu-seoul-mapo",
+     "name": "베이커리 나무 (Bakery Namu)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "환대커피워크-seoul-mapo",
+     "entity": "환대커피워크-seoul-mapo",
+     "name": "환대커피워크",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "두더지짜이집-seoul-mapo",
+     "entity": "두더지짜이집-seoul-mapo",
+     "name": "두더지짜이집",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "영앤도터스-seoul-mapo",
+     "entity": "영앤도터스-seoul-mapo",
+     "name": "영앤도터스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.547808,
+     "lng": 126.954294,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "뜨랑블랑-seoul-mapo",
+     "entity": "뜨랑블랑-seoul-mapo",
+     "name": "뜨랑블랑",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "숲길-holzwege-seoul-mapo",
+     "entity": "숲길-holzwege-seoul-mapo",
+     "name": "숲길 holzwege",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "로위하우스-seoul-mapo",
+     "entity": "로위하우스-seoul-mapo",
+     "name": "로위하우스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 37.548223,
+     "lng": 126.921958,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "듁스커피-쇼룸-seoul-mapo",
+     "entity": "듁스커피-쇼룸-seoul-mapo",
+     "name": "듁스커피 쇼룸",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    }
+   ]
+  },
+  {
+   "slug": "seoul-seongdong",
+   "name": "서울 성수",
+   "shops": [
+    {
+     "id": "카페비앤에스-seoul-seongdong",
+     "entity": "카페비앤에스-seoul-seongdong",
+     "name": "카페비앤에스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.545889,
+     "lng": 127.04877,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "브루크-성수-seoul-seongdong",
+     "entity": "브루크-성수-seoul-seongdong",
+     "name": "브루크 성수",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 8,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 37.539227,
+     "lng": 127.061874,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "어니언-성수-seoul-seongdong",
+     "entity": "어니언-성수-seoul-seongdong",
+     "name": "어니언 성수",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 12,
+     "trials": 26,
+     "ais": [
+      0,
+      1,
+      2,
+      5
+     ],
+     "every": [
+      0,
+      1
+     ],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+         ],
+         "open": 480,
+         "close": 1320
+        },
+        {
+         "days": [
+          0,
+          6
+         ],
+         "open": 600,
+         "close": 1320
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.544717,
+     "lng": 127.058299,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "아쿠아산타-seoul-seongdong",
+     "entity": "아쿠아산타-seoul-seongdong",
+     "name": "아쿠아산타",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 690,
+         "close": 1320
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.541713,
+     "lng": 127.058289,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "위소유-wesoyu-seoul-seongdong",
+     "entity": "위소유-wesoyu-seoul-seongdong",
+     "name": "위소유 WESOYU",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "북극의열대어-seoul-seongdong",
+     "entity": "북극의열대어-seoul-seongdong",
+     "name": "북극의열대어",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.549146,
+     "lng": 127.054363,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "성수율-카페-seoul-seongdong",
+     "entity": "성수율-카페-seoul-seongdong",
+     "name": "성수율 카페",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6
+         ],
+         "open": 540,
+         "close": 1200
+        },
+        {
+         "days": [
+          5
+         ],
+         "open": 630,
+         "close": 1170
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": true,
+     "lat": 37.540284,
+     "lng": 127.059989,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "헤트라스-seoul-seongdong",
+     "entity": "헤트라스-seoul-seongdong",
+     "name": "헤트라스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "로우키-seoul-seongdong",
+     "entity": "로우키-seoul-seongdong",
+     "name": "로우키",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "에이투비-cafe-bar-seoul-seongdong",
+     "entity": "에이투비-cafe-bar-seoul-seongdong",
+     "name": "에이투비 Cafe&Bar",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "빵샘-뚝섬본점-seoul-seongdong",
+     "entity": "빵샘-뚝섬본점-seoul-seongdong",
+     "name": "빵샘 뚝섬본점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "베통-성수-플래그십-seoul-seongdong",
+     "entity": "베통-성수-플래그십-seoul-seongdong",
+     "name": "베통 성수 플래그십",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 7,
+     "trials": 26,
+     "ais": [
+      0,
+      5
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "스탠다드브레드-성수-seoul-seongdong",
+     "entity": "스탠다드브레드-성수-seoul-seongdong",
+     "name": "스탠다드브레드 성수",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.541675,
+     "lng": 127.061142,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-파벤-seoul-seongdong",
+     "entity": "카페-파벤-seoul-seongdong",
+     "name": "카페 파벤",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.54102,
+     "lng": 127.055503,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "삼옥-seoul-seongdong",
+     "entity": "삼옥-seoul-seongdong",
+     "name": "삼옥",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 4,
+       "rules": [],
+       "off": [
+        1
+       ]
+      }
+     ],
+     "fresh": false,
+     "lat": 37.546722,
+     "lng": 127.054648,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "daelim-changgo-대림창고-seoul-seongdong",
+     "entity": "daelim-changgo-대림창고-seoul-seongdong",
+     "name": "Daelim Changgo (대림창고)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 13,
+     "trials": 26,
+     "ais": [
+      0,
+      1,
+      5
+     ],
+     "every": [
+      0,
+      1,
+      5
+     ],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+         ],
+         "open": 660,
+         "close": 1320
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "본노엘-성수본점-seoul-seongdong",
+     "entity": "본노엘-성수본점-seoul-seongdong",
+     "name": "본노엘 성수본점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-마트리-seoul-seongdong",
+     "entity": "카페-마트리-seoul-seongdong",
+     "name": "카페 마트리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.547384,
+     "lng": 127.042998,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "포어플랜-seoul-seongdong",
+     "entity": "포어플랜-seoul-seongdong",
+     "name": "포어플랜",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.548237,
+     "lng": 127.047502,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "하이라인-highline-seoul-seongdong",
+     "entity": "하이라인-highline-seoul-seongdong",
+     "name": "하이라인 (Highline)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+         ],
+         "open": 630,
+         "close": 1140
+        },
+        {
+         "days": [
+          0,
+          6
+         ],
+         "open": 600,
+         "close": 1200
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unsure",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "본지르르-seoul-seongdong",
+     "entity": "본지르르-seoul-seongdong",
+     "name": "본지르르",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 660,
+         "close": 1380
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.549346,
+     "lng": 127.054661,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "lcdc-seoul-seoul-seongdong",
+     "entity": "lcdc-seoul-seoul-seongdong",
+     "name": "LCDC Seoul",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "로앤엄-성수-seoul-seongdong",
+     "entity": "로앤엄-성수-seoul-seongdong",
+     "name": "로앤엄 성수",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.548376,
+     "lng": 127.046173,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "boston-bagel-seoul-seongdong",
+     "entity": "boston-bagel-seoul-seongdong",
+     "name": "Boston Bagel",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "더-하우스-오브-테라로사-서울-seoul-seongdong",
+     "entity": "더-하우스-오브-테라로사-서울-seoul-seongdong",
+     "name": "더 하우스 오브 테라로사 서울",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      3,
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "따우전드-성수점-seoul-seongdong",
+     "entity": "따우전드-성수점-seoul-seongdong",
+     "name": "따우전드 성수점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.544538,
+     "lng": 127.050558,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "누데이크-티하우스-seoul-seongdong",
+     "entity": "누데이크-티하우스-seoul-seongdong",
+     "name": "누데이크 티하우스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.538162,
+     "lng": 127.058705,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "스테포스트-stepost-seoul-seongdong",
+     "entity": "스테포스트-stepost-seoul-seongdong",
+     "name": "스테포스트 (Stepost)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.545046,
+     "lng": 127.048758,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카멜-카페-seoul-seongdong",
+     "entity": "카멜-카페-seoul-seongdong",
+     "name": "카멜 카페",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "터틀힙-성수-seoul-seongdong",
+     "entity": "터틀힙-성수-seoul-seongdong",
+     "name": "터틀힙 성수",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.548605,
+     "lng": 127.046312,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "버질스퀘어-성수-seoul-seongdong",
+     "entity": "버질스퀘어-성수-seoul-seongdong",
+     "name": "버질스퀘어 성수",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 4,
+       "rules": [],
+       "off": [
+        1
+       ]
+      }
+     ],
+     "fresh": false,
+     "lat": 37.547864,
+     "lng": 127.042626,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "라에비뉴-seoul-seongdong",
+     "entity": "라에비뉴-seoul-seongdong",
+     "name": "라에비뉴",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 4,
+       "rules": [],
+       "off": [],
+       "note": "12월 25일과 26일은 12:00에 열어요"
+      }
+     ],
+     "fresh": false,
+     "lat": 37.546592,
+     "lng": 127.05387,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "커피냅로스터스-성수-seoul-seongdong",
+     "entity": "커피냅로스터스-성수-seoul-seongdong",
+     "name": "커피냅로스터스 성수",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.542391,
+     "lng": 127.052946,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "사운드프로바이더-seoul-seongdong",
+     "entity": "사운드프로바이더-seoul-seongdong",
+     "name": "사운드프로바이더",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "와이덴-성수-seoul-seongdong",
+     "entity": "와이덴-성수-seoul-seongdong",
+     "name": "와이덴 성수",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+         ],
+         "open": 450,
+         "close": 1080
+        },
+        {
+         "days": [
+          6
+         ],
+         "open": 600,
+         "close": 1080
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.547562,
+     "lng": 127.054381,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "시즈니-seoul-seongdong",
+     "entity": "시즈니-seoul-seongdong",
+     "name": "시즈니",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 4,
+       "rules": [],
+       "off": [
+        1
+       ]
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "레이지요거트-성수점-seoul-seongdong",
+     "entity": "레이지요거트-성수점-seoul-seongdong",
+     "name": "레이지요거트 성수점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    }
+   ]
+  },
+  {
+   "slug": "seoul-jongno",
+   "name": "서울 종로",
+   "shops": [
+    {
+     "id": "토오베-인사동-안국-seoul-jongno",
+     "entity": "토오베-인사동-안국-seoul-jongno",
+     "name": "토오베 (인사동/안국)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.57534,
+     "lng": 126.983714,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "얼스어스-seoul-jongno",
+     "entity": "얼스어스-seoul-jongno",
+     "name": "얼스어스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.585339,
+     "lng": 126.971237,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "동백양과점-익선점-seoul-jongno",
+     "entity": "동백양과점-익선점-seoul-jongno",
+     "name": "동백양과점 익선점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.573404,
+     "lng": 126.989601,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "밀토스트-하우스-seoul-jongno",
+     "entity": "밀토스트-하우스-seoul-jongno",
+     "name": "밀토스트 하우스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "학사다방-seoul-jongno",
+     "entity": "학사다방-seoul-jongno",
+     "name": "학사다방",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.569287,
+     "lng": 126.986662,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "트마리-seoul-jongno",
+     "entity": "트마리-seoul-jongno",
+     "name": "트마리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0,
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          1,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 660,
+         "close": 1380
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": true,
+     "lat": 37.574959,
+     "lng": 126.991581,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "솔방울베이커리-seoul-jongno",
+     "entity": "솔방울베이커리-seoul-jongno",
+     "name": "솔방울베이커리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "가배공방-seoul-jongno",
+     "entity": "가배공방-seoul-jongno",
+     "name": "가배공방",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.570328,
+     "lng": 127.003134,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "혜화-브라운-에비뉴-seoul-jongno",
+     "entity": "혜화-브라운-에비뉴-seoul-jongno",
+     "name": "혜화 브라운 에비뉴",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "리제로-서울-rezero-seoul-seoul-jongno",
+     "entity": "리제로-서울-rezero-seoul-seoul-jongno",
+     "name": "리제로 서울 REZERO SEOUL",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 660,
+         "close": 1320
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "스탠다드브레드-익선-seoul-jongno",
+     "entity": "스탠다드브레드-익선-seoul-jongno",
+     "name": "스탠다드브레드 익선",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.5738,
+     "lng": 126.989926,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "시애틀커피하우스-종로3가점-seoul-jongno",
+     "entity": "시애틀커피하우스-종로3가점-seoul-jongno",
+     "name": "시애틀커피하우스 종로3가점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "와글와글베이크샵-seoul-jongno",
+     "entity": "와글와글베이크샵-seoul-jongno",
+     "name": "와글와글베이크샵",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.573341,
+     "lng": 126.990402,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "희작-부암동-seoul-jongno",
+     "entity": "희작-부암동-seoul-jongno",
+     "name": "희작 (부암동)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.595493,
+     "lng": 126.967779,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "관훈-갤러리-카페-seoul-jongno",
+     "entity": "관훈-갤러리-카페-seoul-jongno",
+     "name": "관훈 갤러리 카페",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 37.573869,
+     "lng": 126.984399,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "서울집시-seoul-jongno",
+     "entity": "서울집시-seoul-jongno",
+     "name": "서울집시",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.575032,
+     "lng": 126.991544,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "온지심-seoul-jongno",
+     "entity": "온지심-seoul-jongno",
+     "name": "온지심",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.573123,
+     "lng": 126.990513,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "리플린하우스-seoul-jongno",
+     "entity": "리플린하우스-seoul-jongno",
+     "name": "리플린하우스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.581481,
+     "lng": 126.980745,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "루스카-seoul-jongno",
+     "entity": "루스카-seoul-jongno",
+     "name": "루스카",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.573209,
+     "lng": 126.990244,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-하이웨스트-익선점-seoul-jongno",
+     "entity": "카페-하이웨스트-익선점-seoul-jongno",
+     "name": "카페 하이웨스트 익선점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [
+      1
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 37.573155,
+     "lng": 126.990732,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "뜰안-seoul-jongno",
+     "entity": "뜰안-seoul-jongno",
+     "name": "뜰안",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 37.57368,
+     "lng": 126.989422,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "서울커피-익선-seoul-jongno",
+     "entity": "서울커피-익선-seoul-jongno",
+     "name": "서울커피 익선",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [
+      1
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "산모퉁이-seoul-jongno",
+     "entity": "산모퉁이-seoul-jongno",
+     "name": "산모퉁이",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "편강-율-플래그십-티하우스-seoul-jongno",
+     "entity": "편강-율-플래그십-티하우스-seoul-jongno",
+     "name": "편강 율 플래그십&티하우스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.581014,
+     "lng": 126.981243,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "도조커피-seoul-jongno",
+     "entity": "도조커피-seoul-jongno",
+     "name": "도조커피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "청수당-베이커리-seoul-jongno",
+     "entity": "청수당-베이커리-seoul-jongno",
+     "name": "청수당 베이커리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.573915,
+     "lng": 126.989655,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "어니언-안국점-seoul-jongno",
+     "entity": "어니언-안국점-seoul-jongno",
+     "name": "어니언 안국점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+         ],
+         "open": 420,
+         "close": null
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "피어커피-그랑서울-seoul-jongno",
+     "entity": "피어커피-그랑서울-seoul-jongno",
+     "name": "피어커피 그랑서울",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "파이키-seoul-jongno",
+     "entity": "파이키-seoul-jongno",
+     "name": "파이키",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4
+         ],
+         "open": 690,
+         "close": 1320
+        },
+        {
+         "days": [
+          5,
+          6
+         ],
+         "open": 690,
+         "close": 1380
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.573882,
+     "lng": 126.992315,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-뷰-seoul-jongno",
+     "entity": "카페-뷰-seoul-jongno",
+     "name": "카페 뷰",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.572015,
+     "lng": 126.993438,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "스태픽스-seoul-jongno",
+     "entity": "스태픽스-seoul-jongno",
+     "name": "스태픽스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.577474,
+     "lng": 126.96791,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "아키비스트-경복궁역-seoul-jongno",
+     "entity": "아키비스트-경복궁역-seoul-jongno",
+     "name": "아키비스트 (경복궁역)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.582216,
+     "lng": 126.972677,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "안녕-브릭샌드-인사동점-seoul-jongno",
+     "entity": "안녕-브릭샌드-인사동점-seoul-jongno",
+     "name": "안녕 브릭샌드 인사동점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "청수당-seoul-jongno",
+     "entity": "청수당-seoul-jongno",
+     "name": "청수당",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.573894,
+     "lng": 126.989786,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "브릿지파노라마-seoul-jongno",
+     "entity": "브릿지파노라마-seoul-jongno",
+     "name": "브릿지파노라마",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.568919,
+     "lng": 126.990978,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "익선주택-seoul-jongno",
+     "entity": "익선주택-seoul-jongno",
+     "name": "익선주택",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "하우크-hauke-seoul-jongno",
+     "entity": "하우크-hauke-seoul-jongno",
+     "name": "하우크(HAUKE)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "콘웨이커피-안국점-seoul-jongno",
+     "entity": "콘웨이커피-안국점-seoul-jongno",
+     "name": "콘웨이커피 안국점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "fows-seoul-jongno",
+     "entity": "fows-seoul-jongno",
+     "name": "FOWS",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "공공재-커피클럽-seoul-jongno",
+     "entity": "공공재-커피클럽-seoul-jongno",
+     "name": "공공재 커피클럽",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.577561,
+     "lng": 126.983643,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "커피친구-seoul-jongno",
+     "entity": "커피친구-seoul-jongno",
+     "name": "커피친구",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.572564,
+     "lng": 126.981823,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-수달-seoul-jongno",
+     "entity": "카페-수달-seoul-jongno",
+     "name": "카페 수달",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.576677,
+     "lng": 126.98444,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "널담은공간-경복궁점-seoul-jongno",
+     "entity": "널담은공간-경복궁점-seoul-jongno",
+     "name": "널담은공간 경복궁점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "로우루프-seoul-jongno",
+     "entity": "로우루프-seoul-jongno",
+     "name": "로우루프",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 600,
+         "close": 1200
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.580892,
+     "lng": 126.985251,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "꼬르꼬바두-seoul-jongno",
+     "entity": "꼬르꼬바두-seoul-jongno",
+     "name": "꼬르꼬바두",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+         ],
+         "open": 600,
+         "close": 1200
+        },
+        {
+         "days": [
+          0,
+          6
+         ],
+         "open": 660,
+         "close": 1200
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-텅-seoul-jongno",
+     "entity": "카페-텅-seoul-jongno",
+     "name": "카페 텅",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    }
+   ]
+  },
+  {
+   "slug": "busan-haeundae",
+   "name": "부산 해운대",
+   "shops": [
+    {
+     "id": "듀플릿-부산-해운대-해리단길점-busan-haeundae",
+     "entity": "듀플릿-부산-해운대-해리단길점-busan-haeundae",
+     "name": "듀플릿 부산 해운대 해리단길점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "마그디저트랩-busan-haeundae",
+     "entity": "마그디저트랩-busan-haeundae",
+     "name": "마그디저트랩",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "행커-busan-haeundae",
+     "entity": "행커-busan-haeundae",
+     "name": "행커",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.160059,
+     "lng": 129.181876,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "스트럿-커피-busan-haeundae",
+     "entity": "스트럿-커피-busan-haeundae",
+     "name": "스트럿 커피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.160921,
+     "lng": 129.171002,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "모어라운지-busan-haeundae",
+     "entity": "모어라운지-busan-haeundae",
+     "name": "모어라운지",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.157296,
+     "lng": 129.181637,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "스노잉클라우드-busan-haeundae",
+     "entity": "스노잉클라우드-busan-haeundae",
+     "name": "스노잉클라우드",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0,
+      1
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 600,
+         "close": 1320
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "오이라-busan-haeundae",
+     "entity": "오이라-busan-haeundae",
+     "name": "오이라",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 35.16882,
+     "lng": 129.169034,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페해운대1994-busan-haeundae",
+     "entity": "카페해운대1994-busan-haeundae",
+     "name": "카페해운대1994",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "스타벅스-하버타운점-busan-haeundae",
+     "entity": "스타벅스-하버타운점-busan-haeundae",
+     "name": "스타벅스 하버타운점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.159685,
+     "lng": 129.159518,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "파리앤케이크-busan-haeundae",
+     "entity": "파리앤케이크-busan-haeundae",
+     "name": "파리앤케이크",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.160926,
+     "lng": 129.164689,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "오프온-busan-haeundae",
+     "entity": "오프온-busan-haeundae",
+     "name": "오프온",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.165248,
+     "lng": 129.158336,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "엣지993-busan-haeundae",
+     "entity": "엣지993-busan-haeundae",
+     "name": "엣지993",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 10,
+     "trials": 26,
+     "ais": [
+      0,
+      1
+     ],
+     "every": [
+      1
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 35.156397,
+     "lng": 129.17513,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "로우앤스윗-로스터리-해운대-busan-haeundae",
+     "entity": "로우앤스윗-로스터리-해운대-busan-haeundae",
+     "name": "로우앤스윗 로스터리 (해운대)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      2,
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.164208,
+     "lng": 129.157639,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "오션브리즈-busan-haeundae",
+     "entity": "오션브리즈-busan-haeundae",
+     "name": "오션브리즈",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 560,
+         "close": 1260
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "금송덕미-해운대-해리단길점-busan-haeundae",
+     "entity": "금송덕미-해운대-해리단길점-busan-haeundae",
+     "name": "금송덕미 해운대 해리단길점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 9,
+     "trials": 26,
+     "ais": [
+      2,
+      5
+     ],
+     "every": [
+      5
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "모모스커피-마린시티점-busan-haeundae",
+     "entity": "모모스커피-마린시티점-busan-haeundae",
+     "name": "모모스커피 마린시티점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 12,
+     "trials": 26,
+     "ais": [
+      0,
+      2,
+      5
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 420,
+         "close": 1080
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 35.154886,
+     "lng": 129.144667,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "ops-해운대점-busan-haeundae",
+     "entity": "ops-해운대점-busan-haeundae",
+     "name": "OPS 해운대점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 480,
+         "close": 1320,
+         "any": true
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "랑데자뷰-해운대점-busan-haeundae",
+     "entity": "랑데자뷰-해운대점-busan-haeundae",
+     "name": "랑데자뷰 해운대점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      0,
+      2
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "금송덕미-busan-haeundae",
+     "entity": "금송덕미-busan-haeundae",
+     "name": "금송덕미",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "마린시티-엘마-busan-haeundae",
+     "entity": "마린시티-엘마-busan-haeundae",
+     "name": "마린시티 엘마",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "코오리마찌-해운대해리단길-busan-haeundae",
+     "entity": "코오리마찌-해운대해리단길-busan-haeundae",
+     "name": "코오리마찌 해운대해리단길",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "비비비당-busan-haeundae",
+     "entity": "비비비당-busan-haeundae",
+     "name": "비비비당",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 10,
+     "trials": 26,
+     "ais": [
+      0,
+      4,
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.162454,
+     "lng": 129.185058,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "워킹홀리데이-해운대-busan-haeundae",
+     "entity": "워킹홀리데이-해운대-busan-haeundae",
+     "name": "워킹홀리데이 해운대",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 11,
+     "trials": 26,
+     "ais": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "every": [
+      2
+     ],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 480,
+         "close": 1290,
+         "any": true
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 35.159873,
+     "lng": 129.16148,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "리러브-busan-haeundae",
+     "entity": "리러브-busan-haeundae",
+     "name": "리러브",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "부산당-해운대본점-busan-haeundae",
+     "entity": "부산당-해운대본점-busan-haeundae",
+     "name": "부산당 해운대본점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "히토-busan-haeundae",
+     "entity": "히토-busan-haeundae",
+     "name": "히토",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 7,
+     "trials": 26,
+     "ais": [
+      0,
+      2
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 35.164991,
+     "lng": 129.159905,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "아틀리에-스미다-미포점-busan-haeundae",
+     "entity": "아틀리에-스미다-미포점-busan-haeundae",
+     "name": "아틀리에 스미다 미포점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "who-s-who-mumu-bakery-busan-haeundae",
+     "entity": "who-s-who-mumu-bakery-busan-haeundae",
+     "name": "WHO'S WHO MUMU Bakery",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 7,
+     "trials": 26,
+     "ais": [
+      0,
+      2,
+      4
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "바다당-busan-haeundae",
+     "entity": "바다당-busan-haeundae",
+     "name": "바다당",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 8,
+     "trials": 26,
+     "ais": [
+      0,
+      1,
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "청사포역-busan-haeundae",
+     "entity": "청사포역-busan-haeundae",
+     "name": "청사포역",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.160788,
+     "lng": 129.191224,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "프루터리-포레스트-busan-haeundae",
+     "entity": "프루터리-포레스트-busan-haeundae",
+     "name": "프루터리 포레스트",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      3,
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.17959,
+     "lng": 129.19274,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "스탠다드브레드-해운대-busan-haeundae",
+     "entity": "스탠다드브레드-해운대-busan-haeundae",
+     "name": "스탠다드브레드 해운대",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.161337,
+     "lng": 129.154088,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "수월경화-busan-haeundae",
+     "entity": "수월경화-busan-haeundae",
+     "name": "수월경화",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.1761,
+     "lng": 129.196588,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "오브커피살롱-busan-haeundae",
+     "entity": "오브커피살롱-busan-haeundae",
+     "name": "오브커피살롱",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    }
+   ]
+  },
+  {
+   "slug": "busan-seomyeon",
+   "name": "부산 서면",
+   "shops": [
+    {
+     "id": "스트럿커피-busan-seomyeon",
+     "entity": "스트럿커피-busan-seomyeon",
+     "name": "스트럿커피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.154092,
+     "lng": 129.066832,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "어퍼이스트베이커리-busan-seomyeon",
+     "entity": "어퍼이스트베이커리-busan-seomyeon",
+     "name": "어퍼이스트베이커리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      2,
+      4
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 540,
+         "close": 1260
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "터스크커피-로스터스-busan-seomyeon",
+     "entity": "터스크커피-로스터스-busan-seomyeon",
+     "name": "터스크커피 로스터스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.155957,
+     "lng": 129.061592,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "서면-고메-busan-seomyeon",
+     "entity": "서면-고메-busan-seomyeon",
+     "name": "서면 고메",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0,
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.153749,
+     "lng": 129.06472,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "데이오프데이-busan-seomyeon",
+     "entity": "데이오프데이-busan-seomyeon",
+     "name": "데이오프데이",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 4,
+       "rules": [],
+       "off": [],
+       "note": "물어본 날은 다음 날 01:00까지"
+      }
+     ],
+     "fresh": false,
+     "lat": 35.155686,
+     "lng": 129.065922,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "덤보커피앤바-busan-seomyeon",
+     "entity": "덤보커피앤바-busan-seomyeon",
+     "name": "덤보커피앤바",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-벽돌-busan-seomyeon",
+     "entity": "카페-벽돌-busan-seomyeon",
+     "name": "카페 벽돌",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 11,
+     "trials": 26,
+     "ais": [
+      2,
+      5
+     ],
+     "every": [
+      2,
+      5
+     ],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          3,
+          4
+         ],
+         "open": 630,
+         "close": 1260
+        },
+        {
+         "days": [
+          5,
+          6
+         ],
+         "open": 630,
+         "close": 1320
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 35.154818,
+     "lng": 129.058041,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "베이커스룸-busan-seomyeon",
+     "entity": "베이커스룸-busan-seomyeon",
+     "name": "베이커스룸",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.153012,
+     "lng": 129.059606,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "스위디-busan-seomyeon",
+     "entity": "스위디-busan-seomyeon",
+     "name": "스위디",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 720,
+         "close": 1320
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 35.154646,
+     "lng": 129.062899,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "스위디-전포-본점-busan-seomyeon",
+     "entity": "스위디-전포-본점-busan-seomyeon",
+     "name": "스위디 전포 본점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.154647,
+     "lng": 129.062898,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "스테이트-busan-seomyeon",
+     "entity": "스테이트-busan-seomyeon",
+     "name": "스테이트",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.156973,
+     "lng": 129.066752,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "노이알트-busan-seomyeon",
+     "entity": "노이알트-busan-seomyeon",
+     "name": "노이알트",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.158672,
+     "lng": 129.066856,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "오프-커스-베이커리-카페-busan-seomyeon",
+     "entity": "오프-커스-베이커리-카페-busan-seomyeon",
+     "name": "오프 커스 베이커리 카페",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 7,
+     "trials": 26,
+     "ais": [
+      0,
+      5
+     ],
+     "every": [
+      5
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "북카페-비망록-busan-seomyeon",
+     "entity": "북카페-비망록-busan-seomyeon",
+     "name": "북카페 비망록",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "올드몬트베이글-부산점-busan-seomyeon",
+     "entity": "올드몬트베이글-부산점-busan-seomyeon",
+     "name": "올드몬트베이글 부산점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 600,
+         "close": 1200
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "모던테이블-busan-seomyeon",
+     "entity": "모던테이블-busan-seomyeon",
+     "name": "모던테이블",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      1,
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.153885,
+     "lng": 129.061612,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "시그마0-3-로스터리-라운지-busan-seomyeon",
+     "entity": "시그마0-3-로스터리-라운지-busan-seomyeon",
+     "name": "시그마0.3 로스터리 & 라운지",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "블랙업커피-서면본점-busan-seomyeon",
+     "entity": "블랙업커피-서면본점-busan-seomyeon",
+     "name": "블랙업커피 서면본점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 15,
+     "trials": 26,
+     "ais": [
+      0,
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 540,
+         "close": 1320
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 35.15605,
+     "lng": 129.059981,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "힙피-busan-seomyeon",
+     "entity": "힙피-busan-seomyeon",
+     "name": "힙피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 35.152814,
+     "lng": 129.067826,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "히떼로스터리-busan-seomyeon",
+     "entity": "히떼로스터리-busan-seomyeon",
+     "name": "히떼로스터리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.155747,
+     "lng": 129.068195,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "스페이스앤무드-busan-seomyeon",
+     "entity": "스페이스앤무드-busan-seomyeon",
+     "name": "스페이스앤무드",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "롱드라이버스-busan-seomyeon",
+     "entity": "롱드라이버스-busan-seomyeon",
+     "name": "롱드라이버스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.157939,
+     "lng": 129.066198,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "더빌리지샵-busan-seomyeon",
+     "entity": "더빌리지샵-busan-seomyeon",
+     "name": "더빌리지샵",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 35.152603,
+     "lng": 129.067542,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "차선책-서면점-busan-seomyeon",
+     "entity": "차선책-서면점-busan-seomyeon",
+     "name": "차선책 서면점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [
+      1
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unsure",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "베르크-로스터스-busan-seomyeon",
+     "entity": "베르크-로스터스-busan-seomyeon",
+     "name": "베르크 로스터스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "프루토-프루타-busan-seomyeon",
+     "entity": "프루토-프루타-busan-seomyeon",
+     "name": "프루토 프루타",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.156424,
+     "lng": 129.067016,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "백금당-전포점-busan-seomyeon",
+     "entity": "백금당-전포점-busan-seomyeon",
+     "name": "백금당 전포점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.158754,
+     "lng": 129.063984,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "넉아웃-busan-seomyeon",
+     "entity": "넉아웃-busan-seomyeon",
+     "name": "넉아웃",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      0,
+      3
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 35.156951,
+     "lng": 129.062008,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "브룩스-busan-seomyeon",
+     "entity": "브룩스-busan-seomyeon",
+     "name": "브룩스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.156738,
+     "lng": 129.059896,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "샬롯디저트-busan-seomyeon",
+     "entity": "샬롯디저트-busan-seomyeon",
+     "name": "샬롯디저트",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.155301,
+     "lng": 129.06703,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "파스쿠찌-부산비즈니스호텔점-busan-seomyeon",
+     "entity": "파스쿠찌-부산비즈니스호텔점-busan-seomyeon",
+     "name": "파스쿠찌 부산비즈니스호텔점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "다운트클래식-busan-seomyeon",
+     "entity": "다운트클래식-busan-seomyeon",
+     "name": "다운트클래식",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.157511,
+     "lng": 129.060872,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "라숲-busan-seomyeon",
+     "entity": "라숲-busan-seomyeon",
+     "name": "라숲",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      0,
+      3
+     ],
+     "every": [
+      3
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 35.157131,
+     "lng": 129.062091,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    }
+   ]
+  },
+  {
+   "slug": "jeonju",
+   "name": "전주",
+   "shops": [
+    {
+     "id": "시화-커피-하우스-jeonju",
+     "entity": "시화-커피-하우스-jeonju",
+     "name": "시화 커피 하우스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      2,
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.810062,
+     "lng": 127.116917,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "너의고양이-jeonju",
+     "entity": "너의고양이-jeonju",
+     "name": "너의고양이",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "마래당-jeonju",
+     "entity": "마래당-jeonju",
+     "name": "마래당",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.819318,
+     "lng": 127.142638,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "포도시커피-jeonju",
+     "entity": "포도시커피-jeonju",
+     "name": "포도시커피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.820743,
+     "lng": 127.139696,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-복선-jeonju",
+     "entity": "카페-복선-jeonju",
+     "name": "카페 복선",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.80901,
+     "lng": 127.159559,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "디오니카페-jeonju",
+     "entity": "디오니카페-jeonju",
+     "name": "디오니카페",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.851359,
+     "lng": 127.035898,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페1938-jeonju",
+     "entity": "카페1938-jeonju",
+     "name": "카페1938",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0,
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "노트릭-jeonju",
+     "entity": "노트릭-jeonju",
+     "name": "노트릭",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      1,
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "현해탄-jeonju",
+     "entity": "현해탄-jeonju",
+     "name": "현해탄",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.821212,
+     "lng": 127.139541,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "라스트쿠프-jeonju",
+     "entity": "라스트쿠프-jeonju",
+     "name": "라스트쿠프",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.81686,
+     "lng": 127.141773,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "사람사이사람-jeonju",
+     "entity": "사람사이사람-jeonju",
+     "name": "사람사이사람",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.818531,
+     "lng": 127.139311,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "물빛정원-jeonju",
+     "entity": "물빛정원-jeonju",
+     "name": "물빛정원",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.884337,
+     "lng": 127.126823,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "mtt-에코시티본점-jeonju",
+     "entity": "mtt-에코시티본점-jeonju",
+     "name": "MTT 에코시티본점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "팀버앤타임-jeonju",
+     "entity": "팀버앤타임-jeonju",
+     "name": "팀버앤타임",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.819146,
+     "lng": 127.152415,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "cafe-dumbo-jeonju",
+     "entity": "cafe-dumbo-jeonju",
+     "name": "CAFE DUMBO",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "삼천빌리지-jeonju",
+     "entity": "삼천빌리지-jeonju",
+     "name": "삼천빌리지",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      3,
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "전망대-카페-pov-jeonju",
+     "entity": "전망대-카페-pov-jeonju",
+     "name": "전망대 카페(POV)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-전망-jeonju",
+     "entity": "카페-전망-jeonju",
+     "name": "카페 전망",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-이르리-jeonju",
+     "entity": "카페-이르리-jeonju",
+     "name": "카페 이르리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 12,
+     "trials": 26,
+     "ais": [
+      0,
+      1
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 35.813875,
+     "lng": 127.15291,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "평화와평화-jeonju",
+     "entity": "평화와평화-jeonju",
+     "name": "평화와평화",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 8,
+     "trials": 26,
+     "ais": [
+      0,
+      2,
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.817044,
+     "lng": 127.144881,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-차미라미-jeonju",
+     "entity": "카페-차미라미-jeonju",
+     "name": "카페 차미라미",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 600,
+         "close": 1320,
+         "any": true
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 35.817131,
+     "lng": 127.150695,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "카페달곰-jeonju",
+     "entity": "카페달곰-jeonju",
+     "name": "카페달곰",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 35.813694,
+     "lng": 127.152908,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "맘앤타르트-전주한옥마을본점-jeonju",
+     "entity": "맘앤타르트-전주한옥마을본점-jeonju",
+     "name": "맘앤타르트 전주한옥마을본점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 35.814509,
+     "lng": 127.148831,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "대율담-jeonju",
+     "entity": "대율담-jeonju",
+     "name": "대율담",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0,
+      5
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 0,
+       "rules": [],
+       "off": [
+        0
+       ]
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "전망-카페-jeonju",
+     "entity": "전망-카페-jeonju",
+     "name": "전망 (카페)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "vms-커피-jeonju",
+     "entity": "vms-커피-jeonju",
+     "name": "VMS 커피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "광커피-jeonju",
+     "entity": "광커피-jeonju",
+     "name": "광커피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 35.809667,
+     "lng": 127.152661,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "프랭크커핀바-효자점-jeonju",
+     "entity": "프랭크커핀바-효자점-jeonju",
+     "name": "프랭크커핀바 효자점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.823109,
+     "lng": 127.103313,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "포랩스커피컴퍼니-신시가지효자점-jeonju",
+     "entity": "포랩스커피컴퍼니-신시가지효자점-jeonju",
+     "name": "포랩스커피컴퍼니 신시가지효자점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "어스피스-jeonju",
+     "entity": "어스피스-jeonju",
+     "name": "어스피스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unsure",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "커피발전소-jeonju",
+     "entity": "커피발전소-jeonju",
+     "name": "커피발전소",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.846424,
+     "lng": 127.121566,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "올올-jeonju",
+     "entity": "올올-jeonju",
+     "name": "올올",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.81799,
+     "lng": 127.150475,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "외할머니솜씨-jeonju",
+     "entity": "외할머니솜씨-jeonju",
+     "name": "외할머니솜씨",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      0,
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.812748,
+     "lng": 127.152008,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "풍년제과-본점-jeonju",
+     "entity": "풍년제과-본점-jeonju",
+     "name": "풍년제과 본점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.826268,
+     "lng": 127.144809,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "차경-jeonju",
+     "entity": "차경-jeonju",
+     "name": "차경",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 7,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.816731,
+     "lng": 127.150756,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "디오니-jeonju",
+     "entity": "디오니-jeonju",
+     "name": "디오니",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.85136,
+     "lng": 127.035898,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "라스트위크-jeonju",
+     "entity": "라스트위크-jeonju",
+     "name": "라스트위크",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.814712,
+     "lng": 127.14485,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "지티커피-전주점-jeonju",
+     "entity": "지티커피-전주점-jeonju",
+     "name": "지티커피 전주점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.817032,
+     "lng": 127.105499,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "디저트39-전주-객사점-jeonju",
+     "entity": "디저트39-전주-객사점-jeonju",
+     "name": "디저트39 전주 객사점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.820564,
+     "lng": 127.14569,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "디드-jeonju",
+     "entity": "디드-jeonju",
+     "name": "디드",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 35.821397,
+     "lng": 127.141278,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "전주한옥마을전망대카페-jeonju",
+     "entity": "전주한옥마을전망대카페-jeonju",
+     "name": "전주한옥마을전망대카페",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "꼬지따뽕-jeonju",
+     "entity": "꼬지따뽕-jeonju",
+     "name": "꼬지따뽕",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "넛지-jeonju",
+     "entity": "넛지-jeonju",
+     "name": "넛지",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "미곡로스터리-jeonju",
+     "entity": "미곡로스터리-jeonju",
+     "name": "미곡로스터리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      1,
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "누에그-jeonju",
+     "entity": "누에그-jeonju",
+     "name": "누에그",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.840431,
+     "lng": 127.122647,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-후우링-jeonju",
+     "entity": "카페-후우링-jeonju",
+     "name": "카페 후우링",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 35.813352,
+     "lng": 127.099052,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    }
+   ]
+  },
+  {
+   "slug": "gangneung",
+   "name": "강릉",
+   "shops": [
+    {
+     "id": "허스크밀-gangneung",
+     "entity": "허스크밀-gangneung",
+     "name": "허스크밀",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0,
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.794448,
+     "lng": 128.914619,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "갤러리밥스-gangneung",
+     "entity": "갤러리밥스-gangneung",
+     "name": "갤러리밥스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 10,
+     "trials": 26,
+     "ais": [
+      0,
+      2
+     ],
+     "every": [
+      0
+     ],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 690,
+         "close": 1140,
+         "any": true
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.787306,
+     "lng": 128.907995,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "테라로사-경포호수점-gangneung",
+     "entity": "테라로사-경포호수점-gangneung",
+     "name": "테라로사 경포호수점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 10,
+     "trials": 26,
+     "ais": [
+      0,
+      2
+     ],
+     "every": [
+      0
+     ],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 540,
+         "close": 1260
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "곳-gangneung",
+     "entity": "곳-gangneung",
+     "name": "곳",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 7,
+     "trials": 26,
+     "ais": [
+      2,
+      5
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 540,
+         "close": 1260
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "엔드-투-앤드-gangneung",
+     "entity": "엔드-투-앤드-gangneung",
+     "name": "엔드 투 앤드",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.787458,
+     "lng": 128.926062,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "346커피스토리-gangneung",
+     "entity": "346커피스토리-gangneung",
+     "name": "346커피스토리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 12,
+     "trials": 26,
+     "ais": [
+      0,
+      4
+     ],
+     "every": [
+      0,
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 37.794448,
+     "lng": 128.918976,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "테라로사-커피공장-gangneung",
+     "entity": "테라로사-커피공장-gangneung",
+     "name": "테라로사 커피공장",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 17,
+     "trials": 26,
+     "ais": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ],
+     "every": [
+      0,
+      1
+     ],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 540,
+         "close": 1140
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "순두부젤라또-2호점-gangneung",
+     "entity": "순두부젤라또-2호점-gangneung",
+     "name": "순두부젤라또 2호점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.771322,
+     "lng": 128.947163,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "홍제멘션-gangneung",
+     "entity": "홍제멘션-gangneung",
+     "name": "홍제멘션",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.750243,
+     "lng": 128.886081,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "테라로사-강릉-신라모노그램점-gangneung",
+     "entity": "테라로사-강릉-신라모노그램점-gangneung",
+     "name": "테라로사 강릉 신라모노그램점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "봉봉방앗간-bing-gangneung",
+     "entity": "봉봉방앗간-bing-gangneung",
+     "name": "봉봉방앗간",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 1,
+       "rules": [
+        {
+         "days": [
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 660,
+         "close": 1080
+        }
+       ],
+       "off": [
+        0,
+        1
+       ]
+      }
+     ],
+     "fresh": false,
+     "lat": 37.751057,
+     "lng": 128.892428,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "산토리니-커피-안목-gangneung",
+     "entity": "산토리니-커피-안목-gangneung",
+     "name": "산토리니 커피 (안목)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 540,
+         "close": 1320,
+         "any": true
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": true,
+     "lat": 37.770753,
+     "lng": 128.9501,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "강냉이소쿠리-gangneung",
+     "entity": "강냉이소쿠리-gangneung",
+     "name": "강냉이소쿠리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "오월커피-gangneung",
+     "entity": "오월커피-gangneung",
+     "name": "오월커피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unsure",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페콥스-gangneung",
+     "entity": "카페콥스-gangneung",
+     "name": "카페콥스",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.788195,
+     "lng": 128.914483,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "커피내리는-버스정류장-gangneung",
+     "entity": "커피내리는-버스정류장-gangneung",
+     "name": "커피내리는 버스정류장",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 600,
+         "close": 960,
+         "any": true
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": true,
+     "lat": 37.764554,
+     "lng": 128.891965,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "그리우니-gangneung",
+     "entity": "그리우니-gangneung",
+     "name": "그리우니",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.789059,
+     "lng": 128.909491,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "마더커피-강문동-gangneung",
+     "entity": "마더커피-강문동-gangneung",
+     "name": "마더커피 (강문동)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "보사노바-커피로스터스-강릉점-gangneung",
+     "entity": "보사노바-커피로스터스-강릉점-gangneung",
+     "name": "보사노바 커피로스터스 강릉점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 20,
+     "trials": 26,
+     "ais": [
+      0,
+      4,
+      5
+     ],
+     "every": [
+      5
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 37.77204,
+     "lng": 128.94784,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "강릉-빵다방-gangneung",
+     "entity": "강릉-빵다방-gangneung",
+     "name": "강릉 빵다방",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "보헤미안-박이추-커피공장-gangneung",
+     "entity": "보헤미안-박이추-커피공장-gangneung",
+     "name": "보헤미안 박이추 커피공장",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 13,
+     "trials": 26,
+     "ais": [
+      0,
+      2
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-툇마루-gangneung",
+     "entity": "카페-툇마루-gangneung",
+     "name": "카페 툇마루",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 12,
+     "trials": 26,
+     "ais": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 660,
+         "close": 1140
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.792839,
+     "lng": 128.914588,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "커피커퍼-안목점-gangneung",
+     "entity": "커피커퍼-안목점-gangneung",
+     "name": "커피커퍼 안목점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.772657,
+     "lng": 128.947231,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "도깨비젤라또-직영본점-gangneung",
+     "entity": "도깨비젤라또-직영본점-gangneung",
+     "name": "도깨비젤라또 직영본점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 37.879426,
+     "lng": 128.833763,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페소돌엔-gangneung",
+     "entity": "카페소돌엔-gangneung",
+     "name": "카페소돌엔",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 480,
+         "close": 1200,
+         "any": true
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 37.906163,
+     "lng": 128.827876,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "아이즈로스터리-gangneung",
+     "entity": "아이즈로스터리-gangneung",
+     "name": "아이즈로스터리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.751635,
+     "lng": 128.861078,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "보헤미안박이추커피-본점-gangneung",
+     "entity": "보헤미안박이추커피-본점-gangneung",
+     "name": "보헤미안박이추커피 본점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          4,
+          5
+         ],
+         "open": 540,
+         "close": 1020
+        },
+        {
+         "days": [
+          0,
+          6
+         ],
+         "open": 480,
+         "close": 1020
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": true,
+     "lat": 37.846927,
+     "lng": 128.866861,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "툇마루-중앙시장점-gangneung",
+     "entity": "툇마루-중앙시장점-gangneung",
+     "name": "툇마루 중앙시장점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페제니엘-주문진점-gangneung",
+     "entity": "카페제니엘-주문진점-gangneung",
+     "name": "카페제니엘 주문진점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 37.894519,
+     "lng": 128.833924,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "정남미명과-강릉본점-gangneung",
+     "entity": "정남미명과-강릉본점-gangneung",
+     "name": "정남미명과 강릉본점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    }
+   ]
+  },
+  {
+   "slug": "yeosu",
+   "name": "여수",
+   "shops": [
+    {
+     "id": "하이마레-yeosu",
+     "entity": "하이마레-yeosu",
+     "name": "하이마레",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 34.737384,
+     "lng": 127.742266,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "아베크소호-yeosu",
+     "entity": "아베크소호-yeosu",
+     "name": "아베크소호",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 34.740253,
+     "lng": 127.649677,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "모이핀-오션점-yeosu",
+     "entity": "모이핀-오션점-yeosu",
+     "name": "모이핀 오션점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 15,
+     "trials": 26,
+     "ais": [
+      1,
+      4
+     ],
+     "every": [
+      1,
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "프롬나드-yeosu",
+     "entity": "프롬나드-yeosu",
+     "name": "프롬나드",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-서목-yeosu",
+     "entity": "카페-서목-yeosu",
+     "name": "카페 서목",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 34.72061,
+     "lng": 127.703569,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "스타벅스-더여수돌산dt점-yeosu",
+     "entity": "스타벅스-더여수돌산dt점-yeosu",
+     "name": "스타벅스 더여수돌산DT점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 34.727425,
+     "lng": 127.744024,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "ncnp-yeosu",
+     "entity": "ncnp-yeosu",
+     "name": "NCNP",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0,
+      2
+     ],
+     "every": [
+      0
+     ],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 660,
+         "close": 1140,
+         "any": true
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "와이드-커피-스탠드-yeosu",
+     "entity": "와이드-커피-스탠드-yeosu",
+     "name": "와이드 커피 스탠드",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 7,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 34.737935,
+     "lng": 127.741674,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "낭만카페-yeosu",
+     "entity": "낭만카페-yeosu",
+     "name": "낭만카페",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 12,
+     "trials": 26,
+     "ais": [
+      0,
+      3,
+      4
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 34.738733,
+     "lng": 127.740359,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "메리엘-yeosu",
+     "entity": "메리엘-yeosu",
+     "name": "메리엘",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 660,
+         "close": 1080,
+         "any": true
+        }
+       ],
+       "off": [
+        1
+       ]
+      }
+     ],
+     "fresh": false,
+     "lat": 34.780151,
+     "lng": 127.745697,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "로스티아-yeosu",
+     "entity": "로스티아-yeosu",
+     "name": "로스티아",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 7,
+     "trials": 26,
+     "ais": [
+      0,
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 34.700375,
+     "lng": 127.760875,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "모카힐-이순신광장점-yeosu",
+     "entity": "모카힐-이순신광장점-yeosu",
+     "name": "모카힐 (이순신광장점)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 34.738122,
+     "lng": 127.742256,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "이루소-yeosu",
+     "entity": "이루소-yeosu",
+     "name": "이루소",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 34.778972,
+     "lng": 127.745101,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "모이핀-여수-카페-yeosu",
+     "entity": "모이핀-여수-카페-yeosu",
+     "name": "모이핀 (여수 카페)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0,
+      2,
+      5
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 34.687887,
+     "lng": 127.779308,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "카페-라피끄-yeosu",
+     "entity": "카페-라피끄-yeosu",
+     "name": "카페 라피끄",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 10,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [
+      5
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 34.695886,
+     "lng": 127.777773,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "여수당-yeosu",
+     "entity": "여수당-yeosu",
+     "name": "여수당",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unsure",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "모카힐-yeosu",
+     "entity": "모카힐-yeosu",
+     "name": "모카힐",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 34.738122,
+     "lng": 127.742256,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "히든로스터리-커피바-yeosu",
+     "entity": "히든로스터리-커피바-yeosu",
+     "name": "히든로스터리&커피바",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "무슬소리-yeosu",
+     "entity": "무슬소리-yeosu",
+     "name": "무슬소리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-포-yeosu",
+     "entity": "카페-포-yeosu",
+     "name": "카페 포",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 7,
+     "trials": 26,
+     "ais": [
+      0,
+      1
+     ],
+     "every": [
+      1
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 34.738969,
+     "lng": 127.740056,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페여수에서-yeosu",
+     "entity": "카페여수에서-yeosu",
+     "name": "카페여수에서",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      2,
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 720,
+         "close": 1140,
+         "any": true
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 34.737857,
+     "lng": 127.740143,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "비스토프-yeosu",
+     "entity": "비스토프-yeosu",
+     "name": "비스토프",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "골목길-식탁-yeosu",
+     "entity": "골목길-식탁-yeosu",
+     "name": "골목길 식탁",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 34.741533,
+     "lng": 127.741784,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "아르주-arzu-yeosu",
+     "entity": "아르주-arzu-yeosu",
+     "name": "아르주(ARZU)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페드몽돌-yeosu",
+     "entity": "카페드몽돌-yeosu",
+     "name": "카페드몽돌",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 34.681645,
+     "lng": 127.775831,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "종화동-다방-yeosu",
+     "entity": "종화동-다방-yeosu",
+     "name": "종화동 다방",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 34.739842,
+     "lng": 127.735376,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "모이핀-시티점-yeosu",
+     "entity": "모이핀-시티점-yeosu",
+     "name": "모이핀 시티점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "암파스타레-프롬나드-yeosu",
+     "entity": "암파스타레-프롬나드-yeosu",
+     "name": "암파스타레 프롬나드",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "하얀파도-yeosu",
+     "entity": "하얀파도-yeosu",
+     "name": "하얀파도",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 34.731849,
+     "lng": 127.737484,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "나의여수-yeosu",
+     "entity": "나의여수-yeosu",
+     "name": "나의여수",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 34.741588,
+     "lng": 127.742603,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "파란시-paransi-yeosu",
+     "entity": "파란시-paransi-yeosu",
+     "name": "파란시(PARANSI)",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 34.705882,
+     "lng": 127.756452,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name"
+    },
+    {
+     "id": "브라운아워-yeosu",
+     "entity": "브라운아워-yeosu",
+     "name": "브라운아워",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 34.741306,
+     "lng": 127.673572,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "솔레일-yeosu",
+     "entity": "솔레일-yeosu",
+     "name": "솔레일",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 34.74774,
+     "lng": 127.678204,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "커피헨지-해양공원점-yeosu",
+     "entity": "커피헨지-해양공원점-yeosu",
+     "name": "커피헨지 해양공원점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    }
+   ]
+  },
+  {
+   "slug": "jeju",
+   "name": "제주",
+   "shops": [
+    {
+     "id": "음파-jeju",
+     "entity": "음파-jeju",
+     "name": "음파",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 33.512449,
+     "lng": 126.521172,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "더-클리프-jeju",
+     "entity": "더-클리프-jeju",
+     "name": "더 클리프",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0,
+      5
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 33.244334,
+     "lng": 126.415501,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "서귀포시"
+    },
+    {
+     "id": "애월당-애월-제과-본점-jeju",
+     "entity": "애월당-애월-제과-본점-jeju",
+     "name": "애월당 애월 제과 본점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "나우카페-제주-jeju",
+     "entity": "나우카페-제주-jeju",
+     "name": "나우카페 제주",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 33.269571,
+     "lng": 126.417787,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name",
+     "zone": "서귀포시"
+    },
+    {
+     "id": "중문별장-jeju",
+     "entity": "중문별장-jeju",
+     "name": "중문별장",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [
+      4
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 33.252209,
+     "lng": 126.440396,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "서귀포시"
+    },
+    {
+     "id": "미남-미녀-jeju",
+     "entity": "미남-미녀-jeju",
+     "name": "미남 미녀",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 33.260172,
+     "lng": 126.412232,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "서귀포시"
+    },
+    {
+     "id": "카페-레이어드-제주점-jeju",
+     "entity": "카페-레이어드-제주점-jeju",
+     "name": "카페 레이어드 제주점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "비밀역-jeju",
+     "entity": "비밀역-jeju",
+     "name": "비밀역",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 33.241861,
+     "lng": 126.33265,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "서귀포시"
+    },
+    {
+     "id": "마음에온-jeju",
+     "entity": "마음에온-jeju",
+     "name": "마음에온",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 600,
+         "close": 1200
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 33.514568,
+     "lng": 126.525965,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "담소요-jeju",
+     "entity": "담소요-jeju",
+     "name": "담소요",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 33.299667,
+     "lng": 126.62429,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "서귀포시"
+    },
+    {
+     "id": "카페유주-jeju",
+     "entity": "카페유주-jeju",
+     "name": "카페유주",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 33.405452,
+     "lng": 126.257273,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name",
+     "zone": "제주시"
+    },
+    {
+     "id": "코리코카페-제주점-jeju",
+     "entity": "코리코카페-제주점-jeju",
+     "name": "코리코카페 제주점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "오드씽-jeju",
+     "entity": "오드씽-jeju",
+     "name": "오드씽",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 33.461831,
+     "lng": 126.526856,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "휴일로-카페-jeju",
+     "entity": "휴일로-카페-jeju",
+     "name": "휴일로 카페",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 33.232284,
+     "lng": 126.366379,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name",
+     "zone": "서귀포시"
+    },
+    {
+     "id": "빙글즈-jeju",
+     "entity": "빙글즈-jeju",
+     "name": "빙글즈",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "식물집-jeju",
+     "entity": "식물집-jeju",
+     "name": "식물집",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "노티드-제주-jeju",
+     "entity": "노티드-제주-jeju",
+     "name": "노티드 제주",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 5,
+     "trials": 26,
+     "ais": [
+      0,
+      5
+     ],
+     "every": [
+      0
+     ],
+     "said": [
+      {
+       "by": 0,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 540,
+         "close": 1200,
+         "any": true
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "블루보틀-제주카페-jeju",
+     "entity": "블루보틀-제주카페-jeju",
+     "name": "블루보틀 제주카페",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "카페-델문도-jeju",
+     "entity": "카페-델문도-jeju",
+     "name": "카페 델문도",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      1,
+      5
+     ],
+     "every": [
+      5
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "우투아-jeju",
+     "entity": "우투아-jeju",
+     "name": "우투아",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 33.369443,
+     "lng": 126.206078,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "도바나-jeju",
+     "entity": "도바나-jeju",
+     "name": "도바나",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 33.509807,
+     "lng": 126.520138,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "자연in-plant827-jeju",
+     "entity": "자연in-plant827-jeju",
+     "name": "자연in PLANT827",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "공천포-카페숑-jeju",
+     "entity": "공천포-카페숑-jeju",
+     "name": "공천포 카페숑",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "글러트니커피-jeju",
+     "entity": "글러트니커피-jeju",
+     "name": "글러트니커피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 660,
+         "close": 1200
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 33.486588,
+     "lng": 126.534894,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "윈드스톤-jeju",
+     "entity": "윈드스톤-jeju",
+     "name": "윈드스톤",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 33.460428,
+     "lng": 126.436121,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "비수기애호가-jeju",
+     "entity": "비수기애호가-jeju",
+     "name": "비수기애호가",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 600,
+         "close": 1080
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 33.543159,
+     "lng": 126.830797,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "랜디스도넛-jeju",
+     "entity": "랜디스도넛-jeju",
+     "name": "랜디스도넛",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "이끼숲소길-jeju",
+     "entity": "이끼숲소길-jeju",
+     "name": "이끼숲소길",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "제레미-jeju",
+     "entity": "제레미-jeju",
+     "name": "제레미",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 33.464538,
+     "lng": 126.318514,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "제주당-jeju",
+     "entity": "제주당-jeju",
+     "name": "제주당",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 600,
+         "close": 1260
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "월정리-lowa-jeju",
+     "entity": "월정리-lowa-jeju",
+     "name": "월정리 LOWA",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "인디고인디드-jeju",
+     "entity": "인디고인디드-jeju",
+     "name": "인디고인디드",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "카페-끄덕-jeju",
+     "entity": "카페-끄덕-jeju",
+     "name": "카페 끄덕",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 33.516472,
+     "lng": 126.957676,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name",
+     "zone": "제주시"
+    },
+    {
+     "id": "카페오놀-jeju",
+     "entity": "카페오놀-jeju",
+     "name": "카페오놀",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 33.23878,
+     "lng": 126.439621,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name",
+     "zone": "서귀포시"
+    },
+    {
+     "id": "서귀피안-베이커리-jeju",
+     "entity": "서귀피안-베이커리-jeju",
+     "name": "서귀피안 베이커리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      0,
+      2,
+      4
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 480,
+         "close": 1140
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "zone": "서귀포시"
+    },
+    {
+     "id": "클랭블루-jeju",
+     "entity": "클랭블루-jeju",
+     "name": "클랭블루",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "새물-jeju",
+     "entity": "새물-jeju",
+     "name": "새물",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 33.478687,
+     "lng": 126.369829,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "찰리공장-제주동문시장본점-jeju",
+     "entity": "찰리공장-제주동문시장본점-jeju",
+     "name": "찰리공장 제주동문시장본점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 33.511588,
+     "lng": 126.526761,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "해지개-카페-jeju",
+     "entity": "해지개-카페-jeju",
+     "name": "해지개 카페",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 540,
+         "close": 1260
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": false,
+     "lat": 33.464214,
+     "lng": 126.308957,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name",
+     "zone": "제주시"
+    },
+    {
+     "id": "소길다방-jeju",
+     "entity": "소길다방-jeju",
+     "name": "소길다방",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 33.438889,
+     "lng": 126.379264,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "하이엔드제주-jeju",
+     "entity": "하이엔드제주-jeju",
+     "name": "하이엔드제주",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "서귀포-콜레트커피-jeju",
+     "entity": "서귀포-콜레트커피-jeju",
+     "name": "서귀포 콜레트커피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      1
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "머문-jeju",
+     "entity": "머문-jeju",
+     "name": "머문",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 33.555492,
+     "lng": 126.795718,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "베릴-jeju",
+     "entity": "베릴-jeju",
+     "name": "베릴",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 33.397585,
+     "lng": 126.24257,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "듀포레-jeju",
+     "entity": "듀포레-jeju",
+     "name": "듀포레",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 600,
+         "close": 1260
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": true,
+     "lat": 33.518546,
+     "lng": 126.50006,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "새빌-jeju",
+     "entity": "새빌-jeju",
+     "name": "새빌",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "노을리-jeju",
+     "entity": "노을리-jeju",
+     "name": "노을리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 33.479912,
+     "lng": 126.372796,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "우정원베이커리-제주삼나무점-jeju",
+     "entity": "우정원베이커리-제주삼나무점-jeju",
+     "name": "우정원베이커리 제주삼나무점",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      2
+     ],
+     "every": [],
+     "said": [
+      {
+       "by": 2,
+       "rules": [
+        {
+         "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "open": 540,
+         "close": 1080
+        }
+       ],
+       "off": []
+      }
+     ],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "웃뜨리-jeju",
+     "entity": "웃뜨리-jeju",
+     "name": "웃뜨리",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "커피-템플-jeju",
+     "entity": "커피-템플-jeju",
+     "name": "커피 템플",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 6,
+     "trials": 26,
+     "ais": [
+      0,
+      1,
+      5
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": 33.478057,
+     "lng": 126.570011,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "울트라-마린-jeju",
+     "entity": "울트라-마린-jeju",
+     "name": "울트라 마린",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 4,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [
+      0
+     ],
+     "said": [],
+     "fresh": false,
+     "lat": null,
+     "lng": null,
+     "tel": null,
+     "permit": {
+      "status": "unsure",
+      "on": null
+     },
+     "rest": null
+    },
+    {
+     "id": "미르담-jeju",
+     "entity": "미르담-jeju",
+     "name": "미르담",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      4
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 33.510987,
+     "lng": 126.503731,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "제주-우무-jeju",
+     "entity": "제주-우무-jeju",
+     "name": "제주 우무",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 1,
+     "trials": 26,
+     "ais": [
+      5
+     ],
+     "every": [],
+     "said": [],
+     "fresh": true,
+     "lat": 33.405929,
+     "lng": 126.256473,
+     "tel": null,
+     "permit": {
+      "status": "unchecked",
+      "on": null
+     },
+     "rest": null,
+     "spot": "name",
+     "zone": "제주시"
+    },
+    {
+     "id": "리버브제주-jeju",
+     "entity": "리버브제주-jeju",
+     "name": "리버브제주",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 3,
+     "trials": 26,
+     "ais": [
+      3
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 33.442166,
+     "lng": 126.281098,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "제주시"
+    },
+    {
+     "id": "사일리커피-jeju",
+     "entity": "사일리커피-jeju",
+     "name": "사일리커피",
+     "leaves": [
+      "places-cafes"
+     ],
+     "mentions": 2,
+     "trials": 26,
+     "ais": [
+      0
+     ],
+     "every": [],
+     "said": [],
+     "fresh": false,
+     "lat": 33.200042,
+     "lng": 126.276006,
+     "tel": null,
+     "permit": {
+      "status": "open",
+      "on": null
+     },
+     "rest": null,
+     "zone": "서귀포시"
+    }
+   ]
+  }
+ ]
+}
