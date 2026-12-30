@@ -512,10 +512,14 @@ const big = (lines, { name, demo } = {}) => `<h1 class="big" tabindex="-1" style
 
 // 가게 고르기. 이름으로 열 동네를 한꺼번에 찾고, 이름을 모르면 동네와 갈 곳으로 둘러본다.
 const flat = (x) => String(x).normalize("NFC").toLowerCase().replace(/[\s()&.'’-]/g, "");
+// "성수 어니언"처럼 낱말 차례를 바꿔 쳐도, 붙여 쳐도 "어니언 성수"를 찾는다.
 function search(all, text) {
-  const q = flat(text);
+  const q = flat(text), words = String(text).split(/\s+/).map(flat).filter(Boolean);
   if (!q) return [];
-  return all.filter((s) => flat(s.name).includes(q)).sort((a, b) => flat(a.name).indexOf(q) - flat(b.name).indexOf(q) || a.name.length - b.name.length).slice(0, 8);
+  const swapped = [...q].map((_, i) => i > 1 && q.length - i > 1 ? q.slice(i) + q.slice(0, i) : null).filter(Boolean);
+  const hit = (n) => n.includes(q) || (words.length > 1 && words.every((w) => n.includes(w))) || swapped.some((w) => n.includes(w));
+  const near = (n) => (n.includes(q) ? n.indexOf(q) : 99);
+  return all.filter((s) => hit(flat(s.name))).sort((a, b) => near(flat(a.name)) - near(flat(b.name)) || a.name.length - b.name.length).slice(0, 8);
 }
 // 벽에 걸린 작은 팻말. 흰색은 AI 답에 적힌 시간일 뿐이라 아직 확인 전이고, 연두색은 내가 확인한 것이다.
 // 팻말 하나에 적을 것을 한곳에서 정한다. 시간을 밀 때도 이것으로 다시 적는다.
@@ -535,7 +539,7 @@ function found(o, regions, choice, { query = "", hits, all = false, mine } = {})
   const up = (hits ?? []).filter((s) => !s.st || ["open", "unchecked"].includes(s.st));
   if (query.trim()) return hits === null ? '<p class="hint">이름을 찾고 있어요.</p>'
     : hits.length ? (up.length ? `<ul class="wall">${up.map((s) => tagSign(s, o, { side: s.regionName, mine })).join("")}</ul>` : `<p class="hint"><b>${esc(hits[0].name)}: 벽에서 뺐어요.</b><br>영업 신고를 확인하지 못한 가게예요.</p>`) + (up.length ? `<p class="hint s">찾는 가게가 없나요?</p>${mineOwn(query)}` : "")
-    : `<p class="hint"><b>“${esc(query.trim())}”${eun(query.trim())} 목록에 없어요.</b><br>이번 주에 AI가 추천하지 않은 가게예요. 그래도 확인하고 답장할 수 있어요.</p>${mineOwn(query)}`;
+    : `<p class="hint"><b>“${esc(query.trim())}”${eun(query.trim())} 목록에서 못 찾았어요.</b><br>이름을 짧게 쳐 보세요. 없어도 그대로 확인하고 답장할 수 있어요.</p>${mineOwn(query)}`;
   const list = choice?.ok ?? [], top = all ? list : list.slice(0, 18);
   const few = list.length > 5 && list.filter((s) => s.said?.some((h) => h.rules.length)).length < 4 ? '<p class="hint s">이 동네는 AI 답에 시간이 거의 없어요. 지도에서 볼 곳부터 골라 주세요.</p>' : "";
   return list.length ? `${few}<ul class="wall">${top.map((s) => tagSign({ ...s, region: o.region }, o, { mine })).join("")}</ul>${top.length < list.length ? `<button type="button" class="b t" data-all>${list.length}곳 모두 보기</button>` : ""}<p class="hint s">${HOLIDAYS[o.date] ? `<b>이날은 ${esc(HOLIDAYS[o.date].name)}이라 쉬는 가게가 많아요.</b> ` : ""}시간이 적힌 곳을 먼저 걸고, 그 안에서는 AI 답에 자주 나온 순서예요. 맛이나 인기 순서는 아니에요.${choice.ok.some((s) => s.fresh) ? ` 이 가운데 ${choice.ok.filter((s) => s.fresh).length}곳은 이번 주에 새로 나온 이름이에요. GenRank가 매주 다시 물어서, 다음 주에는 걸린 팻말이 달라져요.` : ""}</p>`
