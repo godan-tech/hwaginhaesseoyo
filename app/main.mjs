@@ -1,4 +1,4 @@
-import { hiDoor, isOld, sameDate, seenAt, seenOf, DOORS, RAPS, atWord, doorFoot, doorHead, rapWord, recall, signHeard, signLine, hoursText, about, altPool, area, DEMO, DEMO2, demoSpares, extra, KINDS, demoShop, labelOf, meetWord, SIZES, TIMES, TYPED, answer, ask, at, big, board, choices, count, dayWord, found, hang, here, hourWord, hung, hydrate, ics, keyOf, message, mineOwn, notice, offWord, own, pack, parseDate, partOf, pick, planWord, placeOf, says, seal, search, share, slip, mapName, start, tag, timeWord, tone, unpack, unseal, unshare, way, whereWord, yesWord, ymd } from "./view.mjs";
+import { streetRows, lights, litWord, lit, winWord, winNote, hiDoor, isOld, sameDate, seenAt, seenOf, DOORS, RAPS, atWord, doorFoot, doorHead, rapWord, recall, signHeard, signLine, hoursText, about, altPool, area, DEMO, DEMO2, demoSpares, extra, KINDS, demoShop, labelOf, meetWord, SIZES, TIMES, TYPED, answer, ask, at, big, board, choices, count, dayWord, found, hang, here, hourWord, hung, hydrate, ics, keyOf, message, mineOwn, notice, offWord, own, pack, parseDate, partOf, pick, planWord, placeOf, says, seal, search, share, slip, mapName, start, tag, timeWord, tone, unpack, unseal, unshare, way, whereWord, yesWord, ymd } from "./view.mjs";
 
 const $ = (id) => document.getElementById(id);
 const boot = JSON.parse($("boot").textContent);
@@ -189,6 +189,7 @@ function paint(still) {
   $("when").textContent = planWord(state, today());
   $("slip").innerHTML = memo ? slip(memo, state, region, boot.meta, { choice, today: today(), isHung: isHung(), keeps, now: new Date() }) : pick(state, boot.regions, choice, { query, hits, all, mine: done(), base: boot.base, back: back(), week: boot.meta.week, verdict: boot.meta.verdict, hi });
   if (!still) fit();
+  if (!memo) relight();
   last = TIMES.indexOf(state.time);
   // 무대 아래 글과 제목도 지금 화면의 가게나 동네 것으로 맞춘다
   const home = homeDoc && state.region === boot.region.slug;
@@ -268,7 +269,7 @@ async function getNames() {
 let hi = { i: 0, n: 0 };
 function showHi(next) {
   hi = next; const el = $("hi"); if (!el || !choice) return;
-  el.outerHTML = hiDoor(choice.ok, { ...state, base: boot.base }, hi);
+  el.outerHTML = hiDoor(choice.ok, { ...state, base: boot.base, week: boot.meta.week }, hi);
 }
 function rapHi() {
   if (hi.n >= RAPS) return;
@@ -281,6 +282,31 @@ function rapHi() {
 function opened() {
   const eg = $("hi").querySelector(".eg"), k = eg.className; if (!calm.matches) { eg.className = "eg s-wait"; void eg.offsetWidth; eg.className = `${k} go`; }
   $("hi").querySelector(".b.go").focus({ preventScroll: true });
+}
+// 동네 불빛(첫 화면에만 있다). 시간이 바뀌면 창문은 그대로 두고 불만 켜고 끈다. 날짜가 바뀌면 줄을 다시 세운다.
+let litDate = "", win = null;
+function relight(time = state.time) {
+  if (!boot.street || !$("rows")) return;
+  const o = { date: state.date, time }, st = boot.street;
+  if (litDate !== o.date) { litDate = o.date; $("rows").innerHTML = streetRows(st, o); if (win) $("rows").querySelector(`[data-w="${CSS.escape(win.id)}"]`)?.setAttribute("aria-pressed", "true"); }
+  const at = new Map(st.flatMap((r) => r.shops).map((s) => [s.id, s]));
+  for (const el of $("rows").querySelectorAll(".win")) { const s = at.get(el.dataset.w), k = `win ${lit(s, o)}`; if (el.className !== k) el.className = k; el.setAttribute("aria-label", `${s.name}, ${winWord(s, o)}`); }
+  const n = lights(st, o); for (const el of $("rows").querySelectorAll("[data-n]")) el.innerHTML = litWord(n[el.dataset.n]);
+  $("t2").value = TIMES.indexOf(time); $("t2").setAttribute("aria-valuetext", timeWord(time)); $("hour2").textContent = timeWord(time); $("t2").closest(".slide").dataset.p = partOf(time);
+  if (win) $("winsay").innerHTML = winNote(win, win.r, o, boot.meta.week);
+}
+if (boot.street) {
+  $("street").addEventListener("input", ({ target: t }) => { if (t.id !== "t2" || !$("t")) return; $("t").value = t.value; $("t").dispatchEvent(new Event("input", { bubbles: true })); });
+  $("street").addEventListener("click", async (e) => {
+    const w = e.target.closest("[data-w]"), go = e.target.closest("[data-go]");
+    if (w) {
+      for (const r of boot.street) for (const s of r.shops) if (s.id === w.dataset.w) win = { ...s, r };
+      $("rows").querySelector("[aria-pressed]")?.removeAttribute("aria-pressed"); w.setAttribute("aria-pressed", "true"); return relight();
+    }
+    if (!go) return;
+    adopt(); leave(); Object.assign(state, { region: go.dataset.r, shop: go.dataset.go, kind: "cafe" }); query = ""; hits = null; all = false;
+    await load(); visit(); goTop(); focus();
+  });
 }
 const showFound = () => { $("found").innerHTML = found(state, boot.regions, choice, { query, hits, all, mine: done() }); };
 // 막대를 밀면 문에 걸린 팻말도 그 힘만큼 흔들리다 멎는다. 움직임 줄이기를 켰으면 가만히 있다.
@@ -300,7 +326,7 @@ function swing() {
 function retime(time) {
   const o = { ...state, time }, ok = done(), big = $("slip").querySelector(".big span:last-child"); if (!$("sum")) return;
   big.textContent = meetWord(time); $("t").closest(".slide").dataset.p = partOf(time); push(TIMES.indexOf(time)); $("sum").innerHTML = count(choice.ok, o, whereWord(o, boot.regions)); $("hour").textContent = timeWord(time); $("t").setAttribute("aria-valuetext", timeWord(time));
-  $("when").textContent = planWord(o, today());
+  $("when").textContent = planWord(o, today()); relight(time);
   const at = new Map((hits?.length ? hits : choice.ok).map((s) => [s.id, s]));
   let n = 0;
   for (const el of $("found").querySelectorAll(".tg")) {

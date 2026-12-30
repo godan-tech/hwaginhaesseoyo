@@ -237,3 +237,25 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .hido{display:grid;grid-template-columns:1.35fr 1fr;gap:10px}.hido .b,.hido .b.second{margin:0;min-height:56px;font-size:var(--f3);padding-inline:10px;letter-spacing:-.03em}.hi .origs{margin-top:8px}
 .ai-o.go .hang,.ai-n.go .hang{animation:swing 1.9s both ease-out}
 .hi .eg:hover .tag{transform:rotateX(calc(var(--py,0)*-7deg)) rotateY(calc(var(--px,0)*20deg - 13deg))}.hi .eg:hover .mat{text-decoration:none}
+
+/* 동네 불빛: 남색 밤거리에 창문만 있다. 불 켜진 창문의 주황은 문을 열었을 때의 가게 안과 같은 색이다. 꺼진 창문은 테두리만 남는다 */
+.sec.street{background:var(--navy);color:#fff}main:has(.stage:not(.s-pick)) .street{display:none}
+.street .slide{margin-top:20px}.street .sky i+i{border-color:var(--navy)}.street .sky i:last-child::before{background:#3a47ee}.street h3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;margin:0 0 6px;font-size:var(--f3)}.street .lit{font-weight:700;font-size:var(--f3)}.street .lit b{font-size:var(--f6);font-weight:900;letter-spacing:-.03em;color:#ffc850}
+.blk+.blk{margin-top:26px}.blk li{display:grid;grid-template-columns:3.6em minmax(0,1fr);align-items:center;border-top:1px solid #3a47ee}.blk li>a{display:flex;align-items:center;min-height:52px;margin:0;font-size:var(--f2);font-weight:700}
+.wins{display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}
+.win{position:relative;min-height:52px;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}
+.win::before{content:"";position:absolute;inset:13px 3px 7px;border:1.5px solid #7d8aff;border-top:0;border-radius:0 0 3px 3px;transition:background .35s,border-color .35s}
+.win::after{content:"";position:absolute;inset:8px 1px auto;height:9px;border-radius:3px 3px 5px 5px;background:repeating-linear-gradient(90deg,#5a67f5 0 20%,#3a47ee 0 40%)}
+.win.on::before{background:#ffc850 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 24' fill='none' stroke='%23a5660a' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M11 0v6M7.5 9.5a3.5 3.5 0 0 1 7 0zM6 17h10M11 17v7M3 15v9M3 19.5h3V24M19 15v9M19 19.5h-3V24'/%3E%3C/svg%3E") center bottom/22px 24px no-repeat;border-color:#ffc850}.win.on::after{background:repeating-linear-gradient(90deg,#fff 0 20%,#aab4ff 0 40%)}.win.un::before{border-style:dashed}
+.win[aria-pressed=true]::before{box-shadow:0 0 0 2.5px var(--navy),0 0 0 5px #fff}.win:focus-visible{outline-offset:-2px;border-radius:6px}
+.winsay{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;min-height:52px;margin:14px 0 0}.winsay:has(button){min-height:124px;align-content:center;padding:10px 16px;border-radius:var(--r2);background:var(--blue);position:sticky;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:1;box-shadow:0 0 0 6px var(--navy)}.sec .winsay p{margin:0;line-height:1.35}.winsay b{font-weight:900;font-size:var(--f4)}.winsay p span{display:inline-block}.winsay .acts{margin:0;align-items:center}.winsay a{font-size:var(--f2)}
+.st2{margin-top:28px}.street .fine{margin-top:18px}
+@media(min-width:760px){.street>.w{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:0 72px;align-items:center}.street .fine{grid-column:1/-1;max-width:none}.st2{margin:0!important}}
+.then{font-size:var(--f2);font-weight:700;margin-top:12px}.hi .then+.origs{margin-top:2px}
+/* 가게 찾기가 문 바로 아래에 있다. 이름을 치는 동안에는 시간 막대를 접어 찾은 가게가 바로 보이게 한다 */
+.s-pick .by{margin-top:0}.s-pick .slide{margin-top:18px}.s-pick .do:has(#q:not(:placeholder-shown)) :is(.slide,#sum,#sum+.origs){display:none}
+.street .verdict{margin-top:30px;padding:0}.street .verdict p{max-width:none}.ev2 .origs{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:0 6px}.ev2 .origs>span{grid-column:1/-1}
+@media(min-width:760px){.street .verdict{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:0 72px;align-items:center;margin-top:44px}.street .verdict svg{order:1}}
+.s-pick .do:has(#q:not(:placeholder-shown)) .legend{margin-top:16px}
+/* 연두는 사람이 확인했을 때만 켜진다. 그 전에는 이름 팻말도 흰색이다 */
+.stage:not(.s-yes) .brand{color:var(--navy)}.brand::before{transition:background .4s,box-shadow .4s}.stage:not(.s-yes) .brand::before{background:#f3f5ff;box-shadow:0 3px 0 #a3affa}

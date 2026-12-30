@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } fr
 import { fileURLToPath } from "node:url";
 import { checkIds } from "./ids.mjs";
 import { sentence } from "./verdict.mjs";
-import { ANSWERS, doorFoot, doorHead, doorScript, signHeard, about, area, areas, front, demoShop, TIMES, big, choices, pick, sharePath, timeWord, yesWord, here, hydrate, esc, short, questionUrl, sourceUrl, hoursText, silence, isTold, totals, why, grid, steps, foot, permits, sign, GR } from "../app/view.mjs";
+import { street, streetOf, ANSWERS, doorFoot, doorHead, doorScript, signHeard, about, area, areas, front, demoShop, TIMES, big, choices, pick, sharePath, timeWord, yesWord, here, hydrate, esc, short, questionUrl, sourceUrl, hoursText, silence, isTold, totals, why, grid, steps, foot, permits, sign, GR } from "../app/view.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url)), at = (p) => root + p;
 const url = process.env.SITE_URL ?? "", base = url ? new URL(url).pathname : "/";
@@ -18,6 +18,7 @@ const ids = JSON.parse(readFileSync(at("data/ids.json"), "utf8")), no = new Map(
 checkIds(ids);
 for (const r of d.regions) { r.no = ids.regions.find((x) => x[1] === r.slug)?.[0]; if (r.no === undefined) throw new Error(`번호가 없는 동네예요: ${r.slug}`); }
 for (const s of d.all.flatMap((r) => r.shops)) { if (!no.has(s.id)) throw new Error(`번호가 없는 가게예요: ${s.id}. data/ids.json을 보세요`); s.no = no.get(s.id); }
+const thursday = (week) => { const [y, m, dd] = week.split("-").map(Number); return new Date(Date.UTC(y, m - 1, dd + 4)).toISOString().slice(0, 10); }; // 측정 주는 일요일에 시작한다
 // 사람이 확인표로 맞춰 본 결과. 있고, 지금 자료의 것일 때만 첫 화면에 적는다. 없으면 자리도 안 보인다.
 const matched = existsSync(at("data/verdict.json")) ? JSON.parse(readFileSync(at("data/verdict.json"), "utf8")) : null;
 if (matched?.week === d.meta.week) d.meta.verdict = { same: matched.same, diff: matched.diff }; else if (matched) console.warn(`확인표 결과가 ${matched.week} 자료의 것이라 화면에 안 넣었어요.`);
@@ -27,7 +28,9 @@ if (diffs) {
   if (diffs.week !== d.meta.week || diffs.shops.length !== matched.diff) throw new Error("data/differed.json이 확인표 결과와 달라요");
   diffs.shops = diffs.shops.map((x) => { const s = d.all.flatMap((r) => r.shops).find((y) => y.id === x.id); if (!s) throw new Error(`자료에 없는 가게예요: ${x.id}`); return { ...x, name: s.name, src: sourceUrl(s, d.all.find((r) => r.shops.includes(s)).slug), url: `${base}s/${encodeURIComponent(s.id)}/` }; });
 }
-const fillIn = { src: `출처: <a href="${GR}">GenRank.com</a> ${short(d.meta.week)} 측정`, why: why(d.signal, total, "", `<a href="${base}#data">동네별 자료와 답장이 만들어지는 순서 보기</a>`, heard, d.meta.verdict && sentence(matched), diffs), sign: sign(), steps: steps(permit), grid: grid(d.signal, total), foot: foot(d.meta, permit) };
+// 동네 불빛에 세울 가게. 첫 화면에만 싣는다. 글은 측정한 주의 목요일 저녁 7시로 지어 두고, 화면이 켜지면 오늘 날짜로 다시 그린다.
+const lamps = streetOf(d.all.map((r) => hydrate(r)), d.meta.week);
+const fillIn = { street: street(lamps, { date: thursday(d.meta.week), time: "19:00" }, d.meta, d.meta.verdict), src: `출처: <a href="${GR}">GenRank.com</a> ${short(d.meta.week)} 측정`, why: why(d.signal, total, "", `<a href="${base}#data">동네별 자료와 답장이 만들어지는 순서 보기</a>`, heard, d.meta.verdict && sentence(matched), diffs), sign: sign(), steps: steps(permit), grid: grid(d.signal, total), foot: foot(d.meta, permit) };
 const body = frame.replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in fillIn)) throw new Error(`틀에 모르는 칸 ${k}`); return fillIn[k]; });
 // 공유 그림은 scripts/og.mjs가 그린다. 그림에 적힌 숫자가 지금 자료와 다르면 동네 숫자 대신 측정 주가 적힌 첫 그림을 단다.
 // 처음 여는 동네. 막대를 밀 때 팻말이 많이 바뀌는 제주로 둔다. 자료에 없으면 첫 동네를 쓴다.
@@ -55,8 +58,8 @@ function page(path, region, { title, desc, shop, more = "", ld, hidden = false, 
   if (real) s = s.replace("stage s-pick", "stage s-wait");
   s = between(s, 'id="more">', "</div>", more);
   // 근거 설명과 자료 표는 첫 화면에만 둔다. 동네·가게 쪽은 제 이야기만 하고 첫 화면으로 잇는다.
-  s = path === "" ? between(s, '<p id="here">', "</p>", here(d.signal, region.slug)) : cut(cut(s, "why"), "data");
-  const boot = { preview: false, base, meta: d.meta, signal: d.signal, regions: d.regions, region, demo, ...(shop ? { shop: shop.id } : {}) };
+  s = path === "" ? between(s, '<p id="here">', "</p>", here(d.signal, region.slug)) : cut(cut(cut(s, "why"), "data"), "street");
+  const boot = { preview: false, base, meta: d.meta, signal: d.signal, regions: d.regions, region, demo, ...(path === "" ? { street: lamps } : {}), ...(shop ? { shop: shop.id } : {}) };
   shell(path, s, boot, { title, desc, og, alt, head: (hidden ? '<meta name="robots" content="noindex">' : "") + (ld ? `<script type="application/ld+json">${json({ "@context": "https://schema.org", "@graph": ld })}</script>` : "") });
   if (!hidden) paths.push(path);
 }
@@ -76,7 +79,7 @@ let answers = 0;
 function answerPage(time, k) {
   const word = ANSWERS[k], cls = { o: "s-yes", x: "s-no s-x", n: "s-no" }[k], yes = yesWord(time), first = home;
   let s = between(body, 'id="slip">', '</div><p class="src">', `${big([`${timeWord(time)},`, `${word}.`])}<div class="do"><p class="hint">단톡방에 붙는 답장 팻말이에요. 가게 이름과 날짜는 함께 온 글에 있어요.</p><a class="b go" href="${base}#t=${time}">나도 카페 확인하기</a></div>`).replace(/(<span id="when">)[^<]*/, `$1${timeWord(time)}`);
-  s = cut(cut(s, "why"), "data").replace("stage s-pick", `stage ${cls}`).replace('<span id="yes">영업 중</span>', `<span id="yes" style="font-size:${yes.size}">${yes.text}</span>`).replace('id="z">다음에', 'id="z">안 열어요');
+  s = cut(cut(cut(s, "why"), "data"), "street").replace("stage s-pick", `stage ${cls}`).replace('<span id="yes">영업 중</span>', `<span id="yes" style="font-size:${yes.size}">${yes.text}</span>`).replace('id="z">다음에', 'id="z">안 열어요');
   // 보이는 글은 그대로 두고, 커튼을 치는 스크립트만 무대 바로 뒤에 붙인다. 자바스크립트가 꺼져 있으면 처음부터 답이 보인다.
   s = s.replace('<section class="sec pale more">', () => `<script>${doorScript(json(doorHead([`${timeWord(time)},`, "열까요?"], signHeard(time, k))), json(doorFoot()))}</script>$&`.replace("$&", () => '<section class="sec pale more">'));
   const png = `a/${time.replace(":", "")}-${k}.png`;
@@ -112,7 +115,7 @@ for (const region of d.all) {
 page("demo/", home, { hidden: true, shop: demoShop(demo), title: "예시 가게로 답장 만들어 보기 | 확인했어요", desc: "지어낸 가게로 지도 확인부터 단톡방 답장까지 눌러 보는 쪽이에요.", og: "og.png", alt: "AI가 추천한 카페, 그 시간에 열어요?" });
 // 없는 주소로 온 사람에게 보이는 쪽. 어느 깊이에서 열려도 되도록 주소를 모두 처음부터 적는다.
 let lost = between(body, 'id="slip">', '</div><p class="src">', `${big(["없는", "주소예요."])}<div class="do"><p class="hint">주소가 바뀌었거나, 이번 주 자료에서 빠진 가게일 수 있어요.</p><a class="b go" href="${base}">첫 화면으로 가기</a></div>`).replace("stage s-pick", "stage s-no");
-lost = between(cut(cut(lost, "why"), "data"), 'id="more">', "</div>", nav);
+lost = between(cut(cut(cut(lost, "why"), "data"), "street"), 'id="more">', "</div>", nav);
 shell("", lost, null, { title: "없는 주소예요 | 확인했어요", desc: "주소가 바뀌었거나 이번 주 자료에서 빠진 가게예요.", og: "og.png", alt: "AI가 추천한 카페, 그 시간에 열어요?", head: '<meta name="robots" content="noindex">', file: "404.html", self: false });
 cpSync(at("app/og/a"), at("site/og/a"), { recursive: true });
 for (const f of ["og.png", ...d.all.filter(fits).map((r) => `${r.slug}.png`)]) cpSync(at(`app/og/${f}`), at(`site/og/${f}`));
