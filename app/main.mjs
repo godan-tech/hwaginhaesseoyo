@@ -1,4 +1,4 @@
-import { isOld, sameDate, seenAt, seenOf, DOORS, RAPS, atWord, doorFoot, doorHead, rapWord, recall, signHeard, signLine, hoursText, about, altPool, area, DEMO, DEMO2, demoSpares, extra, KINDS, demoShop, labelOf, meetWord, SIZES, TIMES, TYPED, answer, ask, at, big, board, choices, count, dayWord, found, hang, here, hourWord, hung, hydrate, ics, keyOf, message, mineOwn, notice, offWord, own, pack, parseDate, partOf, pick, planWord, placeOf, says, seal, search, share, slip, mapName, start, tag, timeSize, timeWord, tone, unpack, unseal, unshare, way, whereWord, yesWord, ymd } from "./view.mjs";
+import { hiDoor, isOld, sameDate, seenAt, seenOf, DOORS, RAPS, atWord, doorFoot, doorHead, rapWord, recall, signHeard, signLine, hoursText, about, altPool, area, DEMO, DEMO2, demoSpares, extra, KINDS, demoShop, labelOf, meetWord, SIZES, TIMES, TYPED, answer, ask, at, big, board, choices, count, dayWord, found, hang, here, hourWord, hung, hydrate, ics, keyOf, message, mineOwn, notice, offWord, own, pack, parseDate, partOf, pick, planWord, placeOf, says, seal, search, share, slip, mapName, start, tag, timeWord, tone, unpack, unseal, unshare, way, whereWord, yesWord, ymd } from "./view.mjs";
 
 const $ = (id) => document.getElementById(id);
 const boot = JSON.parse($("boot").textContent);
@@ -187,7 +187,7 @@ function paint(still) {
   if (door && !memo?.got) lift(); // 받은 답장이 아닌 화면으로 바뀌었다
   stage(tone(memo), memo ? memo.now.id : "");
   $("when").textContent = planWord(state, today());
-  $("slip").innerHTML = memo ? slip(memo, state, region, boot.meta, { choice, today: today(), isHung: isHung(), keeps, now: new Date() }) : pick(state, boot.regions, choice, { query, hits, all, mine: done(), base: boot.base, back: back(), week: boot.meta.week, verdict: boot.meta.verdict });
+  $("slip").innerHTML = memo ? slip(memo, state, region, boot.meta, { choice, today: today(), isHung: isHung(), keeps, now: new Date() }) : pick(state, boot.regions, choice, { query, hits, all, mine: done(), base: boot.base, back: back(), week: boot.meta.week, verdict: boot.meta.verdict, hi });
   if (!still) fit();
   last = TIMES.indexOf(state.time);
   // 무대 아래 글과 제목도 지금 화면의 가게나 동네 것으로 맞춘다
@@ -225,7 +225,7 @@ async function openShare() {
 const say1 = (cls, html) => { stage(cls); $("slip").innerHTML = html; };
 const noNet = (first, e) => notice([first, "가져왔어요."], `<p role="alert">${e.name === "AbortError" ? "8초를 기다렸는데 답이 없어요. 연결이 느린 것 같아요." : "인터넷 연결을 보고 다시 눌러 주세요."}</p><button type="button" class="b go" data-a="retry">다시 가져오기</button><div class="r"><button type="button" class="b t" data-a="pick">다른 가게</button></div>`);
 async function load(from = null, was = false) {
-  const want = state.region, me = ++turn; stuckLoad = [from, was];
+  const want = state.region, me = ++turn; if (want !== hi.r) hi = { i: 0, n: 0, r: want }; stuckLoad = [from, was];
   if ($("here")) $("here").innerHTML = here(boot.signal, want);
   if (!cache[want] && !(boot.share && got)) say1("s-wait", notice(["가게를", "불러와요."]));
   try { region = await getRegion(want); } catch (e) {
@@ -264,6 +264,24 @@ async function getNames() {
   asking ??= fetch(`${boot.base}data/names.json`, { signal: ctl.signal }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { asking = null; throw e; }).finally(() => clearTimeout(timer));
   return (names = await asking);
 }
+// 첫 화면의 문: hi.i 몇 번째 문, hi.n 두드린 수. 사람이 시간을 밀거나 동네를 바꾸면 커튼을 다시 친다. 막대가 저절로 움직이는 동안에는 그대로 둔다.
+let hi = { i: 0, n: 0 };
+function showHi(next) {
+  hi = next; const el = $("hi"); if (!el || !choice) return;
+  el.outerHTML = hiDoor(choice.ok, { ...state, base: boot.base }, hi);
+}
+function rapHi() {
+  if (hi.n >= RAPS) return;
+  const n = hi.n + 1, eg = $("hi").querySelector(".eg"); try { navigator.vibrate?.(18); } catch { /* 떨림이 없는 기기 */ }
+  hi = { ...hi, n }; eg.classList.remove("rapped"); void eg.offsetWidth; eg.classList.add("rapped");
+  if (n < RAPS) return void (eg.querySelector(".mat").textContent = "한 번만 더!");
+  const at = hi; setTimeout(() => { if (hi !== at || !$("hi")) return; const old = $("hi").querySelector(".room"); showHi(at); opened(old); }, 260); // 두 번째 두드림이 보인 뒤에 연다
+}
+// 새로 그린 문은 이미 열려 있다. 커튼이 걷히는 움직임이 보이게 닫힌 모습에서 한 번 출발한다.
+function opened() {
+  const eg = $("hi").querySelector(".eg"), k = eg.className; if (!calm.matches) { eg.className = "eg s-wait"; void eg.offsetWidth; eg.className = `${k} go`; }
+  $("hi").querySelector(".b.go").focus({ preventScroll: true });
+}
 const showFound = () => { $("found").innerHTML = found(state, boot.regions, choice, { query, hits, all, mine: done() }); };
 // 막대를 밀면 문에 걸린 팻말도 그 힘만큼 흔들리다 멎는다. 움직임 줄이기를 켰으면 가만히 있다.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -281,7 +299,7 @@ function swing() {
 // 시간을 밀면 벽은 그대로 두고, 뜻이 바뀐 팻말만 그 자리에서 뒤집는다. 처음 한 번은 스스로 밀어 보여 준다.
 function retime(time) {
   const o = { ...state, time }, ok = done(), big = $("slip").querySelector(".big span:last-child"); if (!$("sum")) return;
-  big.textContent = meetWord(time); $("eg").textContent = timeWord(time); $("eg").style.fontSize = timeSize(timeWord(time)); $("t").closest(".slide").dataset.p = partOf(time); push(TIMES.indexOf(time)); $("sum").innerHTML = count(choice.ok, o, whereWord(o, boot.regions)); $("hour").textContent = timeWord(time); $("t").setAttribute("aria-valuetext", timeWord(time));
+  big.textContent = meetWord(time); $("t").closest(".slide").dataset.p = partOf(time); push(TIMES.indexOf(time)); $("sum").innerHTML = count(choice.ok, o, whereWord(o, boot.regions)); $("hour").textContent = timeWord(time); $("t").setAttribute("aria-valuetext", timeWord(time));
   $("when").textContent = planWord(o, today());
   const at = new Map((hits?.length ? hits : choice.ok).map((s) => [s.id, s]));
   let n = 0;
@@ -310,7 +328,7 @@ function intro() {
 addEventListener("pointerdown", freeze, true); addEventListener("keydown", freeze, true);
 for (const k of ["pointerup", "pointercancel", "keyup"]) addEventListener(k, thaw, true);
 $("slip").addEventListener("input", async ({ target: t }) => {
-  if (t.id === "t") { frozen = null; state.time = TIMES[t.value]; $("time").value = state.time; $("sum").setAttribute("aria-live", "polite"); choice = choices(region.shops, state); return retime(state.time); }
+  if (t.id === "t") { frozen = null; state.time = TIMES[t.value]; $("time").value = state.time; $("sum").setAttribute("aria-live", "polite"); choice = choices(region.shops, state); if (hi.n) showHi({ i: hi.i, n: 0, r: hi.r }); return retime(state.time); }
   if (t.id !== "q") return;
   query = t.value;
   if (query.trim() && !names) { hits = null; showFound(); }
@@ -328,6 +346,8 @@ $("ask").addEventListener("change", ({ target: { name, value } }) => {
 document.querySelector(".top .brand").addEventListener("click", async (e) => { e.preventDefault(); if (!homeDoc) return void (location.href = boot.base); leave(); memo = null; state.shop = null; state.region = boot.region.slug; query = ""; hits = null; await load(); visit(); goTop(); focus(); });
 document.addEventListener("click", (e) => { if ($("plan").open && !$("plan").contains(e.target)) $("plan").open = false; });
 $("slip").addEventListener("click", async (e) => {
+  if (e.target.closest("[data-rap]")) return rapHi();
+  if (e.target.closest("[data-next]")) { showHi({ i: hi.i + 1, n: 0, r: hi.r }); return $("hi").querySelector("[data-rap]")?.focus({ preventScroll: true }); }
   if (e.target.closest("[data-pick],[data-demo]")) adopt();
   if (e.target.closest("[data-demo]")) { e.preventDefault(); leave(); state.shop = DEMO; query = ""; hits = null; await load(); visit(); goTop(); return focus(); }
   const p = e.target.closest("[data-pick]");
