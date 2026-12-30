@@ -239,6 +239,38 @@ function dayWord(date, today = ymd(new Date())) {
   return `${d.getMonth() + 1}월 ${d.getDate()}일`;
 }
 
+// 지난 날을 부르는 말. 확인한 때는 늘 날짜나 어제·오늘과 시각으로 적는다.
+const agoWord = (on, today) => { const gap = Math.round((parseDate(today) - parseDate(on)) / 864e5); return gap === 0 ? "오늘" : gap === 1 ? "어제" : `${+on.slice(5, 7)}/${+on.slice(8)}`; };
+// 오늘 약속인데 확인은 어제까지 한 것. 자정 앞뒤로 방금 본 답은 세 시간이 지나야 묵은 것으로 보고, 약속 시각이 지났으면 묻지 않는다.
+const OLD = 3;
+function isOld(seen, { date, time }, now) {
+  if (!seen?.on || !seen.at || !now || date !== ymd(now) || seen.on >= date) return false;
+  const t = parseDate(date), s = parseDate(seen.on); t.setMinutes(mins(time)); s.setMinutes(mins(seen.at));
+  return now < t && now - s >= OLD * 36e5;
+}
+const seenOf = (memo) => ({ k: memo.open ? "o" : memo.shut ? "x" : "n", on: memo.on, at: memo.at, last: memo.last });
+const oldWord = (p, today, who = "") => (p.k === "n" ? `${agoWord(p.on, today)} ${p.at}에는 ${who}못 찾은 답이에요.` : `${agoWord(p.on, today)} ${p.at}에 ${who}본 답이에요.`);
+const oldAsk = (p) => (p.k === "n" ? "가기 전에 지도를 한 번 더 볼까요?" : "가기 전에 한 번 더 볼까요?");
+// 새 답이 예전 답과 같은지. prev.got은 전에 받은 다른 답장, 아니면 다시 보기 전의 답이다.
+function changeWord(p, memo, today) {
+  if (!p) return "";
+  const k = memo.open ? "o" : memo.shut ? "x" : memo.stuck ? "n" : null, when = `${agoWord(p.on, today)} ${p.at}`; if (!k) return "";
+  if (p.got && memo.on && `${p.on} ${p.at}` > `${memo.on} ${memo.at}`) return `<b>이보다 나중에 확인한 답을 받은 적이 있어요.</b> <span class="u">${when}: ${ANSWERS[p.k]}</span>`;
+  const from = `${p.got ? "전에 받은 답" : "예전 답"}(${when})`;
+  if (p.k !== k) return `<b>답이 바뀌었어요.</b> <span class="u">${from}: ${ANSWERS[p.k]}</span> <span class="u">→ 이번: ${ANSWERS[k]}</span>`;
+  return k === "o" && p.last && memo.last && p.last !== memo.last ? `<b>닫는 시간이 바뀌었어요.</b> <span class="u">${from}: ${esc(p.last)}</span> <span class="u">→ 이번: ${esc(memo.last)}</span>` : `${from}과 같아요.`;
+}
+// 이 기기에서 연 답장 가운데 같은 가게, 같은 약속의 다른 답. 가장 나중에 확인한 것 하나를 준다.
+function sameDate(list, base, x, time) {
+  const who = (y) => (y.demo ? `e${y.code ?? ""}` : y.name ? `${y.region}/${y.name}` : y.no), out = [];
+  for (const key of list) {
+    const m = /^a\/(\d\d)(\d\d)-([oxn])\/#(.+)$/.exec(String(key).startsWith(base) ? key.slice(base.length) : ""), y = m && unshare(m[4], m[3]);
+    if (!y || `${m[1]}:${m[2]}` !== time || y.date !== x.date || who(y) !== who(x) || y.got === x.got) continue;
+    const memo = unseal(y.got, { id: "x" }, time, y.date); if (memo) out.push({ ...seenOf(memo), got: true });
+  }
+  return out.sort((a, b) => `${b.on} ${b.at}`.localeCompare(`${a.on} ${a.at}`))[0] ?? null;
+}
+
 // "19:30" → 저녁 7시 반. 큰 문장에는 때를 뺀 hourWord를 쓴다.
 function hourWord(time) { const [h, m] = time.split(":").map(Number); return `${h > 12 ? h - 12 : h}시${m ? " 반" : ""}`; }
 function timeWord(time) { const h = +time.slice(0, 2); return `${h < 12 ? "오전" : h === 12 ? "낮" : h < 18 ? "오후" : h < 21 ? "저녁" : "밤"} ${hourWord(time)}`; }
@@ -353,20 +385,33 @@ function missWord(missed) {
 }
 const lastWord = (by, last) => (by === "tel" ? `마지막 주문 ${last}` : `${last}까지`);
 
+// 화면에서만 쓰는 줄바꿈. 복사되는 글과 주소는 건드리지 않는다. 문장, 쉼표, 여는 괄호에서 끊은 덩어리를 통째로 다음 줄로 내린다.
+// 다섯 글자가 안 되는 덩어리는 앞말에 붙이고, 덩어리의 마지막 짧은 말도 앞말과 붙여 마지막 줄에 혼자 남지 않게 한다.
+const NB = "\u00a0", bare = (w) => w.replace(/\s/g, "").length;
+const tie = (t) => { const i = t.lastIndexOf(" "); return i > 0 && bare(t.slice(i)) <= 5 && bare(t.slice(t.lastIndexOf(" ", i - 1) + 1)) <= 12 ? t.slice(0, i) + NB + t.slice(i + 1) : t; };
+function bits(text) {
+  const out = [];
+  for (const x of String(text).replace(/([.?!,:]|답에는) +/g, "$1\n").replace(/ +\(/g, "\n(").split("\n").filter(Boolean)) if (out.length && bare(x) <= (x[0] === "(" ? 8 : 5)) out[out.length - 1] += NB + x; else out.push(x);
+  return out.map(tie);
+}
+const lines2 = (list) => list.map((x) => `<span class="u">${esc(x)}</span>`).join(" ");
+// 끝의 두 낱말("영업시간, 14:10)")은 떨어뜨리지 않는다
+const pair = (t) => { const w = t.split(" "); return [...w.slice(0, -2), w.slice(-2).join(NB)].map(esc).join(" "); };
+const br = (text) => lines2(bits(text));
 // 확인한 것과 못 한 것을 나란히 적는다. 못 한 것을 빼고 보내면 확인한 것처럼 읽힌다.
 // 화면에 보이는 답장과 복사되는 글이 같도록 한 줄씩 여기서만 만든다: k 상태, head 앞말, fill 채워지는 말, tail 근거.
 const altLines = (alt, head) => [{ k: "alt", head, fill: alt.name }, { head: `${alt.why}. ${alt.where[0] === "약" ? `직선거리 ${alt.where}` : alt.where}.` }, { k: "no", head: "이곳도 아직 확인 전이에요." }];
 function reply(memo, { day, time, n, alt, ref }) {
   if (!memo.open && !memo.stuck && !memo.shut) return [];
   const lines = memo.log.map((l) => ({ head: `${l.name}: ${l.why === "none" ? missWord(l.missed) : l.why === "full" ? `${seatWord(n)}가 없대요` : `${day} ${time}에 안 열어요`}` }));
-  if (memo.shut) return [...lines, { head: `${day} ${time} ${labelOf(memo.now)}, 그 시간엔 안 열어요.` }, { head: `${{ map: "지도에 적힌 영업시간에서 봤어요", tel: "전화로 물어봤어요", post: "가게가 올린 글에서 봤어요", me: "내가 확인했어요" }[memo.by]} (${memo.at})` }, ...(alt ? altLines(alt, "여기는 어때요: ") : [{ head: "다른 곳으로 정해요." }])];
-  if (!memo.open) return [...lines, { head: `${day} ${time} ${labelOf(memo.now)}, 아직 확인이 안 됐어요.` }, { k: "no", head: `${missWord(memo.missed)} (${memo.at})` }, ...(alt ? altLines(alt, "안 열면 여기는 어때요: ") : [{ head: "가기 전에 한 번 더 확인해야 해요." }])];
+  if (memo.shut) return [...lines, { head: `${day} ${time} ${labelOf(memo.now)}, 그 시간엔 안 열어요.`, bits: [`${day} ${time}`, `${labelOf(memo.now)},`, tie("그 시간엔 안 열어요.")] }, { head: `${{ map: "지도에 적힌 영업시간에서 봤어요", tel: "전화로 물어봤어요", post: "가게가 올린 글에서 봤어요", me: "내가 확인했어요" }[memo.by]} (${memo.at})` }, ...(alt ? altLines(alt, "여기는 어때요: ") : [{ head: "다른 곳으로 정해요." }])];
+  if (!memo.open) return [...lines, { head: `${day} ${time} ${labelOf(memo.now)}, 아직 확인이 안 됐어요.`, bits: [`${day} ${time}`, `${labelOf(memo.now)},`, tie("아직 확인이 안 됐어요.")] }, { k: "no", head: `${missWord(memo.missed)} (${memo.at})` }, ...(alt ? altLines(alt, "안 열면 여기는 어때요: ") : [{ head: "가기 전에 한 번 더 확인해야 해요." }])];
   const map = memo.by !== "tel"; // 전화가 아니면 그날 갑자기 쉬는지, 마지막 주문이 언제인지 모른다
   // 본 것은 "지금 열려 있다"가 아니라 "영업시간에 약속 시각이 들어 있다"이다. 닫는 시간을 봐도 마지막 주문은 모른다.
   const yes = [`${time}에 연대요`, memo.last && lastWord(memo.by, memo.last), memo.seat && `${seatWord(n)}${map ? "(전화)" : ""}`].filter(Boolean);
   // 지도의 요일별 시간은 그날 갑자기 쉬는지를 말해 주지 않는다. 그래서 지도로 봤으면 임시휴무를 늘 모르는 쪽에 둔다.
   const no = [map && "임시휴무", (map || !memo.last) && "마지막 주문", !memo.seat && seatWord(n)].filter(Boolean);
-  return [...lines, { head: `${day} ${time} ${labelOf(memo.now)}에서 봐요.` }, { k: "yes", head: "확인했어요. ", fill: yes.join(", "), tail: ` (${BY[memo.by].note}, ${memo.at})` }, ...(no.length ? [{ k: "no", head: "아직 몰라요: ", fill: no.join(", ") }] : []), ...(ref ? [{ head: ref }] : [])];
+  return [...lines, { head: `${day} ${time} ${labelOf(memo.now)}에서 봐요.`, bits: [`${day} ${time}`, tie(`${labelOf(memo.now)}에서 봐요.`)] }, { k: "yes", head: "확인했어요. ", fill: yes.join(", "), tail: ` (${BY[memo.by].note}, ${memo.at})` }, ...(no.length ? [{ k: "no", head: "아직 몰라요: ", fill: no.join(", ") }] : []), ...(ref ? [{ head: ref }] : [])];
 }
 function message(memo, { url, ...when }) {
   const lines = reply(memo, when).map((l) => l.head + (l.fill ?? "") + (l.tail ?? ""));
@@ -388,7 +433,7 @@ function unseal(text, shop, time, date) {
   const y = +(date ?? "2026").slice(0, 4), on = new Date(y, m[2] - 1, +m[3]);
   if (on.getDate() !== +m[3] || (date && `${m[2]}-${m[3]}` > date.slice(5) && +m[2] - +date.slice(5, 7) < 6)) return null;
   const k = m[8], by = Object.keys(CODE).find((x) => CODE[x] === m[1]) ?? "map"; if (k === "n" && !HOW[m[1]]) return null;
-  return { ...start(shop), asked: k !== "n", by, how: by, at: `${m[4]}:${m[5]}`, open: k === "o", shut: k === "x", stuck: k === "n", missed: k === "n" ? HOW[m[1]] : [], last: m[6] || null, seat: m[7] === "1", got: `${+m[2]}/${+m[3]}` };
+  return { ...start(shop), asked: k !== "n", by, how: by, at: `${m[4]}:${m[5]}`, open: k === "o", shut: k === "x", stuck: k === "n", missed: k === "n" ? HOW[m[1]] : [], last: m[6] || null, seat: m[7] === "1", on: ymd(date && m[2] - +date.slice(5, 7) >= 6 ? new Date(y - 1, m[2] - 1, +m[3]) : on), got: `${+m[2]}/${+m[3]}` };
 }
 
 // 단톡방에 붙이는 짧은 답장 주소. 시각과 답은 길(a/1900-o/)에, 나머지는 # 뒤에 점으로 나눠 적는다. 번호는 data/ids.json에 적힌 고정 번호다.
@@ -440,15 +485,17 @@ function hang(list, item) {
   return [{ ...old, ...item }, ...list.filter((x) => x !== old)].slice(0, 12);
 }
 // day 그날이라 지금 확인할 때 · early 미리 확인했지만 그날 다시 · wait 아직 그날이 아님 · done 확인함 · past 지난 약속
-function stateOf(x, today) {
+// checked는 내가 확인한 것, told는 걸어 둔 답장을 보낸 사람이 확인한 것
+const seenAt = (x) => x.checked ?? x.told ?? null;
+function stateOf(x, today, now) {
   if (x.date < today) return "past";
   if (x.checked?.on === x.date) return "done";
-  if (x.date === today) return "day";
-  return x.checked ? "early" : "wait";
+  if (x.date === today) return !seenAt(x) || isOld(seenAt(x), x, now) ? "day" : "early";
+  return seenAt(x) ? "early" : "wait";
 }
-function board(list, today) {
+function board(list, today, now) {
   const order = { day: 0, early: 1, wait: 1, done: 2 };
-  const all = list.map((x) => ({ ...x, state: stateOf(x, today) }));
+  const all = list.map((x) => ({ ...x, state: stateOf(x, today, now), today }));
   return {
     up: all.filter((x) => x.state !== "past").sort((a, b) => a.date.localeCompare(b.date) || order[a.state] - order[b.state] || a.time.localeCompare(b.time)),
     past: all.filter((x) => x.state === "past" && x.checked).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5),
@@ -484,6 +531,9 @@ const GR = "https://www.genrank.com/ko-kr";
 const questionUrl = (leaf, region) => `${GR}/q/${leaf}--${region}`;
 const sourceUrl = (s, region) => (s.entity ? `${GR}/e/${encodeURIComponent(s.entity)}` : questionUrl(s.leaves[0], region));
 const iga = (w) => { const c = String(w).at(-1), k = c.charCodeAt(0) - 44032; return k >= 0 && k <= 11171 ? (k % 28 ? "이" : "가") : /[lmn]/i.test(c) ? "이" : "가"; };
+// AI가 적은 시간 바로 옆에 붙이는 원본 링크. 지어낸 가게와 이번 자료에 없는 가게에는 달지 않는다.
+const gr = (s, region, text = "GenRank.com 원본") => (!s || s.demo || s.own ? "" : ` <a class="gr" href="${esc(sourceUrl(s, region))}" target="_blank" rel="noopener" aria-label="${esc(s.name)}, ${text}">${text}</a>`);
+const origs = (list, region, week) => { const real = list.filter((x) => !x.shop.demo && !x.shop.own); return real.length ? `<p class="origs"><span>GenRank.com 원본 ${short(week)}:</span> ${real.map((x) => `<a href="${esc(sourceUrl(x.shop, region))}" target="_blank" rel="noopener">${esc(mapName(x.shop.name).bare)}</a>`).join(" ")}</p>` : ""; };
 // 답장에 적힌 가게마다 근거를 볼 수 있는 원본. 지어낸 가게와 이번 자료에 없는 가게에는 달지 않는다.
 const from2 = (shops, region, week) => { const list = shops.filter((s) => s && !s.demo && !s.own); return list.length ? `<p class="orig">${list.map((s) => { const n = mapName(s.name).bare; return `<a href="${esc(sourceUrl(s, region))}" target="_blank" rel="noopener">${esc(n)}${iga(n)} 나온 GenRank.com 원본 · ${short(week)} 측정</a>`; }).join("")}</p>` : ""; };
 const short = (d) => { const [, m, dd] = String(d).split("-"); return `${+m}/${+dd}`; };
@@ -531,7 +581,7 @@ function tag(s, o, done, side) {
 }
 const tagSign = (s, o, { side, mine } = {}) => { const t = tag(s, o, mine?.get(`${s.region}/${s.id}/${o.date}`), side); return `<li><button type="button" class="${t.cls}" aria-label="${esc(t.label)}" data-pick="${esc(s.id)}" data-r="${esc(s.region ?? "")}"${side ? ` data-side="${esc(side)}"` : ""}>${t.html}</button></li>`; };
 // 팻말 벽 바로 위 한 줄. 시간을 밀 때마다 다시 센다.
-const count = (list, o, where) => `${esc(where)} ${list.length}곳 중 AI가 ${esc(timeWord(o.time))}에 연다고 적은 곳 <b>${list.filter((s) => says(s, o.date, o.time).k === "open").length}곳</b>`;
+const count = (list, o, where) => `${esc(where)} ${list.length}곳 중 AI가 ${esc(timeWord(o.time))}에 연다고 <span class="nb">적은 곳 <b>${list.filter((s) => says(s, o.date, o.time).k === "open").length}곳</b></span>`;
 const mineOwn = (q) => `<button type="button" class="b second" data-own="${esc(q.trim().slice(0, 40))}">“${esc(q.trim().slice(0, 40))}” 그대로 확인하기</button>`;
 // 고른 가게를 벽에 걸지 못하는 까닭. 쉬는 날과 영업 신고를 못 정한 것은 다른 말이다.
 const offWord = ({ shop, code, why }) => (code === "rest" ? `<p class="hint" role="alert"><b>${esc(shop.name)}: ${esc(why)}</b><br>날짜를 바꾸거나 다른 가게를 골라 주세요.</p>` : `<p class="hint" role="alert"><b>${esc(shop.name)}: 벽에서 뺀 가게예요.</b><br>${esc(why)}. 그래도 갈 거면 지도에서 바로 확인하세요.</p>${mineOwn(shop.name)}`);
@@ -564,7 +614,7 @@ const soloWord = (q) => (q?.many ? `AI 둘 이상이 추천한 카페 ${q.many}�
 // 오늘 하다 만 답장. 첫 주소를 열면 늘 첫 화면이 먼저고, 이어 할지는 사람이 고른다.
 const resume = (b) => (b ? `<div class="resume"><p>${b.done ? "만들어 둔 답장" : "확인하던 가게"}: <b>${esc(b.name)}</b>, ${esc(b.when)}</p><span><button type="button" class="b sm" data-a="resume">이어서 보기</button><button type="button" class="b t" data-a="forget">지우기</button></span></div>` : "");
 const pick = (o, regions, choice, x) => `${ask(o)}<div class="sum"><p class="how"><span>카페를 고르고 지도에서 시간을 보면,</span> <span>단톡방에 보낼 답장을 만들어 드려요.</span></p>${sample(o.time, x?.base ?? "/")}</div>${proof(x?.verdict)}<div class="do">${resume(x?.back)}<label class="slide" data-p="${partOf(o.time)}"><span>몇 시에 만나요?</span><b id="hour">${esc(timeWord(o.time))}</b>${sky()}<input id="t" type="range" min="0" max="${TIMES.length - 1}" step="1" value="${TIMES.indexOf(o.time)}" aria-valuetext="${esc(timeWord(o.time))}"></label>
-<div class="by"><label class="town"><span>동네 바꾸기</span><select data-f="region">${opts(regions.map((r) => [r.slug, r.name]), o.region)}</select></label>${regions.some((r) => r.meal) ? `<select data-f="kind" aria-label="갈 곳">${opts(Object.entries(KINDS).map(([k, v]) => [k, v.name]), o.kind)}</select>` : ""}<label class="find">${icon("s")}<input id="q" type="search" placeholder="가게 이름" aria-label="가게 이름 찾기" autocomplete="off" enterkeyhint="search" value="${esc(x?.query ?? "")}"></label></div><p id="sum">${count(choice?.ok ?? [], o, whereWord(o, regions))}</p>${legend("in")}<div id="found">${found(o, regions, choice, x)}</div></div>${legend("out")}`;
+<div class="by"><label class="town"><span>동네 바꾸기</span><select data-f="region">${opts(regions.map((r) => [r.slug, r.name]), o.region)}</select></label>${regions.some((r) => r.meal) ? `<select data-f="kind" aria-label="갈 곳">${opts(Object.entries(KINDS).map(([k, v]) => [k, v.name]), o.kind)}</select>` : ""}<label class="find">${icon("s")}<input id="q" type="search" placeholder="가게 이름" aria-label="가게 이름 찾기" autocomplete="off" enterkeyhint="search" value="${esc(x?.query ?? "")}"></label></div><p id="sum">${count(choice?.ok ?? [], o, whereWord(o, regions))}</p>${x?.week ? `<p class="origs"><a href="${questionUrl(KINDS[o.kind].leaves[0], o.region)}" target="_blank" rel="noopener">이 시간들이 나온 GenRank.com 원본 · ${short(x.week)} 측정</a></p>` : ""}${legend("in")}<div id="found">${found(o, regions, choice, x)}</div></div>${legend("out")}`;
 const notice = (lines, body = "") => `${big(lines)}<div class="do">${body}</div>`;
 // 가게 문에 걸린 팻말. 화면마다 하나뿐이고 상태가 바뀌어도 다시 그리지 않아서, 뒤집히고 흔들리는 움직임이 이어진다.
 // 뜻은 큰 문장과 아이콘이 글자로 말하므로 읽어 주는 기기에는 숨긴다.
@@ -580,6 +630,28 @@ const room = () => `<svg class="room" viewBox="0 0 680 340"><g class="back"><rec
 // 문과 팻말 한 벌. front는 앞면, back은 뒤집혔을 때 보이는 연두색 면이다. 첫 화면, 가게 화면, 공유 그림이 같은 것을 쓴다.
 const front3 = (front, back) => `<span class="door"><i class="lit"></i>${room()}<i class="sheen"></i><i class="bar"></i></span><span class="hang flat"><span class="sd"></span></span><span class="hang">${cord("M29 90L125 4")}<span class="tag">${cord("M29 90L125 4L221 90")}${[5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5].map((z) => `<i style="--n:${z}"></i>`).join("")}<b><u></u><u></u>${front}</b><b class="k"><u></u><u></u>${back}</b></span></span>`;
 const sign = () => `<div class="board" aria-hidden="true">${front3('<span class="q">?</span><span class="cap" id="cap"></span><span class="z" id="z">다음에</span>', `${icon("v")}<span id="yes">영업 중</span>`)}</div>`;
+// 똑똑: 받은 친구 화면은 커튼이 쳐진 문으로 시작하고, 두 번 두드리면 답이 나온다. 문과 팻말은 위의 것을 그대로 쓰고 상태 이름만 바꾼다.
+// 답을 가리는 장치가 되지 않게 '바로 보기'를 함께 두고, 읽어 주는 기기에는 두드리기 전에도 답과 할 일(heard)을 글로 준다.
+const RAPS = 2;
+const rapWord = (n, ready = true) => (n < 1 ? "문을 두 번 두드려 보세요" : n < RAPS ? "똑! 한 번만 더요" : ready ? "똑똑!" : "답장을 가져오고 있어요");
+const atWord = (day, time, end) => (day === "오늘" ? [`${hourWord(time)}에 ${end}`] : [day, `${hourWord(time)}에 ${end}`]);
+const doorHead = (lines, heard, who) => `<div class="knk knk1">${big(lines, who)}<p class="sr">${esc(heard)}</p></div>`;
+const doorFoot = () => `<div class="knk do"><p class="rapsay" id="rapsay" role="status">${rapWord(0)}</p><p class="hint"><span>보낸 사람이 적은 답이 문 뒤에 있어요.</span> <span>가게로 연락이 가지는 않아요.</span></p><button type="button" class="b second" id="peep">바로 보기</button></div>`;
+const signHeard = (time, k) => `${timeWord(time)}, ${ANSWERS[k]}. 단톡방에서 받은 답장이에요. 문을 두 번 두드리거나 바로 보기를 누르면 화면에도 나와요.`;
+// 답이 나온 뒤에도 남는 말. 가게가 대답한 것으로 읽히지 않게 누구의 답인지 적는다.
+const NOBODY = "대답이 없어요. 보낸 사람도 아직 몰라요.";
+const signLine = (k) => (k === "n" ? NOBODY : "가게가 한 말이 아니라, 보낸 사람이 지도 등에서 보고 고른 답이에요.");
+// 한 번 연 답장의 주소. 같은 기기에서 다시 열면 두드리지 않아도 바로 보인다.
+const DOORS = "checked-door";
+const recall = (list, key) => [key, ...(Array.isArray(list) ? list : []).filter((x) => typeof x === "string" && x !== key)].slice(0, 60);
+// 답장 쪽에 바로 넣는 짧은 스크립트. main.mjs가 오기 전에 답이 먼저 보였다가 가려지지 않게 커튼부터 친다.
+// 움직임 줄이기, 이미 연 답장, 지난 약속은 건드리지 않는다. 6초 안에 main.mjs가 안 오면 지어 둔 답으로 되돌린다.
+const doorScript = (head, foot) => `(function(){var s=document.getElementById("stage"),h=location.hash,k=location.pathname+h,d=new Date(),o=[],m=/^#[^efgh][^.]*\\.(?:[^.]+\\.)?(\\d{6})\\./.exec(h),b;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches||(history.state&&history.state.door===k))return;
+try{o=JSON.parse(localStorage.getItem("${DOORS}"))||[]}catch(e){}
+if(o.indexOf(k)>=0||(m&&+m[1]<(d.getFullYear()%100)*1e4+(d.getMonth()+1)*100+d.getDate()))return;
+s.dataset.first=s.className;s.className="stage s-wait knock";b=s.querySelector(".board");b.insertAdjacentHTML("beforebegin",${head});b.insertAdjacentHTML("afterend",${foot});
+setTimeout(function(){if(!s.dataset.first)return;s.className=s.dataset.first;s.dataset.late=1;s.querySelectorAll(".knk").forEach(function(x){x.remove()})},6000)})()`;
 // 팻말이 어떻게 걸려 있는지 고르는 이름. 확인됨은 뒤집혀 연두색 "영업 중", 확인 안 됨은 한쪽 줄이 풀린 물음표다.
 const tone = (memo) => (!memo ? "s-pick" : memo.end ? "s-end" : memo.got && memo.past ? "s-end" : memo.open ? "s-yes" : memo.shut ? "s-no s-x" : memo.stuck ? "s-no" : "s-wait");
 
@@ -597,14 +669,14 @@ const hoursAfter = (time) => { const [h, m] = time.split(":").map(Number), out =
 const RULE = (where, time) => `${where}에서 ${time}에 연다고, 닫을 때까지 한 시간 이상 남는다고 AI가 적은 곳이에요. 거리를 알면 가까운 곳부터, 모르면 날마다 섞어서 보여 줘요. 순위가 아니에요.`;
 // 어느 동네인지 모르는 가게에는 다른 가게를 권하지 않는다. 예시 가게의 대안은 예시 가게다.
 const altPool = (memo, choice) => (memo.now.demo ? memo.now.alts ?? [] : memo.now.id?.startsWith(TYPED) && !memo.here ? null : choice?.ok ?? null);
-function slip(memo, o, region, meta, { choice, today, isHung, keeps } = {}) {
+function slip(memo, o, region, meta, { choice, today, isHung, keeps, now } = {}) {
   const pool = altPool(memo, choice), more = extra(memo, o, pool, meta.week), alt = more.alt, day = dayWord(o.date, today), when = { day, time: timeWord(o.time), n: o.n, alt, ref: more.ref }, s = memo.now, said = says(s, o.date, o.time);
   const log = memo.log.length ? `<ul class="log">${memo.log.map(logLine).join("")}</ul>` : "";
   const link = (a, t) => `<button type="button" class="b t" data-a="${a}">${t}</button>`;
   const row = (x, act, on) => `<button type="button" class="opt" data-a="${act}" data-x="${esc(x.shop.id)}"${act === "alt" ? ` aria-pressed="${on}"` : ""}><i aria-hidden="true">${on ? icon("v") : ""}</i><span><b>${esc(mapName(x.shop.name).bare)}</b>${x.shop.demo ? ` <em class="ex2">${TAG}</em>` : ""} <strong>${esc(x.says.t)}</strong><small>${x.shop.demo ? "예시 값" : `${esc(AIS[x.says.h.by])} ${short(meta.week)} 답`} · ${esc(farLine(x))}</small></span></button>`;
-  if (memo.end) { const next = spares(s, pool, o, memo.log.map((l) => l.id)).slice(0, SHOW); return notice(next.length ? ["다른 곳을", "골라 주세요."] : ["맞는 곳이", "더 없어요."], `${log}${next.length ? `<div class="opts">${next.map((x) => row(x, "go")).join("")}</div><p class="hint s">${esc(RULE(region.name, when.time))}</p>` : `<p>이 동네에서 그 시각에 연다고 AI가 적은 곳을 다 봤어요.</p>`}<button type="button" class="b second" data-a="pick">목록에서 고르기</button>`); }
+  if (memo.end) { const next = spares(s, pool, o, memo.log.map((l) => l.id)).slice(0, SHOW); return notice(next.length ? ["다른 곳을", "골라 주세요."] : ["맞는 곳이", "더 없어요."], `${log}${next.length ? `<div class="opts">${next.map((x) => row(x, "go")).join("")}</div>${origs(next, region.slug, meta.week)}<p class="hint s">${esc(RULE(region.name, when.time))}</p>` : `<p>이 동네에서 그 시각에 연다고 AI가 적은 곳을 다 봤어요.</p>`}<button type="button" class="b second" data-a="pick">목록에서 고르기</button>`); }
   const typed = !!s.id?.startsWith(TYPED), w = way(s, region.name, memo.town), phone = memo.by === "tel" && (memo.asked || memo.open), mine = memo.by === "me", demo = !!s.demo, sample = demo || meta.mode === "sample", h = HOLIDAYS[o.date];
-  const name = mapName(s.name).bare, at = (end) => (day === "오늘" ? [`${hourWord(o.time)}에 ${end}`] : [day, `${hourWord(o.time)}에 ${end}`]);
+  const name = mapName(s.name).bare, at = (end) => atWord(day, o.time, end);
   const out = (by) => (by === "tel" ? "" : ' target="_blank" rel="noopener"');
   const go = (by, href, text, main) => { const attr = `class="b ${main ? "go" : "second"}" data-a="ask" data-by="${by}"`; return sample ? `<button type="button" ${attr}>${text}</button>` : `<a ${attr} href="${esc(href)}"${out(by)}>${text}</a>`; };
   const missed = (x) => memo.missed.includes(x);
@@ -613,7 +685,7 @@ function slip(memo, o, region, meta, { choice, today, isHung, keeps } = {}) {
   const fact = (k, t, x) => `<div><dt>${badge(k)}</dt><dd>${esc(t)}${x ? ` <small>${esc(x)}</small>` : ""}</dd></div>`;
   const copy = (main) => `<button type="button" class="b ${main ? "go" : "second"}" data-a="copy">${memo.open ? "답장 복사" : memo.shut ? "안 연다고 답장 복사" : "모르는 대로 답장 복사"}</button><p id="ok" role="status"></p>${memo.open || memo.shut ? `<div id="peer" hidden>${link("peer", "받은 친구가 볼 화면")}</div>` : ""}`;
   // 보이는 답장이 곧 복사되는 답장이다. 팻말이 뒤집힐 때 빈칸이 차례로 채워진다.
-  const say = () => `<div class="say" id="say">${reply(memo, when).map((l) => `<div${l.k ? ` class="${l.k}"` : ""}>${l.k ? icon({ yes: "v", alt: "go" }[l.k] ?? "q") : ""}<span>${esc(l.head)}${l.fill ? `<mark>${esc(l.fill)}</mark>` : ""}${esc(l.tail)}</span></div>`).join("")}</div>`;
+  const say = () => `<div class="say" id="say">${reply(memo, when).map((l) => `<div${l.k ? ` class="${l.k}"` : ""}>${l.k ? icon({ yes: "v", alt: "go" }[l.k] ?? "q") : ""}<span>${l.bits ? lines2(l.bits) : br(l.head)}${l.fill ? ` <mark>${l.k === "alt" ? esc(l.fill) : l.fill.split(", ").map((x, i, a) => `<span class="nb">${esc(x)}${i < a.length - 1 ? "," : ""}</span>`).join(" ")}</mark>` : ""}${l.tail ? ` <span class="u">${pair(l.tail.trim())}</span>` : ""}</span></div>`).join("")}</div>`;
   // 팻말 바로 아래에 무엇을 언제 보고 하는 말인지 늘 붙인다. 팻말만 보면 지금 문이 열린 것처럼 읽히기 때문이다.
   const from = () => `<p class="from">${BY[memo.by].src}, ${esc(memo.at)}${mine ? "" : " 확인"}</p>`;
   // 무엇으로 봤는지는 누른 사람만 안다. 지도를 열었으면 지도로 골라 두고, 안 열었으면 비워 둔다.
@@ -626,7 +698,7 @@ function slip(memo, o, region, meta, { choice, today, isHung, keeps } = {}) {
     if (!asks && spot?.ask) return `<div class="plan2" role="group" aria-label="어느 곳인지 고르기"><p><b>“${esc(spot.word)}”, 어디예요?</b> <small>${spot.same ? "같은 이름인 곳이 또 있어요" : spot.part ? "동네를 골라 주세요" : "두 곳 넘게 적혀 있어요"}</small></p><div class="spots">${spot.ask.map((x) => `<button type="button" class="b sm" data-a="spot" data-x="${x.slug}">${esc(x.label)}</button>`).join("")}<button type="button" class="b sm" data-a="spot">다른 곳이에요</button></div></div>`;
     if (!asks) return `<div class="plan2"><p><b>다른 곳도 찾아 볼까요?</b> <small>어느 동네 가게예요?</small></p>${memo.town ? `<p class="hint s" role="alert">“${esc(memo.town)}”${memo.off ? ", 다른 곳" : ""}의 자료는 없어요. 지금은 서울 강남·마포·성수·종로, 부산 해운대·서면, 전주, 강릉, 여수, 제주만 찾을 수 있어요.</p>` : ""}<div class="ask2"><label class="find"><input id="town" type="text" placeholder="예: 연남동, 서귀포" aria-label="동네나 역 이름" autocomplete="off" enterkeyhint="search" maxlength="20" value="${esc(memo.town ?? "")}"></label><button type="button" class="b sm" data-a="town-find">찾기</button></div><p id="need" role="alert"></p></div>`;
     if (!list.length) return `<p class="hint s none2"><b>고를 만한 다른 곳은 못 찾았어요.</b> ${demo ? "예시 가게" : esc(s.zone ?? region.name)}에서 ${esc(when.time)}에 연다고, 한 시간 이상 남는다고 AI가 적은 곳이 없어요.</p>`;
-    return `<div class="plan2" role="group" aria-label="대신 갈 곳 고르기"><p><b>대신 갈 곳 고르기</b> <small>고른 곳만 답장에, 순위 아님</small></p><div class="opts">${seen.map((x) => row(x, "alt", x.shop.id === alt?.shop.id)).join("")}</div></div>`;
+    return `<div class="plan2" role="group" aria-label="대신 갈 곳 고르기"><p><b>대신 갈 곳 고르기</b> <small>고른 곳만 답장에, 순위 아님</small></p><div class="opts">${seen.map((x) => row(x, "alt", x.shop.id === alt?.shop.id)).join("")}</div>${origs(seen, region.slug, meta.week)}</div>`;
   };
   // 복사 단추 아래: 고른 곳을 확인하는 길과, 무엇을 어떤 차례로 보여 줬는지
   const moved = typed && memo.here ? `<p class="hint s moved">${esc(region.name)}에서 찾았어요. <button type="button" class="b t" data-a="spot">다른 동네예요</button></p>` : "";
@@ -639,36 +711,40 @@ function slip(memo, o, region, meta, { choice, today, isHung, keeps } = {}) {
   if (memo.asked && !memo.open && !memo.got && !memo.shut) {
     const hour = hourWord(o.time), op = (a, t, x) => `<button type="button" class="op" data-a="${a}"${x ? ` data-x="${esc(x)}"` : ""}>${t}</button>`;
     if (mine) return `${big(["확인해 보니", "어때요?"], { name })}<div class="do"><p class="hint">${esc(day)} ${esc(when.time)}에 여는지 이미 알아봤다면 그대로 눌러 주세요. 무엇으로 확인했는지는 다음 화면에서 골라요.</p><div class="ops">${op("open", `${hour}에 열어요`) + op("shut", `${hour}엔 안 열어요`)}</div><div class="r"><a class="b t" data-a="ask" data-by="map" href="${esc(w.map)}" target="_blank" rel="noopener">아직이에요, 지도에서 볼래요</a>${link("pick", "다른 가게")}</div></div>`;
-    return `${big([phone ? "전화로 뭐래요?" : "지도에 뭐래요?"], { name, demo })}<div class="do">${demo ? `<p class="hint">진짜 지도 대신 보는 예시예요. 영업시간 <b>${esc(hoursText(s.said[0]))}</b>. 여기에 ${esc(when.time)}${/반$/.test(when.time) ? "이" : "가"} 들어 있나요?</p>` : phone ? "" : `<p class="hint">지도에 적힌 ${esc(day)} 영업시간에 ${esc(when.time)}${/반$/.test(when.time) ? "이" : "가"} 들어 있나요?${said.k === "open" && said.close ? ` AI 답에는 ${esc(said.close)}까지라고 적혀 있어요.` : ""}</p>`}
+    return `${big([phone ? "전화로 뭐래요?" : "지도에 뭐래요?"], { name, demo })}<div class="do">${demo ? `<p class="hint">진짜 지도 대신 보는 예시예요. 영업시간 <b>${esc(hoursText(s.said[0]))}</b>. 여기에 ${esc(when.time)}${/반$/.test(when.time) ? "이" : "가"} 들어 있나요?</p>` : phone ? "" : `<p class="hint">지도에 적힌 ${esc(day)} 영업시간에 ${esc(when.time)}${/반$/.test(when.time) ? "이" : "가"} 들어 있나요?${said.k === "open" && said.close ? ` AI 답에는 ${esc(said.close)}까지라고 적혀 있어요.${gr(s, region.slug)}` : ""}</p>`}
 <div class="ops">${!phone && guess ? op("open", `${guess}까지 연대요`, guess) + op("open", "여는데 시간은 달라요") + op("shut", `${hour}엔 안 열어요`) + op("none", "시간이 안 나와요") : phone ? op("open", `${hour}에 연대요`) + op("shut", `${hour}엔 안 연대요`) + op("none", "안 받아요") : op("open", `${hour}에 열어요`) + op("shut", `${hour}엔 안 열어요`) + op("none", "시간이 안 나와요")}</div>
 <div class="r">${phone || sample ? "" : `<a class="b t" href="${esc(memo.how === "again" ? w.again : w.map)}" target="_blank" rel="noopener">지도 다시 열기</a>`}${link("pick", "다른 가게")}</div></div>`;
   }
+  const day0 = today ?? ymd(new Date()), chg = changeWord(memo.prev, memo, day0), change = chg ? `<p class="hint chg">${chg}</p>` : "";
+  // 받은 답이 어제까지 본 것이고 약속이 오늘이면, 확인한 때와 지금 할 일을 맨 앞에 둔다. 안 연다는 답은 안 갈 곳이라 묻지 않는다.
+  const stale = memo.got && !memo.past && !memo.shut && isOld(memo, o, now);
+  const old = stale ? `<div class="old"><p class="hint"><b>${oldWord(seenOf(memo), day0)}</b> <span>${oldAsk(seenOf(memo))}</span></p>${demo ? '<button type="button" class="b go" data-a="recheck">예시 지도로 다시 보기</button>' : `<a class="b go" data-a="recheck" href="${esc(w.map)}" target="_blank" rel="noopener">지도에서 다시 보기</a>`}</div>` : "";
   // 답장 주소로 들어온 친구. 보낸 사람이 확인한 결과를 그대로 보여 주고, 직접 볼 길과 그날 다시 볼 길을 준다.
-  if (memo.got) return `${big(memo.past ? ["지난 약속이에요."] : memo.open ? at("열어요.") : memo.shut ? at("안 열어요.") : ["아직 몰라요."], { name, demo })}<div class="do"><p class="hint">${demo ? "답장이 이렇게 가요. 가게는 지어낸 예시예요. " : ""}단톡방에서 받은 답장이에요. 보낸 사람이 ${esc(memo.got)} ${esc(memo.at)}에 ${BY[memo.by].did} 적었어요.</p>${say()}
-${memo.past ? `<button type="button" class="b go" data-a="again">오늘 다시 확인하기</button><div class="r">${link("pick", "다른 가게 보기")}</div>` : `${demo ? '<button type="button" class="b go" data-a="pick">진짜 카페 확인하기</button>' : `<a class="b go" href="${esc(w.map)}" target="_blank" rel="noopener">나도 지도에서 보기</a>${alt ? `<a class="b second" href="${esc(way(alt.shop, region.name).map)}" target="_blank" rel="noopener">답장에 적힌 다른 곳도 지도에서 보기</a>` : ""}`}
+  if (memo.got) return `${big(memo.past ? ["지난 약속이에요."] : memo.open ? at("열어요.") : memo.shut ? at("안 열어요.") : ["아직 몰라요."], { name, demo })}<div class="do">${change}${old}${memo.stuck && !memo.past ? `<p class="hint nobody">${NOBODY}</p>` : ""}<p class="hint by1"><span class="u">보낸 사람이 <span class="nb">${esc(memo.got)} ${esc(memo.at)}에</span></span> <span class="u">${tie(`${BY[memo.by].did} 적었어요.`)}</span></p>${say()}<p class="tip">${br(demo ? "답장이 이렇게 가요. 가게는 지어낸 예시예요." : "단톡방에서 받은 답장이에요.")}</p>
+${memo.past ? `<button type="button" class="b go" data-a="again">오늘 다시 확인하기</button><div class="r">${link("pick", "다른 가게 보기")}</div>` : `${demo ? `<button type="button" class="b ${stale ? "second" : "go"}" data-a="pick">진짜 카페 확인하기</button>` : `${stale ? "" : `<a class="b go" href="${esc(w.map)}" target="_blank" rel="noopener">나도 지도에서 보기</a>`}${alt ? `<a class="b second" href="${esc(way(alt.shop, region.name).map)}" target="_blank" rel="noopener">답장에 적힌 다른 곳도 지도에서 보기</a>` : ""}`}
 <div class="r">${memo.shut || o.date < today ? "" : isHung ? `<span>${keeps === false ? "이 창에서만 걸려 있어요. 닫으면 사라져요." : "약속을 걸어 뒀어요."}</span>` : link("hang", "이 약속 걸어 두기")}${demo ? "" : link("pick", "다른 가게 보기")}</div>`}${from2([s, alt?.shop], region.slug, meta.week)}</div>`;
-  if (memo.shut) return `${big(at("안 열어요."), { name, demo })}<div class="do">${plan()}${say()}${copy(true)}${after()}${fix()}</div>`;
+  if (memo.shut) return `${big(at("안 열어요."), { name, demo })}<div class="do">${change}${plan()}${say()}${copy(true)}${from2([s], region.slug, meta.week)}${after()}${fix()}</div>`;
   if (memo.open) {
     const mm = (t) => { const [a, b] = String(t).split(":").map(Number); return a * 60 + b; }, left = /^\d\d:\d\d$/.test(memo.last ?? "") ? mm(memo.last) - mm(o.time) : 999, till = hoursAfter(o.time), what = phone ? "마지막 주문" : "몇 시까지";
-    return `${big(at("열어요."), { name, demo })}<div class="do">${from()}${say()}${copy(true)}${mine ? chips() : ""}${left < 120 ? `<p class="hint s warn">만나고 ${left < 60 ? `${left}분` : `${Math.floor(left / 60)}시간${left % 60 ? " 반" : ""}`} 뒤에 닫아요.</p>` : ""}${versus(memo, said) ? `<p class="hint s">${esc(versus(memo, said))}</p>` : ""}
+    return `${big(at("열어요."), { name, demo })}<div class="do">${change}${from()}${say()}${copy(true)}${mine ? chips() : ""}${left < 120 ? `<p class="hint s warn">만나고 ${left < 60 ? `${left}분` : `${Math.floor(left / 60)}시간${left % 60 ? " 반" : ""}`} 뒤에 닫아요.</p>` : ""}${versus(memo, said) ? `<p class="hint s">${esc(versus(memo, said))}${gr(s, region.slug)}</p>` : ""}${from2([s], region.slug, meta.week)}
 <details class="more"${phone || memo.seat || o.n || (!memo.last && said.close) ? " open" : ""}><summary>더 적기: ${what}${memo.seat ? "" : ", 자리"}</summary><label class="till"><span>${what}</span><select data-s="last"><option value="">적기</option>${[...new Set([...(memo.last ? [memo.last] : []), ...till])].map((t) => `<option${t === memo.last ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
 ${memo.seat ? "" : `<div class="till"><span>자리</span><select data-s="n" aria-label="몇 명"><option value="0">몇 명</option>${opts(SIZES.map((n) => [n, `${n}명`]), o.n)}</select><button type="button" class="b sm" data-a="seat">있대요</button><button type="button" class="b sm" data-a="full">없대요</button></div>`}</details>
 <div class="r">${isHung ? `<span>약속을 걸어 뒀어요.</span>` : link("hang", "이 약속 걸어 두기")}${sample ? "" : `<a class="b t" href="${esc(memo.how === "again" ? w.again : w.map)}" target="_blank" rel="noopener">지도에서 길 보기</a>`}</div>${fix()}</div>`;
   }
   if (memo.stuck && typed && !memo.town && !memo.here && !spot?.ask) return `${big(["어느 동네", "가게예요?"], { name })}<div class="do"><p class="hint">지도에서 이름만으로 찾았어요. 동네나 역 이름을 넣으면 같은 이름의 다른 가게와 덜 섞여요.</p><label class="find where"><input id="town" type="text" placeholder="예: 망원동, 대전역" aria-label="동네나 역 이름" autocomplete="off" enterkeyhint="search" maxlength="20"></label><p id="need" role="alert"></p>
 <a class="b go" data-a="ask" data-by="town" href="${esc(w.map)}" target="_blank" rel="noopener">동네를 넣고 지도에서 다시 보기</a>${copy(false)}${peek()}<div class="r">${link("redo", "다시 답하기")}${link("pick", "다른 가게")}</div></div>`;
-  if (memo.stuck) return `${big(["아직 몰라요."], { name, demo })}<div class="do">${plan()}${say()}${copy(true)}${after()}${fix(ways.map(([by, href, text]) => go(by, href, text)).join(""))}</div>`;
+  if (memo.stuck) return `${big(["아직 몰라요."], { name, demo })}<div class="do">${change}${plan()}${say()}${copy(true)}${from2([s], region.slug, meta.week)}${after()}${fix(ways.map(([by, href, text]) => go(by, href, text)).join(""))}</div>`;
   const full = name === s.name ? "" : `<li>${esc(s.name)}</li>`;
-  return `${big(at("열까요?"), { name, demo })}<div class="do">${log}<ul class="notes">${demo ? `<li>답장 만드는 순서를 보여 주려고 지어낸 가게예요. AI가 추천한 곳이 아니에요.</li><li>예시 영업시간: <b>${esc(hoursText(s.said[0]))}</b></li>` : s.own ? `<li>${s.id.startsWith("직접-") ? "AI 추천 목록에는 없는 가게예요. 지도에서 바로 확인해요." : "이번 주 AI 답에서는 빠진 가게예요. 지도에서 확인하면 돼요."}</li>` : ""}${full}${heard(s, said, o)}${s.own ? "" : `<li>최근 네 주 AI 답 ${s.trials}개 중 ${s.mentions}개에 나왔어요. <a href="${sourceUrl(s, region.slug)}">GenRank.com 원본</a> <small>${short(meta.week)} 측정</small></li>`}${demo ? "" : `<li>${s.permit?.status === "unchecked" ? `${meta.permitLooked && !s.own && s.permit.looked !== false ? "영업 신고 자료에서 확실히 찾지 못했어요. " : ""}폐업했는지는 지도에서 함께 봐 주세요.` : `폐업·휴업 신고가 없어요. 그날 여는지는 따로 확인해야 해요. <small>${short(meta.permitAsOf)} 자료</small>`}</li>`}${s.rest && !s.rest.unread ? `<li>쉬는 날: ${esc(s.rest.text)} <small>${esc(s.rest.source)} ${esc(short(s.rest.asOf))}</small></li>` : ""}${h ? `<li>${esc(day)}은 ${esc(h.name)}이라 쉬는 가게가 많아요.</li>` : ""}</ul>
+  return `${big(at("열까요?"), { name, demo })}<div class="do">${memo.prev ? `<p class="hint chg">${oldWord(memo.prev, day0, memo.prev.told ? "보낸 사람이 " : "")} ${oldAsk(memo.prev)}</p>` : ""}${log}<ul class="notes">${demo ? `<li>답장 만드는 순서를 보여 주려고 지어낸 가게예요. AI가 추천한 곳이 아니에요.</li><li>예시 영업시간: <b>${esc(hoursText(s.said[0]))}</b></li>` : s.own ? `<li>${s.id.startsWith("직접-") ? "AI 추천 목록에는 없는 가게예요. 지도에서 바로 확인해요." : "이번 주 AI 답에서는 빠진 가게예요. 지도에서 확인하면 돼요."}</li>` : ""}${full}${heard(s, said, o, region.slug)}${s.own ? "" : `<li>최근 네 주 AI 답 ${s.trials}개 중 ${s.mentions}개에 나왔어요. <a href="${sourceUrl(s, region.slug)}">GenRank.com 원본</a> <small>${short(meta.week)} 측정</small></li>`}${demo ? "" : `<li>${s.permit?.status === "unchecked" ? `${meta.permitLooked && !s.own && s.permit.looked !== false ? "영업 신고 자료에서 확실히 찾지 못했어요. " : ""}폐업했는지는 지도에서 함께 봐 주세요.` : `폐업·휴업 신고가 없어요. 그날 여는지는 따로 확인해야 해요. <small>${short(meta.permitAsOf)} 자료</small>`}</li>`}${s.rest && !s.rest.unread ? `<li>쉬는 날: ${esc(s.rest.text)} <small>${esc(s.rest.source)} ${esc(short(s.rest.asOf))}</small></li>` : ""}${h ? `<li>${esc(day)}은 ${esc(h.name)}이라 쉬는 가게가 많아요.</li>` : ""}</ul>
 ${ways.map(([by, href, text], i) => go(by, href, text, i === 0)).join("")}
 <div class="r">${isHung ? `<span>${keeps === false ? "이 창에서만 걸려 있어요. 닫으면 사라져요." : "걸어 뒀어요. 그날 여기서 확인하세요."}</span>` : link("hang", `${o.date === (today ?? "") ? "나중에" : "그날"} 확인하게 걸어 두기`)}${demo ? "" : link("me", "이미 확인했어요")}${link("pick", "다른 가게")}</div></div>`;
 }
 // AI가 이 가게의 시간을 뭐라고 적었는지. 확인하러 가기 전에 견줄 것이 된다.
-function heard(s, said, o) {
+function heard(s, said, o, region) {
   const who = (s.ais ?? []).map((i) => AIS[i]);
   if (!who.length) return "";
   if (!s.said?.length) return `<li class="ai">이 가게를 추천한 ${who.length > 1 ? `AI ${who.length}곳 모두` : esc(who[0])}${who.length > 1 ? "" : { "네이버 AI 브리핑": "은", "네이버 AI 탭": "은" }[who[0]] ?? "는"} <b>여닫는 시간은 안 적었어요.</b></li>`;
-  return s.said.map((h) => `<li class="ai">${esc(AIS[h.by])} 답에는 <b>${esc(hoursText(h))}</b></li>`).join("") + (said.k === "shut" ? `<li class="ai"><b>${esc(hourWord(o.time))}엔 안 여는 시간으로 적혀 있어요.</b></li>` : said.part ? `<li class="ai"><b>${esc(said.t.replace("안 적힘", "시간이 안 적혀 있어요."))}</b></li>` : "");
+  return s.said.map((h) => `<li class="ai">${esc(AIS[h.by])} 답에는 <b>${esc(hoursText(h)).split(", ").map((x, i, l) => `<span class="u">${x}${i < l.length - 1 ? "," : ""}</span>`).join(" ")}</b>${gr(s, region)}</li>`).join("") + (said.k === "shut" ? `<li class="ai"><b>${esc(hourWord(o.time))}엔 안 여는 시간으로 적혀 있어요.</b></li>` : said.part ? `<li class="ai"><b>${esc(said.t.replace("안 적힘", "시간이 안 적혀 있어요."))}</b></li>` : "");
 }
 // 확인한 시간이 AI가 적은 것과 같았는지
 function versus(memo, said) {
@@ -682,16 +758,18 @@ const eun = (w) => { const k = String(w).at(-1).charCodeAt(0) - 44032; return k 
 const ro = (c) => { const k = c.charCodeAt(0) - 44032; return k < 0 || k > 11171 ? "로" : [0, 8].includes(k % 28) ? "로" : "으로"; };
 
 const md = (d) => { const [y, m, x] = String(d).split("-").map(Number); return m ? `${m}/${x}(${"일월화수목금토"[new Date(y, m - 1, x).getDay()] ?? ""})` : ""; };
-function hung({ up, past }, { cal = true, keeps = true } = {}) {
+function hung({ up, past }, { cal = true, keeps = true, regions = [] } = {}) {
+  // 묵은 답은 한 번에 지도까지 간다. 예시 가게는 지도가 없어서 예시 지도로 간다.
+  const again = (x) => (x.id === DEMO || x.id.startsWith(DEMO2) ? `<button type="button" class="b sm hot" data-check="${key(x)}">예시 지도로 다시 보기</button>` : `<a class="b sm hot" data-check="${key(x)}" href="${esc(way({ id: x.id, name: x.name }, regions.find((r) => r.slug === x.region)?.name ?? "").map)}" target="_blank" rel="noopener">지도에서 다시 보기</a>`);
   const word = (x) => ({
-    day: "오늘이에요. 아직 확인 전이에요",
+    day: seenAt(x) ? `${oldWord(seenAt(x), x.today, x.checked ? "" : "보낸 사람이 ")} ${oldAsk(seenAt(x))}` : "오늘이에요. 아직 확인 전이에요",
     wait: "그날이 되면 확인하세요",
-    early: `${md(x.checked?.on)}에 미리 확인했어요. 그날 한 번 더 확인하세요`,
+    early: seenAt(x)?.k === "n" ? `보낸 사람이 ${agoWord(seenAt(x).on, x.today)} ${seenAt(x).at}에는 답을 못 찾았어요${x.date === x.today ? "" : ". 그날 확인하세요"}` : x.date === x.today ? `${agoWord(seenAt(x)?.on ?? x.today, x.today)} ${seenAt(x)?.at}에 ${x.checked ? "" : "보낸 사람이 "}확인했어요` : `${md(seenAt(x)?.on)}에 ${x.checked ? "미리" : "보낸 사람이"} 확인했어요. 그날 한 번 더 확인하세요`,
     done: `${x.checked?.at} ${BY[x.checked?.by]?.by ?? "지도로"} 확인했어요${x.checked?.last ? `, ${lastWord(x.checked.by, x.checked.last)}` : ""}`,
   })[x.state];
-  const row = (x, body, btn) => `<li class="s-${x.state}"><b>${esc(x.name)}</b><span class="d">${esc(md(x.date))} ${esc(x.time)} ${x.state === "past" ? "" : badge(x.state === "done" ? "yes" : "wait")}</span><span class="d">${esc(body)}</span><span class="acts">${btn}</span></li>`;
+  const row = (x, body, btn) => `<li class="s-${x.state}"><b>${esc(x.name)}</b><span class="d">${esc(md(x.date))} ${esc(x.time)} ${x.state === "past" ? "" : badge(x.state === "done" ? "yes" : "wait")}</span><span class="d"><span>${br(body)}</span></span><span class="acts">${btn}</span></li>`;
   const key = (x) => esc(`${x.region}/${x.id}/${x.date}`);
-  return `${up.length ? `<h2>걸어 둔 약속</h2><ul class="list">${up.map((x) => row(x, word(x), `${x.state === "done" ? "" : `<button type="button" class="b sm${x.state === "day" ? " hot" : ""}" data-open="${key(x)}">${x.state === "day" ? "지금 확인" : "열어 보기"}</button>`}${cal && x.state !== "done" ? `<button type="button" class="b t" data-cal="${key(x)}">달력 알림</button>` : ""}<button type="button" class="b t" data-drop="${key(x)}">빼기</button>`)).join("")}</ul>` : ""}
+  return `${up.length ? `<h2>${up.some((x) => x.state === "day") ? "오늘 약속이 있어요" : "걸어 둔 약속"}</h2><ul class="list">${up.map((x) => row(x, word(x), `${x.state === "done" ? "" : x.state === "day" && seenAt(x) ? again(x) : `<button type="button" class="b sm${x.state === "day" ? " hot" : ""}" data-open="${key(x)}">${x.state === "day" ? "지금 확인" : "열어 보기"}</button>`}${cal && x.state !== "done" ? `<button type="button" class="b t" data-cal="${key(x)}">달력 알림</button>` : ""}<button type="button" class="b t" data-drop="${key(x)}">빼기</button>`)).join("")}</ul>` : ""}
 ${past.length ? `<h2>지난번에 확인한 곳</h2><ul class="list">${past.map((x) => row(x, `${BY[x.checked.by]?.by ?? "지도로"} 확인하고 갔어요`, `<button type="button" class="b sm" data-again="${key(x)}">또 가기</button><button type="button" class="b t" data-drop="${key(x)}">빼기</button>`)).join("")}</ul>` : ""}
 ${up.length || past.length ? `<p class="fine">${keeps ? "이 기기에만 남아요." : "이 브라우저는 저장이 막혀 있어서, 창을 닫으면 사라져요. 달력 알림을 받아 두세요."}</p>` : ""}`;
 }
@@ -716,13 +794,13 @@ const PIP = 25, block = (n) => { const f = Math.floor(n / PIP), r = n % PIP; ret
 const pips = (named, told) => `<svg class="pips" viewBox="0 0 ${PIP * 12} ${Math.ceil(named / PIP) * 12}" aria-hidden="true"><path d="${block(named)}" fill="url(#pip0)"/>${told ? `<path d="${block(told)}" fill="url(#pip1)"/>` : ""}</svg>`;
 const pipDefs = '<svg class="defs" aria-hidden="true"><pattern id="pip0" width="12" height="12" patternUnits="userSpaceOnUse"><rect x="1.7" y="2.7" width="8.6" height="7.6" rx="2.2" fill="none" stroke="#12166e" stroke-width="1"/></pattern><pattern id="pip1" width="12" height="12" patternUnits="userSpaceOnUse"><rect x="1.2" y="2.2" width="9.6" height="8.6" rx="2.6" fill="#12166e" stroke="none"/></pattern></svg>';
 // 달랐던 가게. 가게가 틀린 것이 아니라 AI 답과 지도가 다른 것이라고 먼저 말한다.
-const differed = (v) => (v?.shops.length ? `<details class="diff"><summary>달랐던 ${v.shops.length}곳 보기</summary><p>가게가 아니라 AI가 적은 시간이 지도와 달랐어요. 지도는 ${short(v.seen)}에 사람이 봤고, 그 사이 가게가 시간을 바꿨을 수도 있어요.</p><ul>${v.shops.map((x) => `<li><a href="${esc(x.url)}">${esc(x.name)}</a><span>AI 답 ${esc(x.ai)}</span><span>지도 <b>${esc(x.map)}</b></span></li>`).join("")}</ul></details>` : "");
+const differed = (v) => (v?.shops.length ? `<details class="diff"><summary>달랐던 ${v.shops.length}곳 보기</summary><p>가게가 아니라 AI가 적은 시간이 지도와 달랐어요. 지도는 ${short(v.seen)}에 사람이 봤고, 그 사이 가게가 시간을 바꿨을 수도 있어요.</p><ul>${v.shops.map((x) => `<li><a href="${esc(x.url)}">${esc(x.name)}</a><span class="ai1">AI 답 ${esc(x.ai)}${x.src ? ` <a class="gr" href="${esc(x.src)}" target="_blank" rel="noopener" aria-label="${esc(x.name)}, GenRank.com 원본">GenRank.com 원본</a>` : ""}</span><span>지도 <b>${esc(x.map)}</b></span></li>`).join("")}</ul></details>` : "");
 function why(sig, t, hereHtml, more, q, checked, diff) {
   if (!q?.shops) return `<h2>AI 답 ${t.answers}개 중 ${t.ask}개가 가기 전에 확인하라고 했어요</h2><p id="here">${hereHtml}</p><p>${more}</p>`;
   return `<div class="ev"><div class="ev1"><h2><span>AI 둘 이상이 추천한 카페 ${q.many}곳, 시간을 서로 맞춰 볼 수 있는 곳은</span> <strong>${q.two}곳</strong></h2>
 <p class="two">여닫는 시간이 적힌 곳은 ${q.many}곳 가운데 <b>${q.manyTold}곳</b>이고, ${q.two ? `그중 ${q.solo}곳은` : "모두"} AI 한 곳만 시간을 적었어요.</p></div>
-<div class="ev2">${pipDefs}<h3>AI마다 추천한 카페와 시간을 적은 카페</h3><p class="key2"><span><i class="on"></i>시간을 적음</span><span><i></i>추천만 함</span></p>
-<ul class="who">${[...q.by].sort((a, b) => b.told / (b.named || 1) - a.told / (a.named || 1) || b.named - a.named).map((x) => `<li><b>${esc(x.name)}</b><span>${x.named}곳 중 <b>${x.told}곳</b></span>${pips(x.named, x.told)}</li>`).join("")}</ul>${checked ? `<h3 class="seen">사람이 지도와 맞춰 본 결과</h3><p class="two">${esc(checked)}</p>${differed(diff)}` : ""}</div></div>
+<div class="ev2">${pipDefs}<h3>AI마다 추천한 카페와 <span class="nb">시간을 적은 카페</span></h3><p class="key2"><span><i class="on"></i>시간을 적음</span><span><i></i>추천만 함</span></p>
+<ul class="who">${[...q.by].sort((a, b) => b.told / (b.named || 1) - a.told / (a.named || 1) || b.named - a.named).map((x) => `<li><b>${esc(x.name)}</b><span>${x.named}곳 중 <b>${x.told}곳</b></span>${pips(x.named, x.told)}</li>`).join("")}</ul><p class="origs"><span>GenRank.com 원본 질문 ${short(sig.week)}:</span> ${sig.regions.map((r) => `<a href="${questionUrl(sig.leaf, r.slug)}" target="_blank" rel="noopener">${esc(r.name)}</a>`).join(" ")}</p>${checked ? `<h3 class="seen">사람이 지도와 맞춰 본 결과</h3><p class="two">${esc(checked)}</p>${differed(diff)}` : ""}</div></div>
 <details class="how2"><summary>어떻게 셌는지 자세히 보기</summary><div>
 <p>나머지 ${q.many - q.manyTold}곳은 여러 AI가 추천했는데도 시간이 없어요. AI 한 곳만 추천한 가게까지 더하면 카페 ${q.shops}곳 가운데 ${q.told}곳에만 여는 시간과 닫는 시간이 다 적혀 있어요.${q.from ? ` 여는 시간만 적힌 곳이 ${q.from}곳` : ""}${q.day ? `${q.from ? "," : ""} 특정한 날의 시간만 적힌 곳이 ${q.day}곳` : ""}${q.from || q.day ? " 더 있어요." : ""}</p>
 <p>AI 답 ${t.answers}개 중 ${t.ask}개는 가기 전에 확인하라고 했어요. 여기서는 그 확인을 하고, 본 그대로 단톡방에 답장해요.</p>
@@ -733,22 +811,22 @@ ${sig.again ? `<p>약속 날 AI에 다시 물으면 가게가 바뀌기 쉬워�
 
 // 가게 하나에 대해 자료가 말하는 것 전부. 빌드가 가게 쪽에 글로 넣고, 화면에서 가게를 옮길 때도 이것으로 다시 적는다.
 const permitWord = (s, meta) => (s.permit?.status === "open" ? `이름과 동네를 맞춰 보니 폐업이나 휴업 신고가 없어요. 신고가 있다고 그날 문을 여는 것은 아니에요.` : s.permit?.status !== "unchecked" ? "같은 가게의 신고인지 확정하지 못했어요. 문을 닫았다는 뜻은 아니에요. 지도에서 확인해 주세요." : s.permit.looked === false ? "이번 주에 새로 나온 이름이라 아직 맞춰 보지 않았어요." : "이름과 동네로는 확실히 찾지 못했어요. 문을 닫았다는 뜻은 아니에요.");
-const aiSaid = (s, i) => { const h = s.said.find((x) => x.by === i); return h ? `추천, ${hoursText(h)}` : s.ais.includes(i) ? "추천, 시간은 안 적음" : "추천 목록에 없음"; };
+const aiSaid = (s, i) => { const h = s.said.find((x) => x.by === i); return h ? `추천, ${hoursText(h)}` : s.ais.includes(i) ? "추천, 시간은 안 적음" : `추천 ${"목록에 없음".replace(" ", NB)}`; };
 function about(s, region, meta, sig, base) {
   const others = region.shops.filter((x) => x.id !== s.id && isTold(x) && ["open", "unchecked"].includes(x.permit?.status)).slice(0, 6), at = (x) => `${base}s/${encodeURIComponent(x.id)}/`;
   return `<h2>${esc(s.name)}, AI마다 적은 시간</h2>
-<dl class="ais">${sig.ais.map((n, i) => `<div${s.said.some((h) => h.by === i) ? ' class="on"' : ""}><dt>${esc(n)}</dt><dd>${esc(aiSaid(s, i))}</dd></div>`).join("")}</dl>
+<dl class="ais">${sig.ais.map((n, i) => `<div${s.said.some((h) => h.by === i) ? ' class="on"' : ""}><dt>${esc(n)}</dt><dd>${esc(aiSaid(s, i))}${aiSaid(s, i).startsWith("추천,") ? gr(s, region.slug) : ""}</dd></div>`).join("")}</dl>
 <p>AI 답에 적힌 것을 옮긴 것이라 실제 영업시간과 다를 수 있어요. 가기 전에 지도나 가게에 확인하세요.</p>
 <h3>AI 답에 나온 횟수</h3><p>${sig.again?.from ? `${short(sig.again.from)}부터 ${short(sig.again.to)}까지 ` : ""}네 주 동안 “${esc(region.name)} 카페” 질문에 나온 AI 답 ${s.trials}개 중 ${s.mentions}개에 나왔어요. 맛이나 인기의 순서는 아니에요.</p>
-<h3>영업 신고</h3><p>${permitWord(s, meta)} <small>행정안전부 인허가 자료 ${esc(meta.permitAsOf)} 기준</small></p>
+<h3>영업 신고</h3><p>${permitWord(s, meta)} <small>행정안전부 인허가 자료 <span class="nb">${esc(meta.permitAsOf)} 기준</span></small></p>
 <h3>원본</h3><p>출처: GenRank.com ${esc(meta.week)} 측정. <a href="${sourceUrl(s, region.slug)}">이 가게의 원본</a>, <a href="${questionUrl(sig.leaf, region.slug)}">${esc(region.name)} 카페 질문의 원본</a></p>
-${others.length ? `<h3>${esc(region.name)}에서 시간이 적힌 다른 카페</h3><ul class="near">${others.map((x) => `<li><a href="${at(x)}">${esc(x.name)}</a></li>`).join("")}</ul>` : ""}
+${others.length ? `<h3>${esc(region.name)}에서 <span class="nb">시간이 적힌</span> <span class="nb">다른 카페</span></h3><ul class="near">${others.map((x) => `<li><a href="${at(x)}">${esc(x.name)}</a></li>`).join("")}</ul>` : ""}
 <p><a href="${base}r/${region.slug}/">${esc(region.name)} 카페 모두 보기</a> · <a href="${base}#data">자료와 답장이 만들어지는 순서</a></p>`;
 }
 // 스크립트가 없을 때 가게 쪽의 무대. 스크립트가 켜지면 slip()이 같은 자리를 채운다.
-const front = (s, region, meta) => `${big(isTold(s) ? ["그 시간에", "열어요?"] : s.said.length ? ["시간은", "일부만 있어요."] : ["AI 답에", "시간이 없어요."], { name: mapName(s.name).bare })}<div class="do"><ul class="notes">${heard(s, {}, {})}<li>최근 네 주 AI 답 ${s.trials}개 중 ${s.mentions}개에 나왔어요. <a href="${sourceUrl(s, region.slug)}">GenRank.com 원본</a> <small>${short(meta.week)} 측정</small></li><li>영업 신고: ${permitWord(s, meta)} <small>${short(meta.permitAsOf)} 자료</small></li></ul><a class="b go" href="${esc(way(s, region.name).map)}" target="_blank" rel="noopener">지도에서 보기</a></div>`;
+const front = (s, region, meta) => `${big(isTold(s) ? ["그 시간에", "열어요?"] : s.said.length ? ["시간은", "일부만 있어요."] : ["AI 답에", "시간이 없어요."], { name: mapName(s.name).bare })}<div class="do"><ul class="notes">${heard(s, {}, {}, region.slug)}<li>최근 네 주 AI 답 ${s.trials}개 중 ${s.mentions}개에 나왔어요. <a href="${sourceUrl(s, region.slug)}">GenRank.com 원본</a> <small>${short(meta.week)} 측정</small></li><li>영업 신고: ${permitWord(s, meta)} <small>${short(meta.permitAsOf)} 자료</small></li></ul><a class="b go" href="${esc(way(s, region.name).map)}" target="_blank" rel="noopener">지도에서 보기</a></div>`;
 // 동네 쪽 아래에 두는 전체 목록
-const area = (region, meta, sig, base, regions) => `<h2>${esc(region.name)} 카페 ${region.shops.length}곳에 적힌 시간</h2><p>${here(sig, region.slug)}</p><ul class="list steps">${region.shops.map((s) => `<li><b><a href="${base}s/${encodeURIComponent(s.id)}/">${esc(s.name)}</a></b> <span>${s.said.length ? s.said.map((h) => `${esc(sig.ais[h.by])}: ${esc(hoursText(h))}`).join(" / ") : esc(unsaid(s).t)}</span></li>`).join("")}</ul><p class="fine">출처: <a href="${questionUrl(sig.leaf, region.slug)}">GenRank.com 원본 질문</a> ${short(meta.week)} 측정. <a href="${base}#data">자료와 답장이 만들어지는 순서</a></p>${areas(base, regions)}`;
+const area = (region, meta, sig, base, regions) => `<h2>${esc(region.name)} 카페 ${region.shops.length}곳에 적힌 시간</h2><p>${here(sig, region.slug)}</p><ul class="list steps">${region.shops.map((s) => `<li><b><a href="${base}s/${encodeURIComponent(s.id)}/">${esc(s.name)}</a></b> <span>${s.said.length ? s.said.map((h) => `${esc(sig.ais[h.by])}: ${esc(hoursText(h))}`).join(" / ") : esc(unsaid(s).t)}</span>${gr(s, region.slug)}</li>`).join("")}</ul><p class="fine">출처: <a href="${questionUrl(sig.leaf, region.slug)}">GenRank.com 원본 질문</a> ${short(meta.week)} 측정. <a href="${base}#data">자료와 답장이 만들어지는 순서</a></p>${areas(base, regions)}`;
 const areas = (base, regions) => `<h2 class="next">다른 동네</h2><p class="towns">${regions.map((r) => `<a href="${base}r/${r.slug}/">${esc(r.name)}</a>`).join("")}</p>`;
 
 function permits(regions) {
@@ -771,4 +849,4 @@ function totals(sig) {
   return { answers: all.length, ask: n("13"), phone: n("23"), every: sig.ais.filter((_, i) => sig.regions.every((r) => "13".includes(r.cells[i]))) };
 }
 
-export { front3, timeSize, proof, partOf, placeOf, from2, DEMO2, altPool, demoSpares, extra, spares, saysWord, farLine, BY, about, area, areas, front, permitWord, unsaid, DEMO, demoShop, labelOf, AIS, ANSWERS, D, DOW, FAR, GR, HOLIDAYS, HOW, ICON, KINDS, KO, NTH, OUT, SIZES, TIMES, TYPED, answer, ask, at, badge, big, board, changed, choices, cord, count, dayText, dayWord, dowName, emOf, esc, eun, fit, flat, foot, form, found, grid, hang, heard, here, hhmm, hourWord, hoursAfter, hoursText, hung, hydrate, icon, ics, icsEsc, isTold, keyOf, lastWord, legend, logLine, looks, mapName, md, meetWord, message, meters, mineOwn, missWord, notice, offWord, opts, own, pack, parseDate, parseRest, pct, permits, pick, planWord, questionUrl, questions, reply, restOn, ro, says, screen, seal, search, seatWord, share, sharePath, short, sign, silence, slip, soloWord, sourceUrl, start, stateOf, steps, tag, tagSign, timeWord, told, tone, totals, two, unpack, unseal, unshare, versus, way, whereWord, why, yesWord, ymd };
+export { OLD, agoWord, changeWord, isOld, oldWord, sameDate, seenAt, seenOf, stateOf as hungState, DOORS, RAPS, atWord, doorFoot, doorHead, doorScript, rapWord, recall, signHeard, signLine, front3, timeSize, proof, partOf, placeOf, from2, DEMO2, altPool, demoSpares, extra, spares, saysWord, farLine, BY, about, area, areas, front, permitWord, unsaid, DEMO, demoShop, labelOf, AIS, ANSWERS, D, DOW, FAR, GR, HOLIDAYS, HOW, ICON, KINDS, KO, NTH, OUT, SIZES, TIMES, TYPED, answer, ask, at, badge, big, board, changed, choices, cord, count, dayText, dayWord, dowName, emOf, esc, eun, fit, flat, foot, form, found, grid, hang, heard, here, hhmm, hourWord, hoursAfter, hoursText, hung, hydrate, icon, ics, icsEsc, isTold, keyOf, lastWord, legend, logLine, looks, mapName, md, meetWord, message, meters, mineOwn, missWord, notice, offWord, opts, own, pack, parseDate, parseRest, pct, permits, pick, planWord, questionUrl, questions, reply, restOn, ro, says, screen, seal, search, seatWord, share, sharePath, short, sign, silence, slip, soloWord, sourceUrl, start, stateOf, steps, tag, tagSign, timeWord, told, tone, totals, two, unpack, unseal, unshare, versus, way, whereWord, why, yesWord, ymd };

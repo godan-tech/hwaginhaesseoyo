@@ -1,4 +1,4 @@
-import { hoursText, about, altPool, area, DEMO, DEMO2, demoSpares, extra, KINDS, demoShop, labelOf, meetWord, SIZES, TIMES, TYPED, answer, ask, at, big, board, choices, count, dayWord, found, hang, here, hourWord, hung, hydrate, ics, keyOf, message, mineOwn, notice, offWord, own, pack, parseDate, partOf, pick, planWord, placeOf, says, seal, search, share, slip, start, tag, timeSize, timeWord, tone, unpack, unseal, unshare, way, whereWord, yesWord, ymd } from "./view.mjs";
+import { isOld, sameDate, seenAt, seenOf, DOORS, RAPS, atWord, doorFoot, doorHead, rapWord, recall, signHeard, signLine, hoursText, about, altPool, area, DEMO, DEMO2, demoSpares, extra, KINDS, demoShop, labelOf, meetWord, SIZES, TIMES, TYPED, answer, ask, at, big, board, choices, count, dayWord, found, hang, here, hourWord, hung, hydrate, ics, keyOf, message, mineOwn, notice, offWord, own, pack, parseDate, partOf, pick, planWord, placeOf, says, seal, search, share, slip, mapName, start, tag, timeSize, timeWord, tone, unpack, unseal, unshare, way, whereWord, yesWord, ymd } from "./view.mjs";
 
 const $ = (id) => document.getElementById(id);
 const boot = JSON.parse($("boot").textContent);
@@ -17,7 +17,7 @@ function first() {
 const demo = { ...demoShop(boot.demo), alts: demoSpares(boot.demo) };
 const state = { region: boot.region.slug, kind: "cafe", ...first(), n: 0, shop: boot.shop ?? null };
 let got = null, gotAlt = null, past = false, memo = null, choice = null, region = cache[state.region], query = "", hits = null, all = false, known = null, shared = null, turn = 0, stuckLoad = []; // known: 짧은 답장 주소의 번호로 찾은 가게, shared: 받은 답장의 주소
-const homeDoc = !!document.querySelector(".why"), homeTitle = document.title, homeMore = $("more").innerHTML, signFirst = boot.share && [$("stage").className.replace("stage ", ""), $("slip").innerHTML]; // 첫 화면으로 연 문서인지
+const homeDoc = !!document.querySelector(".why"), homeTitle = document.title, homeMore = $("more").innerHTML, signFirst = boot.share && [($("stage").dataset.first ?? $("stage").className).replace("stage ", ""), $("slip").innerHTML.replace("</p>", `</p><p class="hint${boot.share.k === "n" ? " nobody" : ""}">${signLine(boot.share.k)}</p>`)]; // 첫 화면으로 연 문서인지
 
 function readHash() {
   const q = new URLSearchParams(location.hash.slice(1)), path = location.pathname.slice(boot.base.length), seg = /^s\/([^/]+)\/$/.exec(path)?.[1], shop = seg && decodeURIComponent(seg), slug = /^r\/([^/]+)\/$/.exec(path)?.[1];
@@ -48,7 +48,7 @@ const KEY = "checked-v2";
 let mine = [];
 try { const v = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(v)) mine = v.filter((x) => x?.id && x.name && /^\d{4}-\d\d-\d\d$/.test(x.date) && /^\d\d:\d\d$/.test(x.time)); } catch { /* 저장이 막힌 브라우저에서는 이 화면에서만 기억한다 */ }
 function setMine(v) { mine = v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* 위와 같다 */ } showMine(); }
-const showMine = () => { $("mine").innerHTML = hung(board(mine, today()), { cal: !boot.preview, keeps }); };
+const showMine = () => { $("mine").innerHTML = hung(board(mine, today(), new Date()), { cal: !boot.preview, keeps, regions: boot.regions }); };
 const find = (k) => mine.find((x) => keyOf(x) === k);
 // 약속은 '걸어 두기'를 누른 것만 저장한다. 이미 걸어 둔 약속이면 확인한 내용을 고쳐 적는다.
 const keep = () => find(keyOf(here1())) && setMine(hang(mine, { ...here1(), checked: { on: today(), at: memo.at, by: memo.by, last: memo.last } }));
@@ -86,12 +86,13 @@ function addr() {
   const s = memo.now, v = memo.open || memo.shut || memo.stuck ? "done" : memo.asked ? "ask" : null, q = new URLSearchParams({ d: state.date, t: state.time, ...(state.n ? { n: state.n } : {}), ...(s.code || (s.own && !s.demo) ? { s: s.id } : {}), ...(v ? { v } : {}) });
   return `${s.demo ? `${boot.base}demo/` : s.own ? `${boot.base}r/${state.region}/` : `${boot.base}s/${encodeURIComponent(s.id)}/`}#${q}`;
 }
-const snap = () => ({ app: 1, s: { ...state }, m: memo ? pack(memo, state, today()) : null, q: query, all, y: scrollY, known, shared, past });
+const snap = () => ({ app: 1, s: { ...state }, m: memo ? pack(memo, state, today()) : null, q: query, all, y: scrollY, known, shared, past, door: shown });
 const isData = () => location.hash === "#data";
 // 화면을 떠나기 전에 지금 모습(고른 시간, 스크롤 자리)을 지금 기록에 적는다
 const leave = () => { if (!boot.preview && !isData()) try { history.replaceState(snap(), ""); } catch { /* 짧은 사이 너무 많이 적으면 브라우저가 막는다 */ } };
 const visit = (push = true) => { if (!boot.preview) try { history[push ? "pushState" : "replaceState"]({ ...snap(), ...(push ? { y: 0 } : {}) }, "", addr()); } catch { /* 위와 같다 */ } };
 async function restore(st) {
+  lift();
   Object.assign(state, st.s); query = st.q; all = st.all; hits = null; known = st.known; shared = st.shared; got = null;
   if (query.trim()) hits = search(await getNames().catch(() => []), query);
   sync(); await load(st.m, st.past); scrollTo(0, st.y ?? 0);
@@ -111,24 +112,82 @@ const isHung = () => !!memo && !!find(keyOf(here1()));
 // 상태가 바뀐 순간에만 팻말을 움직인다: 고르거나 다음 가게면 새로 걸리고, 확인되면 뒤집히고, 모르면 한쪽 줄이 풀린다.
 let was = null;
 function stage(cls, id = "") {
+  if (door) { door.next = [cls, id]; return; } // 두드리기 전이면 커튼을 친 채 다음 모습만 적어 둔다
   const el = $("stage"), k = `${cls} ${id}`, fresh = was?.id !== undefined && id && was.id !== id;
   el.className = `stage ${cls}`;
   if (was?.k !== k) { void el.offsetWidth; el.classList.add(fresh ? "new" : "go"); }
   was = { k, id };
 }
+// 똑똑: 받은 친구 화면은 커튼이 쳐진 문으로 시작한다. 두 번 두드리거나 '바로 보기'를 누르면 답이 나온다.
+// door가 있으면 두드리는 중이다: n 두드린 수, ready 답장을 다 읽었는지, next 열렸을 때의 팻말. shown은 이 화면에서 마지막으로 연 답장.
+const late = !!$("stage").dataset.late; delete $("stage").dataset.first;
+let door = null, shown = history.state?.door ?? null, doors = [];
+try { const v = JSON.parse(localStorage.getItem(DOORS)); if (Array.isArray(v)) doors = v; } catch { /* 저장이 막혀 있으면 이 창에서만 기억한다 */ }
+const oneCol = matchMedia("(max-width:599px), (max-width:1023px) and (min-height:501px)"); // style.css의 두 칸 조건과 짝이다
+const doorKey = () => location.pathname + location.hash;
+const boardOf = () => $("stage").querySelector(":scope > .board");
+function shut() {
+  lift();
+  if (calm.matches || late || shown === doorKey() || doors.includes(doorKey())) return;
+  stage("s-wait"); $("stage").classList.add("knock");
+  door = { n: 0, ready: false, next: null, key: doorKey() };
+  const b = boardOf(); b.removeAttribute("aria-hidden"); for (const x of b.children) x.setAttribute("aria-hidden", "true");
+  b.insertAdjacentHTML("beforebegin", doorHead([`${timeWord(state.time)},`, "열까요?"], boot.share ? signHeard(boot.share.time, boot.share.k) : ""));
+  b.insertAdjacentHTML("afterend", doorFoot());
+  b.insertAdjacentHTML("beforeend", '<button type="button" class="rap" id="rap" aria-label="문 두드리기" aria-describedby="rapsay"></button>');
+}
+// 두드리는 화면을 걷는다. 답을 보일 때, 주소가 잘렸을 때, 다른 화면으로 갈 때 모두 여기를 지난다.
+function lift() {
+  door = null; if (!$("stage").classList.contains("knock")) return;
+  $("stage").classList.remove("knock"); $("rap")?.remove(); for (const x of $("stage").querySelectorAll(".knk")) x.remove();
+  const b = boardOf(); b.setAttribute("aria-hidden", "true"); for (const x of b.children) x.removeAttribute("aria-hidden");
+}
+// 답장을 다 읽었다. 가게 이름을 문 위에 적고, 읽어 주는 기기에는 숨어 있는 답장의 글을 그대로 옮긴다.
+function ready() {
+  if (!door) return;
+  door.ready = true;
+  const words = (q) => [...$("slip").querySelectorAll(q)].map((x) => x.textContent.trim().replace(/\s+/g, " "));
+  const heard = `${words("h1,.hint,.say>div").join(" ")} 이어서 할 일: ${words(".b.go,.b.second").join(", ")}.`;
+  $("stage").querySelector(".knk1").outerHTML = memo ? doorHead(atWord(dayWord(state.date, today()), state.time, "열까요?"), heard, { name: mapName(memo.now.name).bare, demo: memo.now.demo }) : doorHead([`${timeWord(state.time)},`, "열까요?"], heard);
+  if (door.n >= RAPS) reveal();
+}
+function rap(skip) {
+  const d = door; if (!d || d.n >= RAPS) return;
+  d.n = skip ? RAPS : d.n + 1;
+  if (!skip) { try { navigator.vibrate?.(18); } catch { /* 떨림이 없는 기기 */ } const el = $("stage"); el.classList.remove("go", "rapped"); void el.offsetWidth; el.classList.add("rapped"); }
+  $("rapsay").textContent = rapWord(d.n, d.ready);
+  if (d.n < RAPS) return;
+  shown = d.key; doors = recall(doors, d.key); try { localStorage.setItem(DOORS, JSON.stringify(doors)); } catch { /* 위와 같다 */ }
+  if (d.ready) setTimeout(() => door === d && reveal(), skip ? 0 : 280); // 두 번째 두드림이 보인 뒤에 연다
+}
+function reveal() {
+  const b = boardOf(), next = door.next, from = b.getBoundingClientRect().height, slip = $("slip");
+  lift(); was.id = next[1]; stage(...next); leave();
+  const to = b.getBoundingClientRect().height;
+  if (oneCol.matches && Math.abs(from - to) > 8) b.animate([{ flex: `0 0 ${from}px` }, { flex: `0 0 ${from}px`, offset: .42, easing: "cubic-bezier(.5,0,.2,1)" }, { flex: `0 0 ${to}px` }], { duration: 1150 }); // 커튼이 걷히는 것을 큰 문으로 보인 뒤, 문이 제자리로 줄며 글이 올라온다
+  slip.style.pointerEvents = "none"; setTimeout(() => { slip.style.pointerEvents = ""; }, 450); // 한 번 더 두드린 손가락이 새로 나온 단추를 누르지 않게
+  goTop(); focus();
+}
+$("stage").addEventListener("click", (e) => { if (e.target.closest("#rap")) rap(); else if (e.target.closest("#peep")) rap(true); });
+document.addEventListener("keydown", (e) => {
+  if (!door || (e.key !== "Enter" && e.key !== " ")) return;
+  if (e.repeat) return e.preventDefault(); // 누르고 있는 것은 두드림이 아니다
+  if (e.target === document.body || e.target.closest?.(".knk1")) { e.preventDefault(); rap(); }
+});
 $("stage").addEventListener("pointermove", (e) => { const b = $("stage").querySelector(".eg .board") ?? $("stage").querySelector(".board"), r = b.getBoundingClientRect(), c = (x) => Math.max(-1, Math.min(1, x)).toFixed(2); b.style.setProperty("--px", c((e.clientX - r.left) / r.width * 2 - 1)); b.style.setProperty("--py", c((e.clientY - r.top) / r.height * 2 - 1)); });
 // 고를 곳과 복사 단추가 한 화면에 들어오게, 넘치는 만큼만 팻말을 줄인다(휴대폰 너비에서만)
 function fit() {
   const b = $("stage").querySelector(".board"), copy = $("slip").querySelector("[data-a=copy]"); b.style.flex = "";
-  if (!copy || !$("slip").querySelector(".opts") || innerWidth > 759) return;
+  if (!copy || !$("slip").querySelector(".opts") || !oneCol.matches) return;
   const h = b.getBoundingClientRect().height, over = copy.getBoundingClientRect().bottom - $("stage").getBoundingClientRect().top + 14 - innerHeight;
   if (over > 0) b.style.flex = `0 0 ${Math.max(92, Math.floor(h - over))}px`;
 }
 addEventListener("resize", fit);
 function paint(still) {
+  if (door && !memo?.got) lift(); // 받은 답장이 아닌 화면으로 바뀌었다
   stage(tone(memo), memo ? memo.now.id : "");
   $("when").textContent = planWord(state, today());
-  $("slip").innerHTML = memo ? slip(memo, state, region, boot.meta, { choice, today: today(), isHung: isHung(), keeps }) : pick(state, boot.regions, choice, { query, hits, all, mine: done(), base: boot.base, back: back(), verdict: boot.meta.verdict });
+  $("slip").innerHTML = memo ? slip(memo, state, region, boot.meta, { choice, today: today(), isHung: isHung(), keeps, now: new Date() }) : pick(state, boot.regions, choice, { query, hits, all, mine: done(), base: boot.base, back: back(), week: boot.meta.week, verdict: boot.meta.verdict });
   if (!still) fit();
   last = TIMES.indexOf(state.time);
   // 무대 아래 글과 제목도 지금 화면의 가게나 동네 것으로 맞춘다
@@ -143,21 +202,25 @@ const capOf = (w) => (w.k === "open" && w.close ? `AI 말로는 ${w.close}까지
 // 짧은 답장 주소(a/1900-o/#…)로 들어온 친구. 번호를 가게로 바꾼 뒤 나머지는 다른 화면과 같은 길로 간다.
 async function openShare() {
   // # 뒤가 아예 없으면 잘린 것이 아니라 팻말만 연 것이다. 빌드 때 지어 둔 팻말과 다음 단추를 그대로 둔다.
-  if (location.hash.length < 2) { state.time = boot.share.time; memo = null; state.shop = null; $("more").innerHTML = ""; say1(...signFirst); return sync(); }
+  if (location.hash.length < 2) { state.time = boot.share.time; memo = null; state.shop = null; $("more").innerHTML = ""; shut(); say1(...signFirst); ready(); return sync(); }
   const x = unshare(location.hash.slice(1), boot.share.k);
+  if (x && (x.demo || x.date >= today())) { state.time = boot.share.time; shut(); } else lift(); // 지난 약속과 잘린 주소는 두드릴 것이 없다
   if (x?.demo) { known = null; x.slug = boot.region.slug; }
   else if (x?.no !== undefined) {
     let ids;
-    try { ids = await getIds(); } catch (e) { return say1("s-no", noNet("답장을 못", e)); }
+    try { ids = await getIds(); } catch (e) { lift(); return say1("s-no", noNet("답장을 못", e)); }
     const row = ids.shops.find((s) => s[0] === x.no);
     known = row ? { id: row[1], name: row[2], no: x.no } : null; x.slug = row?.[3];
   } else if (x) { known = null; x.slug = boot.regions.find((r) => r.no === x.region)?.slug; }
-  if (!x || (!x.name && !known && !x.demo) || !boot.regions.some((r) => r.slug === x.slug)) { state.shop = null; memo = null; return say1("s-no", notice(["답장 주소가", "잘렸어요."], '<p role="alert">가게와 날짜를 읽지 못했어요. 받은 글의 주소를 처음부터 끝까지 다시 눌러 주세요. 가게 이름은 받은 글에 적혀 있어요.</p><button type="button" class="b go" data-a="pick">다른 가게 보기</button>')); }
+  if (!x || (!x.name && !known && !x.demo) || !boot.regions.some((r) => r.slug === x.slug)) { state.shop = null; memo = null; lift(); return say1("s-no", notice(["답장 주소가", "잘렸어요."], '<p role="alert">가게와 날짜를 읽지 못했어요. 받은 글의 주소를 처음부터 끝까지 다시 눌러 주세요. 가게 이름은 받은 글에 적혀 있어요.</p><button type="button" class="b go" data-a="pick">다른 가게 보기</button>')); }
   Object.assign(state, { region: x.slug, kind: "cafe", date: x.date, time: boot.share.time, n: x.n, shop: x.demo ? demo.alts.find((a) => a.code === x.code)?.id ?? DEMO : x.name ? TYPED + x.name : known.id });
   gotAlt = x.alt ?? null;
   if (Number.isInteger(gotAlt)) try { gotAlt = (await getIds()).shops.find((s) => s[0] === gotAlt) ?? null; } catch { gotAlt = null; }
   shared = location.href; got = x.got; past = !x.demo && x.date < today(); sync(); // 예시 답장은 언제 열어도 같은 화면이다
-  return load();
+  await load();
+  // 같은 약속으로 받은 다른 답이 이 기기에 있으면 바뀌었는지 적는다
+  const prev = memo?.got && !past && sameDate(doors, boot.base, x, boot.share.time); if (prev) { memo.prev = prev; paint(); }
+  ready();
 }
 const say1 = (cls, html) => { stage(cls); $("slip").innerHTML = html; };
 const noNet = (first, e) => notice([first, "가져왔어요."], `<p role="alert">${e.name === "AbortError" ? "8초를 기다렸는데 답이 없어요. 연결이 느린 것 같아요." : "인터넷 연결을 보고 다시 눌러 주세요."}</p><button type="button" class="b go" data-a="retry">다시 가져오기</button><div class="r"><button type="button" class="b t" data-a="pick">다른 가게</button></div>`);
@@ -167,7 +230,7 @@ async function load(from = null, was = false) {
   if (!cache[want] && !(boot.share && got)) say1("s-wait", notice(["가게를", "불러와요."]));
   try { region = await getRegion(want); } catch (e) {
     if (me !== turn) return;
-    memo = null; say1("s-no", noNet("가게를 못", e)); goTop();
+    memo = null; lift(); say1("s-no", noNet("가게를 못", e)); goTop();
     return;
   }
   if (me !== turn) return;
@@ -183,6 +246,8 @@ async function load(from = null, was = false) {
   gotAlt = null;
   // 직접 친 이름에 동네가 적혀 있으면 어느 동네인지 다시 묻지 않는다
   if (memo && shop.id.startsWith(TYPED) && !memo.got && !from) { const spot = placeOf(shop.name, true); if (spot?.slug === state.region) Object.assign(memo, { here: true, zone: spot.zone }); }
+  // 걸어 둔 약속을 그날 다시 열었다. 예전에 본 답이 묵었으면 그 말을 앞에 적고, 새로 답하면 견줘 준다.
+  if (memo && !memo.got && !from) { const x = find(keyOf(here1())), p = x && seenAt(x); if (p && isOld(p, x, new Date())) memo.prev = { k: "o", ...p, told: !x.checked }; }
   if (memo?.got) memo.past = past; else if (state.date < today()) { past = false; state.date = today(); sync(); return load(); }
   hold(); paint();
   if (off) $("found").insertAdjacentHTML("afterbegin", offWord(off));
@@ -285,14 +350,16 @@ $("slip").addEventListener("click", async (e) => {
   if (a === "pick") { leave(); memo = null; got = null; state.shop = null; if (!cache[state.region]) state.region = boot.region.slug; await load(); visit(); goTop(); return focus(); }
   if (a === "resume") { leave(); const v = saved; Object.assign(state, v.state); query = ""; hits = null; sync(); await load(v); visit(); goTop(); return focus(); }
   if (a === "forget") { forget(); paint(); return focus(); }
-  if (a === "peer") { leave(); shared = answerLink() || null; const alt = more().alt; memo = unseal(seal(memo, today()), memo.now, state.time, state.date); if (alt) memo.alt = { shop: alt.shop }; paint(); visit(); goTop(); return focus(); }
+  if (a === "peer") { leave(); shared = answerLink() || null; const alt = more().alt; memo = unseal(seal(memo, today()), memo.now, state.time, state.date); if (alt) memo.alt = { shop: alt.shop }; paint(); visit(); shut(); if (door) { stage(tone(memo), memo.now.id); ready(); } goTop(); return ($("stage").querySelector(".knk1 h1") ?? $("slip").querySelector("h1")).focus({ preventScroll: true }); }
   if (a === "again") { leave(); past = false; state.date = today(); sync(); return load().then(() => { visit(); goTop(); focus(); }); }
+  // 묵은 답을 다시 본다. 지도는 링크가 열고, 화면은 같은 가게의 "지도에 뭐래요?"로 넘어간다.
+  if (a === "recheck") { leave(); const prev = seenOf(memo); past = false; await load(); return recheck(prev); }
   if (a === "by") { memo = answer(memo, "by", { value: b.dataset.x }); if (memo.open) keep(); hold(); paint(); leave(); $("slip").querySelector(".fix")?.setAttribute("open", ""); return $("slip").querySelector(`.chip[data-x=${b.dataset.x}]`)?.focus({ preventScroll: true }); }
   if (["alt", "more"].includes(a)) { const x = b.dataset.x, top = scrollY; memo = answer(memo, a, { value: x }); hold(); paint(true); if (a === "alt") fit(); if (a === "more") $("slip").querySelector(".fix")?.setAttribute("open", ""); scrollTo(0, top); const low = Math.min($("slip").querySelector("[data-a=copy]").getBoundingClientRect().bottom + 14 - innerHeight, $("slip").querySelector("h1").getBoundingClientRect().top - 8); /* 제목이 잘리지 않는 데까지만 민다 */ if (a === "alt" && low > 0) scrollTo({ top: top + low, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); leave(); return (a === "alt" ? [...$("slip").querySelectorAll(".opt")].find((e) => e.dataset.x === x) : $("slip").querySelector(".opt"))?.focus({ preventScroll: true }); }
   // 직접 친 가게는 어느 동네인지 먼저 듣는다. 아는 동네면 그때부터 그 동네 가게로 바꾸기를 권할 수 있다.
   const asksTown = b.dataset.by === "town" || a === "town-find", town = asksTown ? $("town").value.trim() : "";
   if (asksTown && !town) { e.preventDefault(); $("need").textContent = "동네나 역 이름을 먼저 적어 주세요."; return $("town").focus(); }
-  if (a === "hang") { setMine(hang(mine, { ...here1(), ...(memo.open && !memo.got ? { checked: { on: today(), at: memo.at, by: memo.by, last: memo.last } } : {}) })); paint(); return leave(); }
+  if (a === "hang") { setMine(hang(mine, { ...here1(), ...(memo.open && !memo.got ? { checked: { on: today(), at: memo.at, by: memo.by, last: memo.last } } : memo.got && (memo.open || memo.stuck) ? { told: { ...seenOf(memo), by: memo.by } } : {}) })); paint(); return leave(); }
   if (a === "copy") {
     const text = message(memo, { day: dayWord(state.date), time: timeWord(state.time), n: state.n, alt: more().alt, ref: more().ref, url: answerLink() });
     try { await navigator.clipboard.writeText(text); $("ok").textContent = "복사했어요. 단톡방에 붙여 넣으세요."; if ($("peer")) $("peer").hidden = false; }
@@ -329,8 +396,12 @@ $("slip").addEventListener("change", ({ target: t }) => {
   keep(); hold(); paint(); leave(); if ($("slip").querySelector(".more")) $("slip").querySelector(".more").open = true;
   $("slip").querySelector(`[data-s=${s}]`)?.focus({ preventScroll: true });
 });
+function recheck(prev) {
+  if (memo) { memo = { ...answer(memo, "ask", { by: "map" }), prev: prev ?? memo.prev }; hold(); paint(); }
+  visit(); goTop(); focus();
+}
 $("mine").addEventListener("click", (e) => {
-  const d = e.target.closest("button")?.dataset ?? {}, x = find(d.open ?? d.again ?? d.cal ?? d.drop);
+  const d = e.target.closest("button,[data-check]")?.dataset ?? {}, x = find(d.check ?? d.open ?? d.again ?? d.cal ?? d.drop);
   if (!x) return;
   if (d.drop) return setMine(mine.filter((y) => y !== x)), memo && paint();
   if (d.cal) {
@@ -339,6 +410,7 @@ $("mine").addEventListener("click", (e) => {
     return void setTimeout(() => URL.revokeObjectURL(url), 5000);
   }
   leave(); Object.assign(state, { region: x.region, kind: x.kind, shop: x.id, time: x.time, n: x.n || 0, date: d.again ? today() : x.date });
+  if (d.check) { sync(); return void load().then(() => { recheck(); $("stage").scrollIntoView(); }); }
   sync(); load().then(() => { visit(); $("stage").scrollIntoView(); focus(); });
 });
 function sync() { for (const k of ["date", "time"]) $(k).value = String(state[k]); $("date").min = today(); }

@@ -33,7 +33,7 @@ test("이름에 동네가 있으면 다시 묻지 않고, 여러 뜻이면 고�
   }
 });
 test("고른 곳과 받은 답장에 원본 링크가 붙고, 지어낸 가게에는 없다", () => {
-  const r = regionOf("seoul-mapo"), pool = choices(r.shops, o).ok, m = answer(answer(start(pool[9]), "ask", { by: "map" }), "shut", { at: "14:10" }); assert.ok(!view(m).includes('class="orig"'), "고르기 전");
+  const r = regionOf("seoul-mapo"), pool = choices(r.shops, o).ok, m = answer(answer(start(pool[9]), "ask", { by: "map" }), "shut", { at: "14:10" }); const before = view(m); assert.ok(before.includes(sourceUrl(pool[9], r.slug)), "고르기 전에도 그 가게의 원본"); for (const [, x] of before.matchAll(/data-a="alt" data-x="([^"]+)"/g)) assert.ok(before.includes(sourceUrl(pool.find((s) => s.id === x), r.slug)), "후보마다 원본");
   const id = /data-a="alt" data-x="([^"]+)"/.exec(view(m))[1], alt = pool.find((s) => s.id === id), h = view(answer(m, "alt", { value: id })); assert.ok(h.includes(`href="${sourceUrl(alt, r.slug)}"`)); assert.match(h, /나온 GenRank\.com 원본 · 12\/20 측정/); assert.ok(h.indexOf('class="orig"') > h.indexOf('data-a="copy"'), "복사 단추 아래");
   const got = view({ ...m, got: "12/29", alt: { shop: alt } }); assert.ok(got.includes(sourceUrl(alt, r.slug)) && got.includes(sourceUrl(pool[9], r.slug)));
   const d = answer(answer(start(demoShop(read("demo.json"))), "ask", { by: "map" }), "open", { at: "14:10" }); assert.ok(!view({ ...d, got: "12/29" }).includes('class="orig"')); assert.ok(!view(typed("우리동네커피집", "shut", { got: "12/29" })).includes('class="orig"'));

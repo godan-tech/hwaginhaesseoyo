@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } fr
 import { fileURLToPath } from "node:url";
 import { checkIds } from "./ids.mjs";
 import { sentence } from "./verdict.mjs";
-import { ANSWERS, about, area, areas, front, demoShop, TIMES, big, choices, pick, sharePath, timeWord, yesWord, here, hydrate, esc, short, questionUrl, sourceUrl, hoursText, silence, isTold, totals, why, grid, steps, foot, permits, sign, GR } from "../app/view.mjs";
+import { ANSWERS, doorFoot, doorHead, doorScript, signHeard, about, area, areas, front, demoShop, TIMES, big, choices, pick, sharePath, timeWord, yesWord, here, hydrate, esc, short, questionUrl, sourceUrl, hoursText, silence, isTold, totals, why, grid, steps, foot, permits, sign, GR } from "../app/view.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url)), at = (p) => root + p;
 const url = process.env.SITE_URL ?? "", base = url ? new URL(url).pathname : "/";
@@ -25,7 +25,7 @@ if (matched?.week === d.meta.week) d.meta.verdict = { same: matched.same, diff: 
 const diffs = d.meta.verdict && existsSync(at("data/differed.json")) ? JSON.parse(readFileSync(at("data/differed.json"), "utf8")) : null;
 if (diffs) {
   if (diffs.week !== d.meta.week || diffs.shops.length !== matched.diff) throw new Error("data/differed.json이 확인표 결과와 달라요");
-  diffs.shops = diffs.shops.map((x) => { const s = d.all.flatMap((r) => r.shops).find((y) => y.id === x.id); if (!s) throw new Error(`자료에 없는 가게예요: ${x.id}`); return { ...x, name: s.name, url: `${base}s/${encodeURIComponent(s.id)}/` }; });
+  diffs.shops = diffs.shops.map((x) => { const s = d.all.flatMap((r) => r.shops).find((y) => y.id === x.id); if (!s) throw new Error(`자료에 없는 가게예요: ${x.id}`); return { ...x, name: s.name, src: sourceUrl(s, d.all.find((r) => r.shops.includes(s)).slug), url: `${base}s/${encodeURIComponent(s.id)}/` }; });
 }
 const fillIn = { src: `출처: <a href="${GR}">GenRank.com</a> ${short(d.meta.week)} 측정`, why: why(d.signal, total, "", `<a href="${base}#data">동네별 자료와 답장이 만들어지는 순서 보기</a>`, heard, d.meta.verdict && sentence(matched), diffs), sign: sign(), steps: steps(permit), grid: grid(d.signal, total), foot: foot(d.meta, permit) };
 const body = frame.replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in fillIn)) throw new Error(`틀에 모르는 칸 ${k}`); return fillIn[k]; });
@@ -51,7 +51,7 @@ const paths = [];
 function page(path, region, { title, desc, shop, more = "", ld, hidden = false, og = fits(region) ? `${region.slug}.png` : "og.png", alt = `${region.name} 카페에서 시간이 적힌 곳` }) {
   const r = hydrate(region), o = { ...when, region: region.slug }, choice = choices(r.shops, o);
   const real = shop && !shop.demo;
-  let s = between(body, 'id="slip">', '</div><p class="src">', real ? front(shop, region, d.meta) : pick(o, d.regions, choice, { query: "", hits: null, all: true, mine: new Map(), base, verdict: d.meta.verdict }));
+  let s = between(body, 'id="slip">', '</div><p class="src">', real ? front(shop, region, d.meta) : pick(o, d.regions, choice, { query: "", hits: null, all: true, mine: new Map(), base, verdict: d.meta.verdict, week: d.meta.week }));
   if (real) s = s.replace("stage s-pick", "stage s-wait");
   s = between(s, 'id="more">', "</div>", more);
   // 근거 설명과 자료 표는 첫 화면에만 둔다. 동네·가게 쪽은 제 이야기만 하고 첫 화면으로 잇는다.
@@ -65,7 +65,7 @@ function shell(path, s, boot, { title, desc, og, alt, head = "", file = `${path}
   const card = `<meta property="og:image" content="${esc(url || base)}og/${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(alt)}"><meta name="twitter:card" content="summary_large_image">`;
   put(file, `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232430e6'/%3E%3Cpath d='M7 13L16 4L25 13' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Crect x='3' y='11' width='26' height='17' rx='5' fill='%23dcff2e'/%3E%3Cpath d='M10 19.5l4.4 4.2L22.5 15.5' fill='none' stroke='%2312166e' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">${link}${card}${head}
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232430e6'/%3E%3Cpath d='M7 13L16 4L25 13' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Crect x='3' y='11' width='26' height='17' rx='5' fill='%23dcff2e'/%3E%3Cpath d='M10 19.5l4.4 4.2L22.5 15.5' fill='none' stroke='%2312166e' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">${link}${card}${head}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css"><link rel="stylesheet" href="${base}style.css"></head><body>${s}
 ${boot ? `<script type="application/json" id="boot">${json(boot)}</script><script type="module" src="${base}main.mjs"></script>` : ""}</body></html>
 `);
@@ -77,6 +77,8 @@ function answerPage(time, k) {
   const word = ANSWERS[k], cls = { o: "s-yes", x: "s-no s-x", n: "s-no" }[k], yes = yesWord(time), first = home;
   let s = between(body, 'id="slip">', '</div><p class="src">', `${big([`${timeWord(time)},`, `${word}.`])}<div class="do"><p class="hint">단톡방에 붙는 답장 팻말이에요. 가게 이름과 날짜는 함께 온 글에 있어요.</p><a class="b go" href="${base}#t=${time}">나도 카페 확인하기</a></div>`).replace(/(<span id="when">)[^<]*/, `$1${timeWord(time)}`);
   s = cut(cut(s, "why"), "data").replace("stage s-pick", `stage ${cls}`).replace('<span id="yes">영업 중</span>', `<span id="yes" style="font-size:${yes.size}">${yes.text}</span>`).replace('id="z">다음에', 'id="z">안 열어요');
+  // 보이는 글은 그대로 두고, 커튼을 치는 스크립트만 무대 바로 뒤에 붙인다. 자바스크립트가 꺼져 있으면 처음부터 답이 보인다.
+  s = s.replace('<section class="sec pale more">', () => `<script>${doorScript(json(doorHead([`${timeWord(time)},`, "열까요?"], signHeard(time, k))), json(doorFoot()))}</script>$&`.replace("$&", () => '<section class="sec pale more">'));
   const png = `a/${time.replace(":", "")}-${k}.png`;
   if (!existsSync(at(`app/og/${png}`))) throw new Error(`답장 그림이 없어요: ${png}. node scripts/og.mjs answers 로 그려 주세요`);
   shell(sharePath(time, k), s, { preview: false, base, meta: d.meta, signal: d.signal, regions: d.regions, region: first, demo, share: { time, k } }, { title: `${timeWord(time)}, ${word}`, desc: k === "n" ? "찾아봤지만 아직 확인이 안 됐어요. 눌러서 무엇을 모르는지 보세요." : "언제 무엇으로 확인했는지, 아직 모르는 것은 무엇인지 눌러서 보세요.", og: png, alt: `가게 문에 걸린 팻말: ${timeWord(time)}, ${word}`, head: '<meta name="robots" content="noindex">' });
