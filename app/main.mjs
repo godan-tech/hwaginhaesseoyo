@@ -1,4 +1,4 @@
-import { hoursText, about, altPool, area, DEMO, DEMO2, demoSpares, extra, KINDS, demoShop, labelOf, meetWord, SIZES, TIMES, TYPED, answer, ask, at, big, board, choices, count, dayWord, found, hang, here, hourWord, hung, hydrate, ics, keyOf, message, mineOwn, notice, offWord, own, pack, parseDate, pick, planWord, placeOf, says, seal, search, share, slip, start, tag, timeWord, tone, unpack, unseal, unshare, way, whereWord, yesWord, ymd } from "./view.mjs";
+import { hoursText, about, altPool, area, DEMO, DEMO2, demoSpares, extra, KINDS, demoShop, labelOf, meetWord, SIZES, TIMES, TYPED, answer, ask, at, big, board, choices, count, dayWord, found, hang, here, hourWord, hung, hydrate, ics, keyOf, message, mineOwn, notice, offWord, own, pack, parseDate, partOf, pick, planWord, placeOf, says, seal, search, share, slip, start, tag, timeSize, timeWord, tone, unpack, unseal, unshare, way, whereWord, yesWord, ymd } from "./view.mjs";
 
 const $ = (id) => document.getElementById(id);
 const boot = JSON.parse($("boot").textContent);
@@ -116,7 +116,7 @@ function stage(cls, id = "") {
   if (was?.k !== k) { void el.offsetWidth; el.classList.add(fresh ? "new" : "go"); }
   was = { k, id };
 }
-$("stage").addEventListener("pointermove", (e) => { const b = $("stage").querySelector(".board"), r = b.getBoundingClientRect(), c = (x) => Math.max(-1, Math.min(1, x)).toFixed(2); b.style.setProperty("--px", c((e.clientX - r.left) / r.width * 2 - 1)); b.style.setProperty("--py", c((e.clientY - r.top) / r.height * 2 - 1)); });
+$("stage").addEventListener("pointermove", (e) => { const b = $("stage").querySelector(".eg .board") ?? $("stage").querySelector(".board"), r = b.getBoundingClientRect(), c = (x) => Math.max(-1, Math.min(1, x)).toFixed(2); b.style.setProperty("--px", c((e.clientX - r.left) / r.width * 2 - 1)); b.style.setProperty("--py", c((e.clientY - r.top) / r.height * 2 - 1)); });
 // 고를 곳과 복사 단추가 한 화면에 들어오게, 넘치는 만큼만 팻말을 줄인다(휴대폰 너비에서만)
 function fit() {
   const b = $("stage").querySelector(".board"), copy = $("slip").querySelector("[data-a=copy]"); b.style.flex = "";
@@ -130,6 +130,7 @@ function paint(still) {
   $("when").textContent = planWord(state, today());
   $("slip").innerHTML = memo ? slip(memo, state, region, boot.meta, { choice, today: today(), isHung: isHung(), keeps }) : pick(state, boot.regions, choice, { query, hits, all, mine: done(), base: boot.base, back: back(), verdict: boot.meta.verdict });
   if (!still) fit();
+  last = TIMES.indexOf(state.time);
   // 무대 아래 글과 제목도 지금 화면의 가게나 동네 것으로 맞춘다
   const home = homeDoc && state.region === boot.region.slug;
   $("more").innerHTML = memo ? (memo.now.own ? "" : about(memo.now, region, boot.meta, boot.signal, boot.base)) : home ? homeMore : area(region, boot.meta, boot.signal, boot.base, boot.regions);
@@ -199,10 +200,23 @@ async function getNames() {
   return (names = await asking);
 }
 const showFound = () => { $("found").innerHTML = found(state, boot.regions, choice, { query, hits, all, mine: done() }); };
+// 막대를 밀면 문에 걸린 팻말도 그 힘만큼 흔들리다 멎는다. 움직임 줄이기를 켰으면 가만히 있다.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let sway = 0, speed = 0, swaying = 0, last = 0;
+function push(i) {
+  if (!calm.matches) speed = Math.max(-3, Math.min(3, speed + (i - last) * .9));
+  last = i; if (speed && !swaying) swaying = requestAnimationFrame(swing);
+}
+function swing() {
+  speed = (speed - sway * .035) * .95; sway += speed;
+  const rest = Math.abs(sway) < .05 && Math.abs(speed) < .05; if (rest) sway = speed = 0;
+  $("slip").querySelector(".eg .board")?.style.setProperty("--sw", `${sway.toFixed(2)}deg`);
+  swaying = rest ? 0 : requestAnimationFrame(swing);
+}
 // 시간을 밀면 벽은 그대로 두고, 뜻이 바뀐 팻말만 그 자리에서 뒤집는다. 처음 한 번은 스스로 밀어 보여 준다.
 function retime(time) {
   const o = { ...state, time }, ok = done(), big = $("slip").querySelector(".big span:last-child"); if (!$("sum")) return;
-  big.textContent = meetWord(time); $("eg").textContent = timeWord(time); $("sum").innerHTML = count(choice.ok, o, whereWord(o, boot.regions)); $("hour").textContent = timeWord(time); $("t").setAttribute("aria-valuetext", timeWord(time));
+  big.textContent = meetWord(time); $("eg").textContent = timeWord(time); $("eg").style.fontSize = timeSize(timeWord(time)); $("t").closest(".slide").dataset.p = partOf(time); push(TIMES.indexOf(time)); $("sum").innerHTML = count(choice.ok, o, whereWord(o, boot.regions)); $("hour").textContent = timeWord(time); $("t").setAttribute("aria-valuetext", timeWord(time));
   $("when").textContent = planWord(o, today());
   const at = new Map((hits?.length ? hits : choice.ok).map((s) => [s.id, s]));
   let n = 0;
@@ -211,7 +225,7 @@ function retime(time) {
     const t = tag(s, o, ok.get(`${el.dataset.r}/${s.id}/${o.date}`), el.dataset.side), k = el.classList[1];
     if (el.innerHTML === t.html && el.className === t.cls) continue;
     el.innerHTML = t.html; el.className = t.cls; el.setAttribute("aria-label", t.label);
-    if (el.classList[1] !== k) { void el.offsetWidth; el.style.setProperty("--d", `${Math.min(n++, 8) * 35}ms`); el.classList.add("turn"); }
+    if (el.classList[1] !== k) { void el.offsetWidth; el.style.setProperty("--d", `${Math.min(n++, 8) * 25}ms`); el.classList.add("turn"); }
   }
 }
 // 시간이 저절로 움직이는 동안 누르면 그 자리에서 멈춘다. 팻말을 눌렀으면 그때 보이던 시각을 약속 시각으로 삼고, 다른 곳을 눌렀으면 원래 시각으로 돌아간다.

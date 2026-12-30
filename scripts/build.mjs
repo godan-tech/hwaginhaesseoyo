@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } fr
 import { fileURLToPath } from "node:url";
 import { checkIds } from "./ids.mjs";
 import { sentence } from "./verdict.mjs";
-import { ANSWERS, about, area, areas, front, demoShop, TIMES, big, choices, pick, sharePath, timeWord, yesWord, here, hydrate, esc, short, questionUrl, sourceUrl, hoursText, silence, isTold, totals, why, grid, steps, foot, permits, GR } from "../app/view.mjs";
+import { ANSWERS, about, area, areas, front, demoShop, TIMES, big, choices, pick, sharePath, timeWord, yesWord, here, hydrate, esc, short, questionUrl, sourceUrl, hoursText, silence, isTold, totals, why, grid, steps, foot, permits, sign, GR } from "../app/view.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url)), at = (p) => root + p;
 const url = process.env.SITE_URL ?? "", base = url ? new URL(url).pathname : "/";
@@ -20,8 +20,8 @@ for (const r of d.regions) { r.no = ids.regions.find((x) => x[1] === r.slug)?.[0
 for (const s of d.all.flatMap((r) => r.shops)) { if (!no.has(s.id)) throw new Error(`번호가 없는 가게예요: ${s.id}. data/ids.json을 보세요`); s.no = no.get(s.id); }
 // 사람이 확인표로 맞춰 본 결과. 있고, 지금 자료의 것일 때만 첫 화면에 적는다. 없으면 자리도 안 보인다.
 const matched = existsSync(at("data/verdict.json")) ? JSON.parse(readFileSync(at("data/verdict.json"), "utf8")) : null;
-if (matched?.week === d.meta.week) d.meta.verdict = sentence(matched); else if (matched) console.warn(`확인표 결과가 ${matched.week} 자료의 것이라 화면에 안 넣었어요.`);
-const fillIn = { src: `출처: <a href="${GR}">GenRank.com</a> ${short(d.meta.week)} 측정`, why: why(d.signal, total, "", `<a href="${base}#data">동네별 자료와 답장이 만들어지는 순서 보기</a>`, heard), steps: steps(permit), grid: grid(d.signal, total), foot: foot(d.meta, permit) };
+if (matched?.week === d.meta.week) d.meta.verdict = { same: matched.same, diff: matched.diff }; else if (matched) console.warn(`확인표 결과가 ${matched.week} 자료의 것이라 화면에 안 넣었어요.`);
+const fillIn = { src: `출처: <a href="${GR}">GenRank.com</a> ${short(d.meta.week)} 측정`, why: why(d.signal, total, "", `<a href="${base}#data">동네별 자료와 답장이 만들어지는 순서 보기</a>`, heard, d.meta.verdict && sentence(matched)), sign: sign(), steps: steps(permit), grid: grid(d.signal, total), foot: foot(d.meta, permit) };
 const body = frame.replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in fillIn)) throw new Error(`틀에 모르는 칸 ${k}`); return fillIn[k]; });
 // 공유 그림은 scripts/og.mjs가 그린다. 그림에 적힌 숫자가 지금 자료와 다르면 동네 숫자 대신 측정 주가 적힌 첫 그림을 단다.
 // 처음 여는 동네. 막대를 밀 때 팻말이 많이 바뀌는 제주로 둔다. 자료에 없으면 첫 동네를 쓴다.
@@ -59,7 +59,7 @@ function shell(path, s, boot, { title, desc, og, alt, head = "", file = `${path}
   const card = `<meta property="og:image" content="${esc(url || base)}og/${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(alt)}"><meta name="twitter:card" content="summary_large_image">`;
   put(file, `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232430e6'/%3E%3Cpath d='M8 17l6 6L25 10' fill='none' stroke='%23dcff2e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">${link}${card}${head}
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232430e6'/%3E%3Cpath d='M7 13L16 4L25 13' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Crect x='3' y='11' width='26' height='17' rx='5' fill='%23dcff2e'/%3E%3Cpath d='M10 19.5l4.4 4.2L22.5 15.5' fill='none' stroke='%2312166e' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">${link}${card}${head}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css"><link rel="stylesheet" href="${base}style.css"></head><body>${s}
 ${boot ? `<script type="application/json" id="boot">${json(boot)}</script><script type="module" src="${base}main.mjs"></script>` : ""}</body></html>
 `);

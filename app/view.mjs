@@ -526,8 +526,8 @@ function tag(s, o, done, side) {
     html: `<b>${esc(name)}</b><small>${ok ? "✓ 확인했어요" : no ? "✓ 안 열어요" : w.t.split(", ").map((x, i, a) => `<span>${esc(x)}${i < a.length - 1 ? "," : ""}</span>`).join(" ")}</small>${side ? `<em>${esc(side)}</em>` : ""}` };
 }
 const tagSign = (s, o, { side, mine } = {}) => { const t = tag(s, o, mine?.get(`${s.region}/${s.id}/${o.date}`), side); return `<li><button type="button" class="${t.cls}" aria-label="${esc(t.label)}" data-pick="${esc(s.id)}" data-r="${esc(s.region ?? "")}"${side ? ` data-side="${esc(side)}"` : ""}>${t.html}</button></li>`; };
-// 막대 바로 아래 한 줄. 시간을 밀 때마다 다시 센다.
-const count = (list, o, where) => `${esc(where)} ${list.length}곳 중 ${esc(timeWord(o.time))}에 연다고 적힌 곳은 <b>${list.filter((s) => says(s, o.date, o.time).k === "open").length}곳</b>`;
+// 팻말 벽 바로 위 한 줄. 시간을 밀 때마다 다시 센다.
+const count = (list, o, where) => `${esc(where)} ${list.length}곳 중 AI가 ${esc(timeWord(o.time))}에 연다고 적은 곳 <b>${list.filter((s) => says(s, o.date, o.time).k === "open").length}곳</b>`;
 const mineOwn = (q) => `<button type="button" class="b second" data-own="${esc(q.trim().slice(0, 40))}">“${esc(q.trim().slice(0, 40))}” 그대로 확인하기</button>`;
 // 고른 가게를 벽에 걸지 못하는 까닭. 쉬는 날과 영업 신고를 못 정한 것은 다른 말이다.
 const offWord = ({ shop, code, why }) => (code === "rest" ? `<p class="hint" role="alert"><b>${esc(shop.name)}: ${esc(why)}</b><br>날짜를 바꾸거나 다른 가게를 골라 주세요.</p>` : `<p class="hint" role="alert"><b>${esc(shop.name)}: 벽에서 뺀 가게예요.</b><br>${esc(why)}. 그래도 갈 거면 지도에서 바로 확인하세요.</p>${mineOwn(shop.name)}`);
@@ -544,20 +544,38 @@ function found(o, regions, choice, { query = "", hits, all = false, mine } = {})
 // 첫 화면은 대화 한 토막이다: 단톡방 질문(h1) → 무엇을 하면 되는지 한 줄 → 답장 팻말 → 시간 막대.
 const meetWord = (time) => `거기 ${hourWord(time)}에 해?`;
 const ask = (o) => `<h1 class="big bub" tabindex="-1"><span>AI가 추천한 카페인데,</span> <span>${meetWord(o.time)}</span></h1>`;
-// 답장 그림(scripts/og.mjs의 reply)과 같은 모양을 화면에 그린다. 고른 시각이 팻말에도 적힌다. 진짜 확인이 아니라서 '예시'를 붙인다.
-const sample = (time, base) => `<a class="eg" href="${esc(base)}demo/" data-demo aria-label="예시 가게로 답장 만들어 보기"><svg viewBox="84 28 1032 602" aria-hidden="true"><rect x="101" y="45" width="998" height="640" rx="79" fill="#ffc34d" stroke="#1a22c4" stroke-width="22"/><g class="sg"><path d="M330 200L600 74L870 200" fill="none" stroke="#8a4b00" stroke-width="14"/><circle cx="600" cy="74" r="20" fill="#fff"/><rect x="190" y="208" width="820" height="340" rx="76" fill="#93b900"/><rect x="190" y="186" width="820" height="340" rx="76" fill="#dcff2e"/><g fill="#1c2600" text-anchor="middle"><text id="eg" x="600" y="308" font-size="96" font-weight="800">${esc(timeWord(time))}</text><text x="600" y="462" font-size="148" font-weight="900">${ANSWERS.o}</text></g></g></svg><b>예시로 해 보기</b></a>`;
+// 가게 화면에 걸린 것과 같은 문과 팻말이다. 고른 시각이 팻말에도 적힌다. 진짜 확인이 아니라서 '예시'를 붙인다.
+const sample = (time, base) => `<a class="eg s-yes" href="${esc(base)}demo/" data-demo aria-label="예시 가게로 답장 만들어 보기"><span class="board" aria-hidden="true">${front3("", `<span class="two2"><span id="eg" style="font-size:${timeSize(timeWord(time))}">${esc(timeWord(time))}</span><strong>${ANSWERS.o}</strong></span>`)}</span><b class="mat">예시로 해 보기${icon("go")}</b></a>`;
+// 사람이 지도와 맞춰 본 결과를 줄 하나에 건 작은 팻말로 보여 준다. 달랐던 곳은 한쪽 줄이 풀려 비스듬하고 속이 비었다. 연두색은 "연다, 사람이 확인"이라는 뜻이라 여기에는 쓰지 않는다. 가게마다의 결과는 저장하지 않아서 차례에는 뜻이 없고, 달랐던 수만큼 뒤에 모았다.
+const proof = (v) => { if (!v) return ""; const n = v.same + v.diff; return `<div class="verdict"><svg viewBox="0 0 ${n * 20} 36" aria-hidden="true"><path class="wire" d="M0 2H${n * 20}"/>${Array.from({ length: n }, (_, i) => i < v.same ? `<g transform="translate(${i * 20 + 10} 2)"><path d="M-5 9L0 0L5 9"/><rect x="-8.5" y="8" width="17" height="18" rx="4.5"/></g>` : `<g class="d" transform="translate(${i * 20 + 10} 2)"><path d="M-4 11L0 0"/><rect x="-6.5" y="11" width="13" height="16" rx="3.5" transform="rotate(${i % 2 ? 20 : 14} 0 19)"/></g>`).join("")}</svg><p>AI가 적은 시간을 사람이 지도와 맞춰 보니 <b>${n}곳 ${v.diff ? `중 ${v.diff}곳이 달랐어요` : "모두 같았어요"}</b></p></div>`; };
+// 때를 적은 말이 길면("오전 10시 반") 줄 구멍에 닿지 않게 그만큼 작게 쓴다
+const timeSize = (word) => `${Math.min(1, 4.3 / emOf(word)).toFixed(2)}em`;
+// 하루의 어디쯤인지. 막대의 칸과 손잡이의 해와 달이 같이 쓴다.
+const PARTS4 = [["아침", 540], ["낮", 720], ["저녁", 1080], ["밤", 1260]];
+const partOf = (time) => PARTS4.findLastIndex(([, m]) => mins(time) >= m);
+const sky = () => `<span class="sky" aria-hidden="true">${PARTS4.map(([w, m], i) => `<i style="--p:${((PARTS4[i + 1]?.[1] ?? 1320) - m) / 780}">${w}</i>`).join("")}</span>`;
 const whereWord = (o, regions) => `${regions.find((r) => r.slug === o.region)?.name ?? ""} ${KINDS[o.kind].name}`;
 const legend = (c) => `<ul class="legend ${c}" aria-label="팻말 읽는 법"><li><i class="open"></i>AI 답: 열어요</li><li><i class="shut"></i>닫아요</li><li><i class="none"></i>시간 없음</li><li><i class="mine1">✓</i>내가 확인</li></ul>`;
 const soloWord = (q) => (q?.many ? `AI 둘 이상이 추천한 카페 ${q.many}곳. 시간을 서로 맞춰 볼 수 있는 곳은 ${q.two}곳.` : "");
 // 오늘 하다 만 답장. 첫 주소를 열면 늘 첫 화면이 먼저고, 이어 할지는 사람이 고른다.
 const resume = (b) => (b ? `<div class="resume"><p>${b.done ? "만들어 둔 답장" : "확인하던 가게"}: <b>${esc(b.name)}</b>, ${esc(b.when)}</p><span><button type="button" class="b sm" data-a="resume">이어서 보기</button><button type="button" class="b t" data-a="forget">지우기</button></span></div>` : "");
-const pick = (o, regions, choice, x) => `${ask(o)}<div class="sum"><p class="how"><span>카페를 고르고 지도에서 시간을 보면,</span> <span>단톡방에 보낼 답장을 만들어 드려요.</span></p>${sample(o.time, x?.base ?? "/")}</div><div class="do">${resume(x?.back)}<label class="slide"><span>몇 시에 만나요?</span><b id="hour">${esc(timeWord(o.time))}</b><input id="t" type="range" min="0" max="${TIMES.length - 1}" step="1" value="${TIMES.indexOf(o.time)}" aria-valuetext="${esc(timeWord(o.time))}"></label><p id="sum">${count(choice?.ok ?? [], o, whereWord(o, regions))}</p>${x?.verdict ? `<p class="verdict">${esc(x.verdict)}</p>` : ""}
-<div class="by"><label class="town"><span>동네 바꾸기</span><select data-f="region">${opts(regions.map((r) => [r.slug, r.name]), o.region)}</select></label>${regions.some((r) => r.meal) ? `<select data-f="kind" aria-label="갈 곳">${opts(Object.entries(KINDS).map(([k, v]) => [k, v.name]), o.kind)}</select>` : ""}<label class="find">${icon("s")}<input id="q" type="search" placeholder="가게 이름" aria-label="가게 이름 찾기" autocomplete="off" enterkeyhint="search" value="${esc(x?.query ?? "")}"></label></div>${legend("in")}<div id="found">${found(o, regions, choice, x)}</div></div>${legend("out")}`;
+const pick = (o, regions, choice, x) => `${ask(o)}<div class="sum"><p class="how"><span>카페를 고르고 지도에서 시간을 보면,</span> <span>단톡방에 보낼 답장을 만들어 드려요.</span></p>${sample(o.time, x?.base ?? "/")}</div>${proof(x?.verdict)}<div class="do">${resume(x?.back)}<label class="slide" data-p="${partOf(o.time)}"><span>몇 시에 만나요?</span><b id="hour">${esc(timeWord(o.time))}</b>${sky()}<input id="t" type="range" min="0" max="${TIMES.length - 1}" step="1" value="${TIMES.indexOf(o.time)}" aria-valuetext="${esc(timeWord(o.time))}"></label>
+<div class="by"><label class="town"><span>동네 바꾸기</span><select data-f="region">${opts(regions.map((r) => [r.slug, r.name]), o.region)}</select></label>${regions.some((r) => r.meal) ? `<select data-f="kind" aria-label="갈 곳">${opts(Object.entries(KINDS).map(([k, v]) => [k, v.name]), o.kind)}</select>` : ""}<label class="find">${icon("s")}<input id="q" type="search" placeholder="가게 이름" aria-label="가게 이름 찾기" autocomplete="off" enterkeyhint="search" value="${esc(x?.query ?? "")}"></label></div><p id="sum">${count(choice?.ok ?? [], o, whereWord(o, regions))}</p>${legend("in")}<div id="found">${found(o, regions, choice, x)}</div></div>${legend("out")}`;
 const notice = (lines, body = "") => `${big(lines)}<div class="do">${body}</div>`;
 // 가게 문에 걸린 팻말. 화면마다 하나뿐이고 상태가 바뀌어도 다시 그리지 않아서, 뒤집히고 흔들리는 움직임이 이어진다.
 // 뜻은 큰 문장과 아이콘이 글자로 말하므로 읽어 주는 기기에는 숨긴다.
 const cord = (d) => `<svg class="cord" viewBox="0 0 250 90"><path d="${d}"/><circle cx="125" cy="4" r="9"/></svg>`;
-const sign = () => `<div class="board" aria-hidden="true"><div class="door"><i class="lit"></i><i class="sheen"></i><i class="bar"></i></div><div class="hang flat"><div class="sd"></div></div><div class="hang">${cord("M29 90L125 4")}<div class="tag">${cord("M29 90L125 4L221 90")}${[5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5].map((z) => `<i style="--n:${z}"></i>`).join("")}<b><u></u><u></u><span class="q">?</span><span class="cap" id="cap"></span><span class="z" id="z">다음에</span></b><b class="k"><u></u><u></u>${icon("v")}<span id="yes">영업 중</span></b></div></div></div>`;
+// 유리문 안. 색은 style.css가 상태마다 바꾼다: 연다면 불이 켜지고, 안 연다면 불이 꺼지고 의자가 탁자 위로 올라가고, 모르면 커튼이 쳐져 있다.
+const chair = (x, k = 1) => `<path d="M0-64V0M0-30H28V0" transform="translate(${x} 328) scale(${k} 1)"/>`, upturned = (x, k = 1) => `<path d="M0-64V0M0-30H28V0" transform="translate(${x} 259) scale(${k} -1) translate(0 30)"/>`;
+const table = (x) => `<path class="tb" d="M${x - 48} 263H${x + 48}"/><path d="M${x} 264V326M${x - 20} 327H${x + 20}"/>`;
+const cup = (x) => `<path class="fl" d="M${x - 10} 243h20v7a9 9 0 0 1-9 9h-2a9 9 0 0 1-9-9z"/><path class="thin" d="M${x + 10} 246h3a4 4 0 0 1 0 8h-4"/><path class="steam" d="M${x - 3} 237q-4-5 0-10t0-10M${x + 5} 237q-4-5 0-10t0-10"/>`;
+const lamp = (x, y) => `<circle class="glow" cx="${x}" cy="${y + 26}" r="46"/><path class="thin" d="M${x}-500V${y}"/><circle class="bulb" cx="${x}" cy="${y + 24}" r="9"/><path class="fl" d="M${x - 25} ${y + 24}a25 25 0 0 1 50 0z"/>`;
+const drape = (x) => `<path class="c1" d="M${x}-500h340V288q-17 14-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0z"/><path class="c2" d="${Array.from({ length: 5 }, (_, i) => `M${x + i * 68 + 34}-500h34V288q-17 14-34 0z`).join("")}"/>`;
+const room = () => `<svg class="room" viewBox="0 0 680 340"><g class="back"><rect x="0" y="326" width="680" height="14"/><rect x="0" y="236" width="118" height="92" rx="6"/><rect x="18" y="192" width="66" height="44" rx="7"/><path d="M0 150H112M20 148v-18M42 148v-26M64 148v-18M86 148v-26"/></g>${lamp(62, 62)}${lamp(184, 92)}${lamp(496, 92)}<g class="fr"><path class="fl" d="M587 286h50l-7 42h-36z"/><path class="leaf" d="M612 286q-6-40-40-52q-2 40 40 52q-10-54 6-86q26 34-6 86q4-42 42-58q6 44-42 58z"/></g><g class="fr wide">${table(192)}${table(488)}</g><g class="fr down wide">${chair(116)}${chair(268, -1)}${chair(412)}${chair(564, -1)}${cup(178)}${cup(500)}</g><g class="fr up wide">${upturned(143)}${upturned(241, -1)}${upturned(439)}${upturned(537, -1)}</g><g class="fr mid"><path class="tb" d="M280 277H400"/><path d="M340 278V326M316 327H364"/></g><g class="fr down mid">${chair(246)}${chair(434, -1)}<g transform="translate(0 13)">${cup(314)}${cup(366)}</g></g><g class="fr up mid" transform="translate(0 13)">${upturned(276)}${upturned(404, -1)}</g><g class="cl">${drape(0)}</g><g class="cr">${drape(340)}</g></svg>`;
+// wide는 탁자 둘을 팻말 양옆에 둔 넓은 문, mid는 탁자 하나를 팻말 아래 가운데에 둔 세로 문이다. 문의 비율을 보고 style.css가 고른다.
+// 문과 팻말 한 벌. front는 앞면, back은 뒤집혔을 때 보이는 연두색 면이다. 첫 화면, 가게 화면, 공유 그림이 같은 것을 쓴다.
+const front3 = (front, back) => `<span class="door"><i class="lit"></i>${room()}<i class="sheen"></i><i class="bar"></i></span><span class="hang flat"><span class="sd"></span></span><span class="hang">${cord("M29 90L125 4")}<span class="tag">${cord("M29 90L125 4L221 90")}${[5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5].map((z) => `<i style="--n:${z}"></i>`).join("")}<b><u></u><u></u>${front}</b><b class="k"><u></u><u></u>${back}</b></span></span>`;
+const sign = () => `<div class="board" aria-hidden="true">${front3('<span class="q">?</span><span class="cap" id="cap"></span><span class="z" id="z">다음에</span>', `${icon("v")}<span id="yes">영업 중</span>`)}</div>`;
 // 팻말이 어떻게 걸려 있는지 고르는 이름. 확인됨은 뒤집혀 연두색 "영업 중", 확인 안 됨은 한쪽 줄이 풀린 물음표다.
 const tone = (memo) => (!memo ? "s-pick" : memo.end ? "s-end" : memo.got && memo.past ? "s-end" : memo.open ? "s-yes" : memo.shut ? "s-no s-x" : memo.stuck ? "s-no" : "s-wait");
 
@@ -688,18 +706,23 @@ ${sig.before ? `<p class="fine">지난주(${short(sig.before.week)})에는 답 $
 <p class="fine">${esc(sig.week)}에 측정한 한 주만 셌어요. 답 글에 적힌 것만 셌고, 링크를 눌러야 나오는 번호는 넣지 않았어요. 동네 이름을 누르면 GenRank.com 원본 질문이 열려요.</p>${sig.again ? changed(sig.again) : ""}`;
 }
 
-// 첫 화면 아래에 두는 근거 한 덩어리. 표 전체는 자료 페이지에 있다. q는 hours.js의 silence()
-function why(sig, t, hereHtml, more, q) {
+// 첫 화면 아래에 두는 근거 한 덩어리. 표 전체는 자료 페이지에 있다. q는 silence(), checked는 사람이 맞춰 본 결과 문장(없으면 안 나온다)
+// 카페 하나가 팻말 하나. 스물다섯씩 줄을 바꾼다. AI끼리 같은 크기라 추천한 수도 눈으로 견줄 수 있다.
+const PIP = 25, block = (n) => { const f = Math.floor(n / PIP), r = n % PIP; return `${f ? `M0 0H${PIP * 12}V${f * 12}H0z` : ""}${r ? `M0 ${f * 12}h${r * 12}v12H0z` : ""}`; };
+const pips = (named, told) => `<svg class="pips" viewBox="0 0 ${PIP * 12} ${Math.ceil(named / PIP) * 12}" aria-hidden="true"><path d="${block(named)}" fill="url(#pip0)"/>${told ? `<path d="${block(told)}" fill="url(#pip1)"/>` : ""}</svg>`;
+const pipDefs = '<svg class="defs" aria-hidden="true"><pattern id="pip0" width="12" height="12" patternUnits="userSpaceOnUse"><rect x="1.7" y="2.7" width="8.6" height="7.6" rx="2.2" fill="none" stroke="#12166e" stroke-width="1"/></pattern><pattern id="pip1" width="12" height="12" patternUnits="userSpaceOnUse"><rect x="1.2" y="2.2" width="9.6" height="8.6" rx="2.6" fill="#12166e" stroke="none"/></pattern></svg>';
+function why(sig, t, hereHtml, more, q, checked) {
   if (!q?.shops) return `<h2>AI 답 ${t.answers}개 중 ${t.ask}개가 가기 전에 확인하라고 했어요</h2><p id="here">${hereHtml}</p><p>${more}</p>`;
-  return `<h2>AI 둘 이상이 추천한 카페 ${q.many}곳, 시간을 서로 맞춰 볼 수 있는 곳은 ${q.two}곳</h2>
-<p class="two">${q.many}곳 가운데 여닫는 시간이 적힌 곳은 <b>${q.manyTold}곳</b>이고, ${q.two ? `그중 ${q.solo}곳은` : "모두"} AI 한 곳만 시간을 적었어요. 나머지 ${q.many - q.manyTold}곳은 여러 AI가 추천했는데도 시간이 없어요.</p>
-<p>AI 한 곳만 추천한 가게까지 더하면 카페 ${q.shops}곳 가운데 ${q.told}곳에만 여는 시간과 닫는 시간이 다 적혀 있어요.${q.from ? ` 여는 시간만 적힌 곳이 ${q.from}곳` : ""}${q.day ? `${q.from ? "," : ""} 특정한 날의 시간만 적힌 곳이 ${q.day}곳` : ""}${q.from || q.day ? " 더 있어요." : ""}</p>
-<h3>AI마다 추천한 카페와 시간을 적은 카페</h3>
-<ul class="who">${[...q.by].sort((a, b) => b.told / (b.named || 1) - a.told / (a.named || 1) || b.named - a.named).map((x) => `<li><b>${esc(x.name)}</b><span class="bar" aria-hidden="true"><i class="on" style="flex:${x.told}"></i><i style="flex:${x.named - x.told}"></i></span><span>${x.named}곳 중 ${x.told}곳</span></li>`).join("")}</ul>
+  return `<div class="ev"><div class="ev1"><h2><span>AI 둘 이상이 추천한 카페 ${q.many}곳, 시간을 서로 맞춰 볼 수 있는 곳은</span> <strong>${q.two}곳</strong></h2>
+<p class="two">여닫는 시간이 적힌 곳은 ${q.many}곳 가운데 <b>${q.manyTold}곳</b>이고, ${q.two ? `그중 ${q.solo}곳은` : "모두"} AI 한 곳만 시간을 적었어요.</p></div>
+<div class="ev2">${pipDefs}<h3>AI마다 추천한 카페와 시간을 적은 카페</h3><p class="key2"><span><i class="on"></i>시간을 적음</span><span><i></i>추천만 함</span></p>
+<ul class="who">${[...q.by].sort((a, b) => b.told / (b.named || 1) - a.told / (a.named || 1) || b.named - a.named).map((x) => `<li><b>${esc(x.name)}</b><span>${x.named}곳 중 <b>${x.told}곳</b></span>${pips(x.named, x.told)}</li>`).join("")}</ul>${checked ? `<h3 class="seen">사람이 지도와 맞춰 본 결과</h3><p class="two">${esc(checked)}</p>` : ""}</div></div>
+<details class="how2"><summary>어떻게 셌는지 자세히 보기</summary><div>
+<p>나머지 ${q.many - q.manyTold}곳은 여러 AI가 추천했는데도 시간이 없어요. AI 한 곳만 추천한 가게까지 더하면 카페 ${q.shops}곳 가운데 ${q.told}곳에만 여는 시간과 닫는 시간이 다 적혀 있어요.${q.from ? ` 여는 시간만 적힌 곳이 ${q.from}곳` : ""}${q.day ? `${q.from ? "," : ""} 특정한 날의 시간만 적힌 곳이 ${q.day}곳` : ""}${q.from || q.day ? " 더 있어요." : ""}</p>
 <p>AI 답 ${t.answers}개 중 ${t.ask}개는 가기 전에 확인하라고 했어요. 여기서는 그 확인을 하고, 본 그대로 단톡방에 답장해요.</p>
 ${sig.again ? `<p>약속 날 AI에 다시 물으면 가게가 바뀌기 쉬워요. 네 주 동안 같은 질문을 했을 때 매주 나온 이름은 ${pct(sig.again.every, sig.again.names)}%였고, 이번 주에 새로 나온 이름이 ${q.fresh}곳이에요.</p>` : ""}
-<p class="fine">GenRank.com이 동네 ${sig.regions.length}곳에서 “카페 추천해 줘”라고 물은 답을 ${short(sig.week)}에 측정했고, 우리는 답 글에 적힌 여닫는 시간만 셌어요.${q.noday ? ` ${q.noday}곳은 무슨 요일의 시간인지 안 적혀서 매일로 봤어요.` : ""} 링크를 눌러야 나오는 시간은 넣지 않았어요. 이름이 조금 다른 같은 가게는 따로 셌을 수 있어요.</p>
-<p id="here">${hereHtml}</p><p>${more}</p>`;
+<p>GenRank.com이 동네 ${sig.regions.length}곳에서 “카페 추천해 줘”라고 물은 답을 ${short(sig.week)}에 측정했고, 우리는 답 글에 적힌 여닫는 시간만 셌어요.${q.noday ? ` ${q.noday}곳은 무슨 요일의 시간인지 안 적혀서 매일로 봤어요.` : ""} 링크를 눌러야 나오는 시간은 넣지 않았어요. 이름이 조금 다른 같은 가게는 따로 셌을 수 있어요.</p>
+<p id="here">${hereHtml}</p></div></details><p class="data">${more}</p>`;
 }
 
 // 가게 하나에 대해 자료가 말하는 것 전부. 빌드가 가게 쪽에 글로 넣고, 화면에서 가게를 옮길 때도 이것으로 다시 적는다.
@@ -742,4 +765,4 @@ function totals(sig) {
   return { answers: all.length, ask: n("13"), phone: n("23"), every: sig.ais.filter((_, i) => sig.regions.every((r) => "13".includes(r.cells[i]))) };
 }
 
-export { placeOf, from2, DEMO2, altPool, demoSpares, extra, spares, saysWord, farLine, BY, about, area, areas, front, permitWord, unsaid, DEMO, demoShop, labelOf, AIS, ANSWERS, D, DOW, FAR, GR, HOLIDAYS, HOW, ICON, KINDS, KO, NTH, OUT, SIZES, TIMES, TYPED, answer, ask, at, badge, big, board, changed, choices, cord, count, dayText, dayWord, dowName, emOf, esc, eun, fit, flat, foot, form, found, grid, hang, heard, here, hhmm, hourWord, hoursAfter, hoursText, hung, hydrate, icon, ics, icsEsc, isTold, keyOf, lastWord, legend, logLine, looks, mapName, md, meetWord, message, meters, mineOwn, missWord, notice, offWord, opts, own, pack, parseDate, parseRest, pct, permits, pick, planWord, questionUrl, questions, reply, restOn, ro, says, screen, seal, search, seatWord, share, sharePath, short, sign, silence, slip, soloWord, sourceUrl, start, stateOf, steps, tag, tagSign, timeWord, told, tone, totals, two, unpack, unseal, unshare, versus, way, whereWord, why, yesWord, ymd };
+export { front3, timeSize, proof, partOf, placeOf, from2, DEMO2, altPool, demoSpares, extra, spares, saysWord, farLine, BY, about, area, areas, front, permitWord, unsaid, DEMO, demoShop, labelOf, AIS, ANSWERS, D, DOW, FAR, GR, HOLIDAYS, HOW, ICON, KINDS, KO, NTH, OUT, SIZES, TIMES, TYPED, answer, ask, at, badge, big, board, changed, choices, cord, count, dayText, dayWord, dowName, emOf, esc, eun, fit, flat, foot, form, found, grid, hang, heard, here, hhmm, hourWord, hoursAfter, hoursText, hung, hydrate, icon, ics, icsEsc, isTold, keyOf, lastWord, legend, logLine, looks, mapName, md, meetWord, message, meters, mineOwn, missWord, notice, offWord, opts, own, pack, parseDate, parseRest, pct, permits, pick, planWord, questionUrl, questions, reply, restOn, ro, says, screen, seal, search, seatWord, share, sharePath, short, sign, silence, slip, soloWord, sourceUrl, start, stateOf, steps, tag, tagSign, timeWord, told, tone, totals, two, unpack, unseal, unshare, versus, way, whereWord, why, yesWord, ymd };
