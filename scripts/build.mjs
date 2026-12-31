@@ -43,7 +43,7 @@ const stale = d.all.filter((r) => !fits(r));
 if (stale.length) console.warn(`공유 그림이 옛 자료예요: ${stale.map((r) => r.name).join(", ")}. node scripts/og.mjs 로 다시 그려 주세요.`);
 rmSync(at("site"), { recursive: true, force: true });
 const put = (p, s) => { const f = at(`site/${p}`); mkdirSync(f.slice(0, f.lastIndexOf("/")), { recursive: true }); writeFileSync(f, s); };
-for (const f of ["style.css", "main.mjs", "view.mjs"]) { mkdirSync(at("site"), { recursive: true }); cpSync(at(`app/${f}`), at(`site/${f}`)); }
+for (const f of ["style.css", "main.mjs", "view.mjs", "knock.mjs"]) { mkdirSync(at("site"), { recursive: true }); cpSync(at(`app/${f}`), at(`site/${f}`)); }
 
 const between = (s, a, b, inner) => { const i = s.indexOf(a); if (i < 0) throw new Error(`틀에 ${a}가 없어요`); const j = s.indexOf(b, i + a.length); if (j < 0) throw new Error(`틀에 ${b}가 없어요`); return s.slice(0, i + a.length) + inner + s.slice(j); };
 const cut = (s, name) => { const a = `<!--${name}-->`, b = `<!--/${name}-->`; if (!s.includes(a) || !s.includes(b)) throw new Error(`틀에 ${name} 표시가 없어요`); return s.slice(0, s.indexOf(a)) + s.slice(s.indexOf(b) + b.length); };

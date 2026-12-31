@@ -1,4 +1,5 @@
-import { streetRows, lights, litWord, lit, winWord, winNote, hiDoor, isOld, sameDate, seenAt, seenOf, DOORS, RAPS, atWord, doorFoot, doorHead, rapWord, recall, signHeard, signLine, hoursText, about, altPool, area, DEMO, DEMO2, demoSpares, extra, KINDS, demoShop, labelOf, meetWord, SIZES, TIMES, TYPED, answer, ask, at, big, board, choices, count, dayWord, found, hang, here, hourWord, hung, hydrate, ics, keyOf, message, mineOwn, notice, offWord, own, pack, parseDate, partOf, pick, planWord, placeOf, says, seal, search, share, slip, mapName, start, tag, timeWord, tone, unpack, unseal, unshare, way, whereWord, yesWord, ymd } from "./view.mjs";
+import { canHear, ear as earOf } from "./knock.mjs";
+import { EAR, streetRows, lights, litWord, lit, winWord, winNote, hiDoor, isOld, sameDate, seenAt, seenOf, DOORS, RAPS, atWord, doorFoot, doorHead, rapWord, recall, signHeard, signLine, hoursText, about, altPool, area, DEMO, DEMO2, demoSpares, extra, KINDS, demoShop, labelOf, meetWord, SIZES, TIMES, TYPED, answer, ask, at, big, board, choices, count, dayWord, found, hang, here, hourWord, hung, hydrate, ics, keyOf, message, mineOwn, notice, offWord, own, pack, parseDate, partOf, pick, planWord, placeOf, says, seal, search, share, slip, mapName, start, tag, timeWord, tone, unpack, unseal, unshare, way, whereWord, yesWord, ymd } from "./view.mjs";
 
 const $ = (id) => document.getElementById(id);
 const boot = JSON.parse($("boot").textContent);
@@ -133,12 +134,31 @@ function shut() {
   door = { n: 0, ready: false, next: null, key: doorKey() };
   const b = boardOf(); b.removeAttribute("aria-hidden"); for (const x of b.children) x.setAttribute("aria-hidden", "true");
   b.insertAdjacentHTML("beforebegin", doorHead([`${timeWord(state.time)},`, "열까요?"], boot.share ? signHeard(boot.share.time, boot.share.k) : ""));
-  b.insertAdjacentHTML("afterend", doorFoot());
+  b.insertAdjacentHTML("afterend", doorFoot()); offerEar();
   b.insertAdjacentHTML("beforeend", '<button type="button" class="rap" id="rap" aria-label="문 두드리기" aria-describedby="rapsay"></button>');
 }
+// 진짜로 두드리기: 문 아래의 단추를 누른 뒤에만 움직임 센서를 켠다. 문이 열리거나, 문이 화면 밖으로 나가거나, 다른 화면으로 가면 끈다.
+// felt는 센서로 센 한 번이다. 떨림을 울리면 그 떨림을 또 두드림으로 들을 수 있어 울리지 않는다.
+const hears = canHear(); let deaf = false, felt = false, downAt = 0, near = null;
+const earSay = (k) => { const b = $("ear")?.querySelector("[data-ear]"); if (b) { b.textContent = EAR[k]; b.classList.toggle("on", ear.on); } };
+const ear = earOf((k) => {
+  if (k === "one" || k === "two") { felt = k === "one"; if (door) rap(false, true); else if ($("hi")) rapHi(true); if (ear.on && !door) earSay("one"); return; }
+  if (k === "on") { near?.disconnect(); near = new IntersectionObserver((l) => { if (!l.at(-1).isIntersecting) ear.off(); }); near.observe($("stage").querySelector(".rap")); return earSay("on"); }
+  if (felt) { felt = false; if (door && door.n < RAPS) { door.n = 0; $("rapsay").textContent = rapWord(0); } else if (!door && $("hi") && hi.n < RAPS) { hi = { ...hi, n: 0 }; $("hi").querySelector(".mat").textContent = "똑똑"; } } // 센서로 한 번만 센 것은 오래 두지 않는다
+  if (k === "late") return earSay("late");
+  near?.disconnect(); near = null;
+  if (k === "off") return earSay("off");
+  deaf = true; const p = $("ear"), mine = p?.contains(document.activeElement); if (p) p.textContent = EAR[k]; if (mine) $("stage").querySelector(".rap")?.focus({ preventScroll: true });
+});
+function offerEar() { if (hears && !deaf && !calm.matches && $("ear")) $("ear").hidden = false; }
+function knockReal(e) { if (ear.on) return ear.off(); if (door ? door.n < RAPS : hi.n < RAPS) ear.start(e.timeStamp); }
+// 문을 누른 손가락의 충격은 센서로 또 세지 않는다. 센서가 먼저 셌으면 누른 것을 세지 않는다. 빈 곳을 두드린 것은 센서로만 센다.
+const twice = () => ear.on && ear.same(downAt);
+for (const k of ["pointerdown", "pointerup", "keydown"]) addEventListener(k, (e) => { if (!ear.on) return; if (k === "pointerdown") downAt = e.timeStamp; else if (k === "keydown") downAt = 0; if (e.target.closest?.("button,a,input,select,summary,label") && !(k === "pointerdown" && ear.same(e.timeStamp))) { ear.touch(e.timeStamp); if (e.target.closest(".rap")) felt = false; } }, true);
+document.addEventListener("visibilitychange", () => { if (document.hidden) ear.off(); }); addEventListener("pagehide", () => ear.off());
 // 두드리는 화면을 걷는다. 답을 보일 때, 주소가 잘렸을 때, 다른 화면으로 갈 때 모두 여기를 지난다.
 function lift() {
-  door = null; if (!$("stage").classList.contains("knock")) return;
+  ear.off(); door = null; if (!$("stage").classList.contains("knock")) return;
   $("stage").classList.remove("knock"); $("rap")?.remove(); for (const x of $("stage").querySelectorAll(".knk")) x.remove();
   const b = boardOf(); b.setAttribute("aria-hidden", "true"); for (const x of b.children) x.removeAttribute("aria-hidden");
 }
@@ -151,12 +171,13 @@ function ready() {
   $("stage").querySelector(".knk1").outerHTML = memo ? doorHead(atWord(dayWord(state.date, today()), state.time, "열까요?"), heard, { name: mapName(memo.now.name).bare, demo: memo.now.demo }) : doorHead([`${timeWord(state.time)},`, "열까요?"], heard);
   if (door.n >= RAPS) reveal();
 }
-function rap(skip) {
+function rap(skip, felt) {
   const d = door; if (!d || d.n >= RAPS) return;
   d.n = skip ? RAPS : d.n + 1;
-  if (!skip) { try { navigator.vibrate?.(18); } catch { /* 떨림이 없는 기기 */ } const el = $("stage"); el.classList.remove("go", "rapped"); void el.offsetWidth; el.classList.add("rapped"); }
+  if (!skip) { if (!felt) try { navigator.vibrate?.(18); } catch { /* 떨림이 없는 기기 */ } const el = $("stage"); el.classList.remove("go", "rapped"); void el.offsetWidth; el.classList.add("rapped"); }
   $("rapsay").textContent = rapWord(d.n, d.ready);
   if (d.n < RAPS) return;
+  ear.off();
   shown = d.key; doors = recall(doors, d.key); try { localStorage.setItem(DOORS, JSON.stringify(doors)); } catch { /* 위와 같다 */ }
   if (d.ready) setTimeout(() => door === d && reveal(), skip ? 0 : 280); // 두 번째 두드림이 보인 뒤에 연다
 }
@@ -168,7 +189,7 @@ function reveal() {
   slip.style.pointerEvents = "none"; setTimeout(() => { slip.style.pointerEvents = ""; }, 450); // 한 번 더 두드린 손가락이 새로 나온 단추를 누르지 않게
   goTop(); focus();
 }
-$("stage").addEventListener("click", (e) => { if (e.target.closest("#rap")) rap(); else if (e.target.closest("#peep")) rap(true); });
+$("stage").addEventListener("click", (e) => { if (e.target.closest("[data-ear]")) knockReal(e); else if (e.target.closest("#rap")) { if (!twice()) rap(); } else if (e.target.closest("#peep")) rap(true); });
 document.addEventListener("keydown", (e) => {
   if (!door || (e.key !== "Enter" && e.key !== " ")) return;
   if (e.repeat) return e.preventDefault(); // 누르고 있는 것은 두드림이 아니다
@@ -185,11 +206,12 @@ function fit() {
 addEventListener("resize", fit);
 function paint(still) {
   if (door && !memo?.got) lift(); // 받은 답장이 아닌 화면으로 바뀌었다
+  if (!door) ear.off();
   stage(tone(memo), memo ? memo.now.id : "");
   $("when").textContent = planWord(state, today());
   $("slip").innerHTML = memo ? slip(memo, state, region, boot.meta, { choice, today: today(), isHung: isHung(), keeps, now: new Date() }) : pick(state, boot.regions, choice, { query, hits, all, mine: done(), base: boot.base, back: back(), week: boot.meta.week, verdict: boot.meta.verdict, hi });
   if (!still) fit();
-  if (!memo) relight();
+  if (!memo) { relight(); offerEar(); }
   last = TIMES.indexOf(state.time);
   // 무대 아래 글과 제목도 지금 화면의 가게나 동네 것으로 맞춘다
   const home = homeDoc && state.region === boot.region.slug;
@@ -268,15 +290,15 @@ async function getNames() {
 // 첫 화면의 문: hi.i 몇 번째 문, hi.n 두드린 수. 사람이 시간을 밀거나 동네를 바꾸면 커튼을 다시 친다. 막대가 저절로 움직이는 동안에는 그대로 둔다.
 let hi = { i: 0, n: 0 };
 function showHi(next) {
-  hi = next; const el = $("hi"); if (!el || !choice) return;
-  el.outerHTML = hiDoor(choice.ok, { ...state, base: boot.base, week: boot.meta.week }, hi);
+  ear.off(); hi = next; const el = $("hi"); if (!el || !choice) return;
+  el.outerHTML = hiDoor(choice.ok, { ...state, base: boot.base, week: boot.meta.week }, hi); offerEar();
 }
-function rapHi() {
+function rapHi(felt) {
   if (hi.n >= RAPS) return;
-  const n = hi.n + 1, eg = $("hi").querySelector(".eg"); try { navigator.vibrate?.(18); } catch { /* 떨림이 없는 기기 */ }
+  const n = hi.n + 1, eg = $("hi").querySelector(".eg"); if (!felt) try { navigator.vibrate?.(18); } catch { /* 떨림이 없는 기기 */ }
   hi = { ...hi, n }; eg.classList.remove("rapped"); void eg.offsetWidth; eg.classList.add("rapped");
   if (n < RAPS) return void (eg.querySelector(".mat").textContent = "한 번만 더!");
-  const at = hi; setTimeout(() => { if (hi !== at || !$("hi")) return; const old = $("hi").querySelector(".room"); showHi(at); opened(old); }, 260); // 두 번째 두드림이 보인 뒤에 연다
+  ear.off(); const at = hi; setTimeout(() => { if (hi !== at || !$("hi")) return; const old = $("hi").querySelector(".room"); showHi(at); opened(old); }, 260); // 두 번째 두드림이 보인 뒤에 연다
 }
 // 새로 그린 문은 이미 열려 있다. 커튼이 걷히는 움직임이 보이게 닫힌 모습에서 한 번 출발한다.
 function opened() {
@@ -372,7 +394,7 @@ $("ask").addEventListener("change", ({ target: { name, value } }) => {
 document.querySelector(".top .brand").addEventListener("click", async (e) => { e.preventDefault(); if (!homeDoc) return void (location.href = boot.base); leave(); memo = null; state.shop = null; state.region = boot.region.slug; query = ""; hits = null; await load(); visit(); goTop(); focus(); });
 document.addEventListener("click", (e) => { if ($("plan").open && !$("plan").contains(e.target)) $("plan").open = false; });
 $("slip").addEventListener("click", async (e) => {
-  if (e.target.closest("[data-rap]")) return rapHi();
+  if (e.target.closest("[data-rap]")) return twice() ? undefined : rapHi();
   if (e.target.closest("[data-next]")) { showHi({ i: hi.i + 1, n: 0, r: hi.r }); return $("hi").querySelector("[data-rap]")?.focus({ preventScroll: true }); }
   if (e.target.closest("[data-pick],[data-demo]")) adopt();
   if (e.target.closest("[data-demo]")) { e.preventDefault(); leave(); state.shop = DEMO; query = ""; hits = null; await load(); visit(); goTop(); return focus(); }
@@ -463,7 +485,7 @@ function sync() { for (const k of ["date", "time"]) $(k).value = String(state[k]
 
 // 자료 쪽(#data)은 첫 화면 문서에만 있다. 돌아가기는 왔던 화면으로 간다.
 let fromHere = document.referrer.startsWith(location.origin);
-const view = () => { if (!$("v-data")) return; const d = isData(); $("v-app").hidden = d; $("v-data").hidden = !d; if (d) scrollTo(0, 0); };
+const view = () => { if (!$("v-data")) return; const d = isData(); if (d) ear.off(); $("v-app").hidden = d; $("v-data").hidden = !d; if (d) scrollTo(0, 0); };
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a[href]"); if (!a) return;
   if (a.getAttribute("href").endsWith("#data")) leave();
